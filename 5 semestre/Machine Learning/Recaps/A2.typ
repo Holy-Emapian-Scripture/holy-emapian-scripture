@@ -717,413 +717,17 @@ Mas como podemos combinar todas essas operações para formar uma rede neural co
   ]
 )
 
-== Os Gradientes
-Não basta mostrar arquiteturas e métodos usados em CNN se não sabemos como treiná-las. Para isso, precisamos entender como calcular os gradientes das operações de convolução e pooling. O cálculo dos gradientes é feito através do algoritmo de backpropagation (também muito utilizado o automatic differentiation).
-
-=== Convolução sem Padding e Stride
-Vamos primeiro olhar a derivação dos gradientes no caso mais fácil, que é com uma imagem com escalas de cinza, onde toda a imagem é representada por uma única matriz 2D.
-
-#definition("Convolução/Correlação Cruzada 2D sem padding e stride")[
-  Seja a imagem $X in RR^(H times W)$ e o filtro $K in RR^(M times N)$, definimos a saída da camada convolucional, sem padding e sem stride como:
-  $
-    (X * K)_(i j) = Y_(i j) = sum_(m=0)^(M-1) sum_(n=0)^(N-1) X_(i+m, j+n) K_(m n) + b
-  $
-  para
-  $
-    0 <= i <= H-M wide 0<=j<=W-N
-  $
-]
-
-considere que estamos trabalhando com o gradiente em cima de uma função de perca $L$, por exemplo, se estamos usando a CNN para fazer a classificação de imagens, podemos usar a função de perca *cross-entropy*. Defina também:
-$
-  delta_(i j) = (partial L) / (partial Y_(i j))
-$
-
-#theorem("Gradiente da Convolução Discreta 2D sem padding e stride")[
-  O gradiente da perca em relação ao coeficiente $K_(m n)$ é dado por:
-  $
-    (partial L) / (partial K_(m n)) = sum_(i=0)^(H-M) sum_(j=0)^(W-N) delta_(i j) X_(i+m, j+n)
-  $
-  para
-  $
-    0 <= m <= M-1 wide 0<=n<=N-1
-  $
-  ou, equivalentemente, podemos escrever de forma matricial como:
-  $
-    nabla_K L = X * delta
-  $
-  onde $delta in RR^(H-M+1 times W-N+1)$ e
-  $
-    delta = mat(
-      -,delta_(0,0),-,delta_(0,1),-,dots,-,delta_(0,W-N),-;
-      ,dots.v,;
-      -,delta_(H-M,0),-,delta_(H-M,1),-,dots,-,delta_(H-M,W-N),-
-    )
-  $
-]
-#proof[
-  Pela regra da cadeia, temos que
-  $
-    (partial L) / (partial K_(m n)) = sum_(i, j) (partial L) / (partial Y_(i j)) (partial Y_(i j)) / (partial K_(m n))
-  $
-  e, por definição
-  $
-    Y_(i j) = sum_(u, v) X_(i+u, j+v) K_(u v) + b
-  $
-  logo:
-  $
-    (partial Y_(i j)) / (partial K_(m n)) = X_(i+m, j+n)
-  $
-  substituindo na equação anterior, temos que
-  $
-    (partial L) / (partial K_(m n)) = sum_(i, j) delta_(i j) X_(i+m, j+n)
-  $
-]
-
-#theorem("Gradiente do Bias")[
-  Temos que:
-  $
-    (partial L) / (partial b) = sum_(i j) delta_(i j)
-  $
-]
-#proof[
-  Novamente, pela regra da cadeia, temos que
-  $
-    (partial L) / (partial b) = sum_(i, j) (partial L) / (partial Y_(i j)) (partial Y_(i j)) / (partial b)
-  $
-  e como vimos anteriormente, pela definição, temos que
-  $
-    (partial Y_(i j)) / (partial b) = 1
-  $
-  substituindo na equação anterior, temos que
-  $
-    (partial L) / (partial b) = sum_(i, j) delta_(i j)
-  $
-]
-
-#theorem("Gradiente da Imagem")[
-  O gradiente da perca em relação à imagem $X$ é dado por:
-$
-(partial L) / (partial X_(i j)) = sum_(m=0)^(M-1) sum_(n=0)^(N-1) delta_(i-m, j-n) K_(m n)
-$
-  para
-$
-    0 <= i <= H-1 wide 0 <= j <= W-1
-$
-  onde convencionamos $delta_(i j) = 0$ fora de $0 <= i <= H-M$ e $0 <= j <= W-N$.
-
-  Equivalentemente, podemos escrever de forma matricial como:
-$
-nabla_X L = tilde(delta) * K^"flip"
-$
-  onde $K^"flip"$ é a imagem do kernel $K$ rotacionada por 180 graus, ou seja:
-$
-    K^"flip"_(m n) = K_(M-1-m, N-1-n)
-$
-  e $tilde(delta) in RR^((H+M-1) times (W+N-1))$ é o $delta in RR^((H-M+1) times (W-N+1))$ com $M-1$ linhas e $N-1$ colunas de zeros em cada lado, isto é, $tilde(delta)_(p q) = delta_(p-(M-1), q-(N-1))$. Aqui $*$ é a correlação cruzada da Definição 5.9.1.1.
-]
-#proof[
-  Vamos fixar uma coordenada $(a,b)$ e calcular o gradiente da perca em relação à imagem $X$ nessa coordenada. Pela regra da cadeia, temos que:
-$
-(partial L) / (partial X_(a b)) = sum_(i, j) (partial L) / (partial Y_(i j)) (partial Y_(i j)) / (partial X_(a b)) = sum_(i, j) delta_(i j) (partial Y_(i j)) / (partial X_(a b))
-$
-  Pela definição, temos que
-$
-    Y_(i j) = sum_(u, v) X_(i+u, j+v) K_(u v) + b
-$
-  Logo, $X_(a b)$ só aparece em $Y_(i j)$ quando $i+u = a$ e $j+v = b$, isto é, $u = a-i$ e $v = b-j$, o que exige $0 <= a-i <= M-1$ e $0 <= b-j <= N-1$. Portanto
-$
-(partial Y_(i j)) / (partial X_(a b)) = K_(a-i, b-j)
-$
-  dentro desse suporte, e $0$ fora dele. Substituindo,
-$
-(partial L) / (partial X_(a b)) = sum_(i, j) delta_(i j) K_(a-i, b-j)
-$
-  Fazendo a mudança de variável $m = a-i$ e $n = b-j$, obtemos a forma do enunciado:
-$
-(partial L) / (partial X_(a b)) = sum_(m=0)^(M-1) sum_(n=0)^(N-1) delta_(a-m, b-n) K_(m n)
-$
-  Note que aqui o índice de $delta$ anda para trás enquanto o de $K$ anda para frente, e a correlação cruzada anda para frente nos dois. Para corrigir isso, fazemos $p = M-1-m$ e $q = N-1-n$. Então $K_(m n) = K^"flip"_(p q)$ e $delta_(a-m, b-n) = delta_(a-(M-1)+p, b-(N-1)+q) = tilde(delta)_(a+p, b+q)$. Logo
-$
-(partial L) / (partial X_(a b)) = sum_(p=0)^(M-1) sum_(q=0)^(N-1) tilde(delta)_(a+p, b+q) K^"flip"_(p q) = (tilde(delta) * K^"flip")_(a b)
-$
-  que é a forma matricial. Como conferência de tamanho, $tilde(delta)$ tem $H+M-1$ linhas e o kernel tem $M$, então a saída tem $(H+M-1) - M + 1 = H$ linhas, o mesmo tamanho de $X$.
-]
-
-=== Convolução com Padding e Stride
-#definition("Padding")[
-  Padding pode ser definido como uma função $T: RR^(H times W) -> RR^(H+2P times W+2P)$, onde $P$ é o tamanho do padding que adicona $P$ linhas e $P$ colunas de zeros ao redor da imagem original
-]
-
-#theorem("Padding é Linear")[
-  Seja $X, Y in RR^(H times W)$ e $T(X) in RR^(H+2P times W+2P)$ o padding de $X$, então temos que:
-  $
-    T(alpha X + beta Y) = alpha T(X) + beta T(Y)
-  $
-]
-#proof[
-  Primeiro, vamos mostrar que $T$ é linear em vetores, e então, mostrar que a operação também é linear em matrizes. Seja $x in RR^(m)$ e $hat(x) = T(x) in RR^(m+2P)$ o padding de $x$, temos que a operação faz:
-  $
-    mat(x_1;x_2;dots.v; x_m) mapsto mat(0;dots.v;0;x_1;dots.v;x_m;0;dots.v;0)
-  $
-  No entando, perceba que, se definirmos a matriz:
-  $
-    M = mat(bold(0);I;bold(0)) in RR^((m+2P) times m)
-  $
-  onde $bold(O) in RR^(P times m)$ e a identidade $I in RR^(m times m)$, então podemos definir:
-  $
-    hat(x) = T(x) = M x
-  $
-  então podemos definir o padding de matrizes como:
-  $
-    T(X) = mat(
-      ,|, , |,;
-      bold(0),T(x_1), dots, T(x_W),bold(0);
-      ,|, , |,
-    )
-  $
-  esses novos $0$ são bloco de matrizes de zeros de tamanho $(H+2P) times P$. Logo, temos que:
-  $
-    T(X) = mat(
-      bold(0), M, bold(0)
-    ) X
-  $
-  onde $M$ é matriz $(m+2P) times m$ que vimos e $bold(0)$ é uma matriz de zeros de tamanho $H times P$. Logo, temos no final uma matriz de tamanho $(H+2P) times (W+2P)$ e, como $T$ é uma multiplicação de matrizes, temos que $T$ é linear.
-]
-
-#definition("Stride")[
-  Seja $S in NN$ o stride. Definimos o operador de stride
-
-  $
-    D_S : RR^(H times W)
-    -> RR^(H' times W')
-  $
-
-  onde
-
-  $
-    H' = floor((H-1)/S)+1
-  $
-
-  e
-
-  $
-    W' = floor((W-1)/S)+1
-  $
-
-  tal que
-
-  $
-    (D_S (X))_(i,j)
-    =
-    X_(i S,j S).
-  $
-
-  Em outras palavras, o operador mantém apenas as entradas espaçadas de $S$ posições.
-]
-
-#theorem("Stride é Linear")[
-  Seja
-
-  $
-    D_S : RR^(H times W)
-    -> RR^(H' times W')
-  $
-
-  o operador de stride de tamanho $S$.
-
-  Então
-
-  $
-    D_S (alpha X + beta Y)
-    =
-    alpha D_S (X)
-    +
-    beta D_S (Y)
-  $
-
-  para quaisquer
-
-  $
-    X,Y in RR^(H times W)
-  $
-
-  e
-
-  $
-    alpha,beta in RR.
-  $
-]
-#proof[
-  Primeiro consideremos o caso vetorial.
-
-  Seja
-
-  $
-    x
-    =
-    (x_0,x_1,...,x_(n-1))^T
-    in RR^n.
-  $
-
-  O operador de stride mantém apenas as coordenadas
-
-  $
-    0,S,2S,...
-  $
-
-  Assim,
-
-  $
-    D_S (x)
-    =
-    (x_0,x_S,x_(2S),...)^T.
-  $
-
-  Definamos a matriz
-
-  $
-    M_S
-    =
-    mat(
-      1,0,0,0,dots;
-      0,dots,1,0,dots;
-      dots,dots,dots,dots,dots
-    )
-  $
-
-  cujas linhas possuem exatamente um elemento igual a $1$ nas posições
-
-  $
-    0,S,2S,...
-  $
-
-  e zero nas demais.
-
-  Então
-
-  $
-    D_S (x)
-    =
-    M_S x.
-  $
-
-  Logo,
-
-  $
-    D_S (alpha x + beta y)
-    =
-    M_S (alpha x + beta y)
-  $
-
-  $
-    =
-    alpha M_S x
-    +
-    beta M_S y
-  $
-
-  $
-    =
-    alpha D_S (x)
-    +
-    beta D_S (y).
-  $
-
-  Portanto $D_S$ é linear em vetores.
-]
-
-#definition("Convolução/Correlação Cruzada 2D com padding e stride")[
-  Seja $X in RR^(H times W)$, $K in RR^(M times N)$, $P$ o padding, $S$ o stride e $tilde(X) = T(X)$ a imagem com padding, então a saída da camada convolucional é dada por:
-  $
-    Y_(i j) = sum_(m=0)^(M-1) sum_(n=0)^(N-1) tilde(X)_(i dot S+m, j dot S+n) K_(m n) + b
-  $
-]
-
-
-#theorem("Gradiente da Convolução Discreta 2D com padding e stride")[
-  O gradiente da perca em relação ao coeficiente $K_(m n)$ é dado por:
-  $
-    (partial L) / (partial K_(m n)) = sum_(i=0)^(H'-1) sum_(j=0)^(W'-1) delta_(i j) tilde(X)_(i dot S+m, j dot S+n)
-  $
-  para
-  $
-    0 <= m <= M-1 wide 0<=n<=N-1
-  $
-  ou, equivalentemente, podemos escrever de forma matricial como:
-  $
-    nabla_K L = tilde(X) * U_S (delta)
-  $
-]
-#proof[
-  Pela regra da cadeia, temos que
-  $
-    (partial L) / (partial K_(m n)) = sum_(i, j) (partial L) / (partial Y_(i j)) (partial Y_(i j)) / (partial K_(m n))
-  $
-  e, por definição
-  $
-    Y_(i j) = sum_(u, v) tilde(X)_(i dot S+u, j dot S+v) K_(u v) + b
-  $
-  logo:
-  $
-    (partial Y_(i j)) / (partial K_(m n)) = tilde(X)_(i dot S+m, j dot S+n)
-  $
-  substituindo na equação anterior, temos que
-  $
-    (partial L) / (partial K_(m n)) = sum_(i, j) delta_(i j) tilde(X)_(i dot S+m, j dot S+n)
-  $
-]
-
-#theorem("Gradiente da Entrada com Stripe")[
-  Defina o operador de expansão
-  $
-    U_S (delta): RR^(H' times W') -> RR^((H'-1) dot S + 1 times (W'-1) dot S + 1)
-  $
-  obtido inserindo $S-1$ linhas e colunas de zeros entre cada linha e coluna de $delta$. Então, o gradiente da perca em relação à imagem $X$ é dado por:
-  $
-    nabla_tilde(X) L = U_S (delta) * K^"flip"
-  $
-]<input-gradient-with-stride>
-
-#example[
-  Suponha $S = 2$ e
-  $
-    delta = mat(
-      a,b;
-      c,d;
-    )
-  $
-  então
-  $
-    U_2 (delta) = mat(
-      a,0,b;
-      0,0,0;
-      c,0,d;
-    )
-  $
-  logo
-  $
-    nabla_tilde(X) L = U_2 (delta) * K^"flip"
-  $
-]
-
-A intuição é que, quando o stride é 2, a convolução só visita
-$
-  (0,0),(0,2),(2,0),(2,2)
-$
-As posições intermediárias nunca participam do forward. Por isso surgem os zeros na expansão, pois essas posições intermediárias não contribuem para o gradiente da entrada.
-
 == Otimizações Computacionais
-Fizemos algumas definições e teoremas sobre convolução, mas não falamos sobre como implementá-las de forma eficiente. A implementação direta das operações de convolução e pooling pode ser ineficiente, especialmente para imagens grandes e redes profundas. Para melhorar a eficiência computacional, podemos utilizar certas técnicas
+Fizemos algumas definições e teoremas sobre convolução, mas não falamos sobre como implementá-las de forma eficiente. A implementação direta das operações de convolução e pooling pode ser ineficiente, especialmente para imagens grandes e redes profundas. Para melhorar a eficiência computacional, podemos utilizar algumas técnicas. Vamos ver também que essas otimizações não só melhoram o custo computacional, como também ajudam na implementação dos gradientes das operações de convolução.
 
 === im2col
 Temos um problema, na convolução comum, temos:
 $
   Y_(i j) = sum_(m=0)^(M-1) sum_(n=0)^(N-1) tilde(X)_(i dot S+m, j dot S+n) K_(m n) + b
 $
-essa operação já tem complexidade $O(M N)$, e isso é apenas para uma das entradas, tendo em mente que faremos isso para outras $H times W$ entradas, a complexidade sobe para $O(H W M N)$, o que é computacionalmente caro.  Entretanto, existe uma observação genial que podemos fazer aqui
+essa operação já tem complexidade $O(M N)$, e isso é apenas para uma das entradas, tendo em mente que faremos isso para outras $H times W$ entradas, a complexidade sobe para $O(H W M N)$, o que é computacionalmente caro, sem contar que nesse cenário *não estamos falando de múltiplos filtros em paralelo*.  Entretanto, existe uma observação genial que podemos fazer aqui
 
-Considere a imagem:
+Considere a imagem *com um único canal*:
 $
   X = mat(
     x_(0,0),x_(0,1),x_(0,2),x_(0,3);
@@ -1132,7 +736,9 @@ $
     x_(3,0),x_(3,1),x_(3,2),x_(3,3);
   )
 $
-e um kernel $3 times 3$. Em um stride padrão de $1$, as janelas visitadas são. Primeira:
+e um kernel $3 times 3$. Em um stride padrão de $1$, as janelas visitadas são
+
+Primeira:
 $
   mat(
     x_(0,0),x_(0,1),x_(0,2);
@@ -1148,7 +754,9 @@ $
     x_(2,1),x_(2,2),x_(2,3);
   )
 $
-e assim vai. A ideia é transformar cada uma dessas janelas em uma coluna de uma matriz. Primeira janela:
+e assim vai. Se você parar para pensar, eu vou pegar cada valor do meu kernel e multiplicar por cada valor da janela, fazendo realmente uma multiplicação ponto a ponto. Isso é a mesma coisa que eu fazer uma multiplicação de *vetores*, onde o primeiro vetor tem os valores da janela que to olhando da minha matriz e o segundo sendo o vetor com os valores do meu kernel. Veja, vamos transformar cada uma das janelas que vimos em um vetor.
+
+Primeira janela
 $
   mat(
     x_(0,0);
@@ -1176,7 +784,34 @@ $
     x_(2,3);
   )
 $
-e assim vai. Então como resultado, vamos ter:
+e assim vai com o resto das janelas que o kernel iria pegar na convolução. Então para conseguir o valor de $Y_(1 1)$ agora basta a gente fazer:
+$
+  mat(
+    x_(0,0),
+    x_(0,1),
+    x_(0,2),
+    x_(1,0),
+    x_(1,1),
+    x_(1,2),
+    x_(2,0),
+    x_(2,1),
+    x_(2,2),
+  )
+
+  mat(
+    k_(0,0);
+    k_(0,1);
+    k_(0,2);
+    k_(1,0);
+    k_(1,1);
+    k_(1,2);
+    k_(2,0);
+    k_(2,1);
+    k_(2,2);
+  ) + b
+$
+
+Legal! Isso me permite então transformar a convolução em uma *multiplicação de matrizes*. Para isso, vamos pegar todas as janelas que o kernel iria pegar e transformar em vetores, e colocar esses vetores como colunas de uma matriz. Então como resultado, vamos ter:
 $
   X_"col" = mat(
     x_(0,0), x_(0,1),;
@@ -1191,7 +826,7 @@ $
   )
 $
 
-e o resultado obtido da convolução será $Y_"col"$ e estará no mesmo estilo de $X_"col"$. Para isso, precisamos achatar o kernel, de forma que, se nosso kernel tem tamanho $3 times 3$
+e o resultado obtido da convolução será $Y_"col"$ e estará no mesmo estilo de $X_"col"$. Para isso, precisamos achatar o kernel, para ser um vetor (como mostrei antes), então para nosso kernel $3 times 3$:
 $
   K = mat(
     k_(0,0), k_(0,1), k_(0,2);
@@ -1200,7 +835,7 @@ $
   )
 $
 
-então $K_"col"$ será:
+termos que $K_"col"$ será:
 $
   K_"col" = mat(
     k_(0,0);
@@ -1220,39 +855,85 @@ $
   Y_"col" = K_"col"^T X_"col" + b 
 $
 
-matematicamente, essa operação também não altera nada, pois no backward do filtro
+Aqui, a nova matriz $X_"col"$ tem dimensões $M dot N times (H_"out" dot W_"out")$ onde
 $
-  nabla_K L = X_"col" delta_"col"^T
+  H_"out" = floor((H+2P-M)/S + 1)   \
+
+  W_"out" = floor((W+2P-N)/S + 1)
 $
-e o backward do input
+
+e $K_"col"$ tem dimensão $M dot N$. Essa operação do *im2col* modifica a forma que a matriz é computada, no entanto, ela *melhora o cálculo do gradiente*. Se você se lembra bem, dado um input $X$ e um conjunto de pesos $W$ e viéses $b$, uma camada linear de uma rede neural é dada por $Y = W X + b$. Perceba que, após fazer o im2col, a convolução se torna uma camada linear, e o gradiente da função de perda $L$ fica tão simples quanto calcular o gradiente de uma camada linear! Nesse caso, se a nossa ufnção de perda é $L$, então o gradiente em respeito a $K_"col"$ será:
 $
-  nabla_(X_"col") L = K_"col" delta_"col"
+  nabla_(K_"col") L = X_"col" delta^T
 $
+onde o $delta$ é o gradiente da função de perda em respeito às camadas posteriores ($Y_"col"$ mais especificamente).
+
+No entanto, falamos isso tudo para uma imagem com apenas um canal. O que acontece quando a imagem tem múltiplos canais? Normalmente uma imagem padrão tem $3$ canais (vermelho, verde e azul) e conforme ela vai passando dentro de uma arquitetura de rede convolucional, a quantidade só aumenta. Vamos definir $X$ como a nossa imagem com $C$ canais:
+$
+  X = (X^((1)), X^((2)), ..., X^((C)))
+$
+a representação acima *não é uma matriz em blocos*, para facilitar a visualização, imagine como uma lista com várias matrizes $2$D, logo, $X in RR^(H times W times C)$. Nós vamos aplicar o im2col em *cada canal da imagem separadamente*, dessa forma, obtemos as $C$ matrizes:
+$
+  X^((1))_"col", X^((2))_"col", ..., X^((C))_"col"
+$
+depois, vamos concatenar todas elas em uma única matriz vertical
+$
+  X_"col" = mat(
+    X^((1))_"col";
+    X^((2))_"col";
+    dots.v;
+    X^((C))_"col"
+  )
+$
+*Agora sim* isso é uma representação de uma matriz $2$D em *blocos*. Para uma imagem com $C$ canais, o filtro $K$ *também* terá $C$ canais, de forma que cada canal do filtro será aplicado ao respectivo canal da imagem. Logo, o filtro $K$ terá dimensões $M times N times C$. Então aplicaremos a mesma lógica nele que fizemos com $X$, só que em vez de uma matriz, vamos ter um vetor, então teremos:
+$
+  K_"col" = mat(
+    K^((1))_"col";
+    K^((2))_"col";
+    dots.v;
+    K^((C))_"col"
+  )
+$
+
+De forma que $K_"col"$ é um vetor com $M dot N dot C$ elementos e $X_"col"$ é uma matriz de dimensões $(M dot N dot C) times (H_"out" dot W_"out")$. Agora conseguimos aplicar a mesma lógica que aplicamos para uma imagem com um único canal, e teremos:
+$
+  Y_"col" = K_"col"^T X_"col" + b
+$
+onde $Y_"col"$ será um vetor com $(H_"out" dot W_"out")$ elementos. Mas ainda não terminamos! Em uma única camada convolucional, costuma-se aplicar *múltiplos filtros*, de forma que cada filtro vai gerar uma feature map diferente e capturar um tipo de característica distinta das imagens.
+
+Vamos então renomear algumas coisas, agora chamaremos a quantidade de *canais da imagem* como $C_"in"$ e a quantidade de *filtros que aplicaremos na imagem* como $C_"out"$. Então, cada filtro terá dimensões $M times N times C_"in"$ e teremos $C_"out"$ filtros. Uma abordagem que podemos pensar de cara, é fazer o que fizemos anteriormente para *cada filtro separadamente*. Vamos supor então que fazemos isso, e chamamos de $Y_"col"^((j))$ o resultado da convolução do filtro $j$ com a imagem. Sabemos que cada um desses $Y_"col"^((j))$ será um vetor com $(H_"out" dot W_"out")$ elementos. Então será que seria interessante *empilhar eles em uma matriz*?
+$
+  Y_"col" = mat(
+    Y_"col"^((1)), Y_"col"^((2)), dots, Y_"col"^((C_"out"))
+  ) in RR^((H_"out" dot W_"out") times C_"out")
+$
+
+Na verdade, isso é muito útil sim! Se você se lembrar das propriedades de matrizes em blocos, vai perceber que:
+$
+  Y_"col" = X_"col"^T K_"col" + b
+$
+onde
+$
+  X_"col" = mat(
+    X^((1))_"col";
+    X^((2))_"col";
+    dots.v;
+    X^((C_"in"))_"col"
+  ) in RR^((M dot N dot C_"in") times (H_"out" dot W_"out"))   \
+$
+$
+  K_"col" = mat(
+    K^((1))_"col";
+    K^((2))_"col";
+    dots.v;
+    K^((C_"out"))_"col"
+  ) in RR^((M dot N dot C_"in") times C_"out")
+$
+
+Dessa forma, conseguimos transformar toda a operação de convolução em múltiplos canais e com múltiplos filtros em uma única multiplicação de matrizes, o que é muito mais eficiente computacionalmente. Além disso, essa abordagem facilita o cálculo do gradiente durante o backpropagation, permitindo que a rede aprenda de forma mais eficaz, pois a lógica que falei sobre a camada linear de uma rede neural *se aplica aqui também*.
 
 === col2im
 Essa operação é mais utilizada para, a partir do gradiente de $X_"col"$, obtermos o gradiente com respeito de $X$ de volta para continuar as operações do backpropagation
-
-=== Aplicação como uma Multiplicação de Matrizes
-Como vimos, a maior parte das operações de convolução podem ser representadas como multiplicações de matrizes, o que permite que possamos utilizar bibliotecas otimizadas para multiplicação de matrizes, como BLAS e cuBLAS, para acelerar o treinamento das CNNs. Além disso, podemos utilizar técnicas de paralelização e distribuição para treinar redes profundas em grandes conjuntos de dados.
-
-Seja $X$ a imagem de entrada, podemos definir a saída da convolução como:
-$
-  Y = D_S dot K dot M dot D_P dot X
-$
-onde
-- $D_P$ é o operador de padding
-- $M$ é o operador de im2col
-- $K$ é o operador de multiplicação do kernel
-- $D_S$ é o operador de stride
-
-Então o backward será simplesmente a operação:
-$
-  nabla_X L = D_P^* dot M^* dot K^* dot D_S^* dot delta
-$
-- Crop $P^*$
-- col2im $M^*$
-- Kernel invertido $K^*$
-- Operador de expansão $D_S^*$ (O mesmo definido em @input-gradient-with-stride)
 
 == Pooling
 Para as definições a baixo, vamos considerar janelas já transformadas em colunas após a operação de im2col, e o stride já aplicado. Ou seja, a entrada da operação de pooling será um vetor $x in RR^(m)$, de forma que a operação é aplicada em cada coluna da matriz $X_"col"$
