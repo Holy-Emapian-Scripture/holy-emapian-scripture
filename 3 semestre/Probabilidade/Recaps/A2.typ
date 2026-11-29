@@ -402,7 +402,7 @@ Assim como em variáveis aleatórias discretas, as contínuas também possuem di
   $
 ]
 
-#theorem([Esperança e Variância])[
+#theorem([Média e Variância])[
   Seja $U ~ "Unif"(a,b)$, temos que
   $
     EE[U] = (a+b)/2   \
@@ -483,7 +483,7 @@ $
   $
 ]
 
-#theorem([])[
+#theorem()[
   Se $T ~ "Exp"(lambda)$ e $Y = a T$, então $Y ~ "Exp"(lambda/a)$
 ]
 #proof[
@@ -566,4 +566,285 @@ Outro ponto interessante é que a exponencial é a *única distribuição contí
 ]
 
 == Gamma
-Antes de entrar em detalhes da distribuição em si, precisamos antes definir uma função que vamos utilizar bastante e algumas de suas propriedades.
+Antes de entrar em detalhes da distribuição em si, precisamos antes definir uma função que vamos utilizar bastante e algumas de suas propriedades. A *função gamma*
+
+=== A Função Gamma
+
+#definition([Função Gamma])[
+  Para um $alpha > 0$, definimos a função gamma como
+  $
+    Gamma(alpha) = integral_0^infinity x^(alpha-1) e^(-x) dif x
+  $
+]
+
+#theorem[
+  Sempre que $Gamma(alpha)$ está bem definida, temos que
+  $
+    Gamma(alpha+1) = alpha Gamma(alpha)
+  $
+]<gamma-recursion>
+#proof[
+  $
+    Gamma(alpha+1) = integral_0^infinity x^alpha e^(-x) dif x = (-x^alpha e^(-x))|_0^infinity + alpha integral_0^infinity x^(alpha-1) e^(-x) dif x = alpha Gamma(alpha)
+  $
+]
+
+#theorem([Equivalência com Fatorial])[
+  Para qualquer inteiro positivo $n$, temos que
+  $
+    Gamma(n) = (n-1)!
+  $
+]
+#proof[
+  Caso base $n=1$: $Gamma(1) = 0! = 1$
+
+  Passo indutivo, assumindo que vale para $k$, ou seja, $Gamma(k) = (k-1)!$. Sabemos que, pelo @gamma-recursion, temos que
+  $
+    Gamma(k+1) = k Gamma(k) = k (k-1)! = k!
+  $
+]
+
+#theorem[
+  $
+    Gamma(1/2) = sqrt(pi)
+  $
+]
+#proof[
+  Dado que $integral_0^infinity e^(-x^2) dif x = sqrt(pi)/2$, temos que
+  $
+    Gamma(1/2) = integral_0^infinity e^(-x)/sqrt(x) dif x = integral_0^infinity (e^(-t^2) 2t) / t dif t = 2 integral_0^infinity e^(-t^2) dif t = sqrt(pi)
+  $
+]
+
+=== Distribuição
+Agora que conhecemos a função gamma, podemos definir a distribuição gamma. Vamos manter o cenário que vimos na distribuição exponencial, onde temos uma variável aleatória $X$ que mede a quantidade de vezes que um evento ocorre dentro de um intervalo de tempo específico $[0,t]$ (por exemplo, quantos clientes chegam em uma loja dentro de $1$ dia). No entanto, haviamos definido $T$ como sendo o momento em que o *primeiro* evento ocorreu, e a distribuição exponencial mede justamente isso. E se quisermos saber o momento em que o *segundo* evento ocorreu? Ou o terceiro? Ou o $n$-ésimo? É aí que entra a distribuição gamma, que mede o momento em que o $n$-ésimo evento ocorre. Pela mesma lógica de antes, se o momento que o $n$-ésimo evento ocorreu $T$ é maior que $t$, então o número de eventos que ocorreram dentro do intervalo é *menor* que $n$.
+$
+  PP(T > t) = PP(X < n) = sum_(k=0)^(n-1) (lambda t)^k / k! e^(-lambda t)   \
+
+  => F_T (t) = 1 - sum_(k=0)^(n-1) (lambda t)^k / k! e^(-lambda t)
+$
+Derivando ambos os lados para achar a fdp, temos que
+$
+  f_T (t) = (lambda^n t^(n-1) / (n-1)!) e^(-lambda t)
+$
+
+No entanto, estamos trabalhando com variáveis contínuas, então podemos generalizar o $n$ para qualquer número real positivo $alpha$, para isso trocamos o $(n-1)!$ por $Gamma(alpha)$
+
+#definition([Distribuição Gamma])[
+  Sejam $alpha, lambda > 0$. Dizemos que a variável aleatória contínua $Z$ tem distribuição gamma com parâmetros $alpha$ e $lambda$ ($Z ~ Gamma(alpha, lambda)$) se sua fdp é dada por
+  $
+    f_Z (z) = lambda^alpha / Gamma(alpha) z^(alpha-1) e^(-lambda z) quad forall z >= 0
+  $
+]<gamma-distribution>
+
+#theorem([Média e Variância])[
+  Seja $Z ~ Gamma(alpha, lambda)$, temos que
+  $
+    EE[Z] = alpha / lambda    \
+
+    VV[Z] = alpha / lambda^2
+  $
+]
+#proof[
+  $
+    EE[Z] = integral_0^infinity z f_Z (z) dif z = 1 / Gamma(alpha) integral_0^infinity (lambda z)^(alpha) e^(-lambda z) dif z
+  $
+  Se definirmos $x = lambda z$, então $dif x = lambda dif z$, logo:
+  $
+    EE[Z] = 1 / Gamma(alpha) integral_0^infinity x^alpha e^(-x) (dif x) / lambda = 1 / (lambda Gamma(alpha)) Gamma(alpha+1) = alpha / lambda
+  $
+  Agora vamos calcular $EE[Z^2]$ para assim obtermos a variância:
+  $
+    EE[Z^2] = integral_0^infinity z^2 f_Z (z) dif z = 1 / (lambda Gamma(alpha)) integral_0^infinity (lambda z)^(alpha+1) e^(-lambda z) dif z
+  $
+  utilizando da mesma substituição $x = lambda z$:
+  $
+    EE[Z^2] = 1 / (lambda^2 Gamma(alpha)) integral_0^infinity x^(alpha+1) e^(-x) dif x = 1 / (lambda^2 Gamma(alpha)) Gamma(alpha+2) = ((alpha+1) alpha) / lambda^2
+  $
+  Agora podemos aplicar a definição de variância:
+  $
+    VV[Z] = EE[Z^2] - (EE[Z])^2 = ((alpha+1) alpha) / lambda^2 - (alpha / lambda)^2 = alpha / lambda^2
+  $
+]
+
+#theorem[
+  Se $X ~ Gamma(alpha, lambda)$ e $Z = lambda X$, então $Z ~ Gamma(alpha, 1)$
+]
+#proof[
+  Utilizando do @monotonic-transformation-density, temos que
+  $
+    f_Z (z) &= (f_X (x)) / lambda   \
+    
+    &= 1/lambda lambda^alpha / Gamma(alpha) x^(alpha-1) e^(-lambda x)   \
+  $
+  Agrupando $lambda x = z$ temos que:
+  $
+    f_Z (z) = 1 / Gamma(alpha) z^(alpha-1) e^(-z)
+  $
+]
+
+== Normal
+A distribuição normal é a mais famosa de todas, aparecendo em basicamente todos os tipos de aplicação. Ela é muito queridinha pois tem diversas propriedades interessantes para certas aplicações e tem vários teoremas que a envolvem, como o Teorema Central do Limite. No entanto, por enquanto, vamos só enunciar ela e suas propriedades. Do contrário das anteriores, a distribuição normal não possui uma história tão intuitiva, mas ela é muito utilizada para modelar fenômenos naturais, como altura de pessoas, peso, temperatura, entre outros.
+
+#definition([Distribuição Normal])[
+  Dizemos que uma variável aleatória contínua $X$ tem distribuição normal com média $mu$ e desvio-padrão $sigma > 0$ ($X ~ cal(N)(mu, sigma^2)$) se sua fdp é dada por
+  $
+    f_X (x) = 1/(sigma sqrt(2 pi)) exp{-(x-mu)^2 / (2 sigma^2)}
+  $
+]
+
+Nas distribuições anteriores, a gente colocou um teorema para média e variância, no entanto esses valores são parâmetros que você passa para normal. É possível demonstrar, mas não faremos aqui que, se $X ~ cal(N)(mu, sigma^2)$, então $EE[X] = mu$ e $VV[X] = sigma^2$.
+
+#theorem([Simetria da Normal em torno da média])[
+  Seja $X ~ cal(N)(mu, sigma^2)$, com fdp $f_X (x)$, temos que
+  $
+    f_X (mu - x) = f_X (mu + x)
+  $
+]<normal-symmetry>
+#proof[
+  Dado um $x$ qualquer, aplicamos:
+  $
+    f_X (mu - x) = 1/(sigma sqrt(2 pi)) exp{-(mu - x - mu)^2 / (2 sigma^2)} = 1/(sigma sqrt(2 pi)) exp{-(x)^2 / (2 sigma^2)}
+  $
+  $
+    f_X (mu + x) = 1/(sigma sqrt(2 pi)) exp{-(mu + x - mu)^2 / (2 sigma^2)} = 1/(sigma sqrt(2 pi)) exp{-(x)^2 / (2 sigma^2)}
+  $
+]
+
+#theorem([Transformação Linear de uma Normal])[
+  Seja $X ~ cal(N)(mu, sigma^2)$ e $Y = a X + b$, então $Y ~ cal(N)(a mu + b, a^2 sigma^2)$
+]
+#proof[
+  Pela linearidade da esperança, temos que $EE[Y] = a EE[X] + b = a mu + b$. Pela definição de variância, temos que $VV[Y] = VV[a X + b] = a^2 VV[X] = a^2 sigma^2$. Como a distribuição normal é completamente definida por sua média e variância, temos que $Y ~ cal(N)(a mu + b, a^2 sigma^2)$
+]
+
+#corollary([Normalização de uma Normal])[
+  Seja $X ~ cal(N)(mu, sigma^2)$, então $Z = (X - mu)/sigma ~ cal(N)(0,1)$
+]
+
+Por enquanto, vamos enunciar apenas essas propriedades. A Normal tem diversas outras características interessantes, mas nós vamos ver no decorrer do documento.
+
+== Universalidade da Uniforme
+Esse é um teorema muito útil, mas confuso de entender. Optei por colocar ele no final da seção de distribuições para que você se acostumasse com elas antes de ler esse teorema. Antes de elaborar sobre seu significado, vamos enunciar ele e o demonstrar
+
+#theorem([Universalidade da Uniforme])[
+  Seja $F$ uma função de distribuição acumulada de uma variável aleatória *contínua* e $F$ sendo *estritamente crescente* (ou seja, $F$ possui uma inversa), então temos que:
+  + Seja $U ~ "Unif"(0,1)$ e $X = F^(-1) (U)$, então $X$ é uma variável aleatória contínua com distribuição acumulada $F$
+  + Se $X$ é uma variável aleatória contínua com distribuição acumulada $F$, então $U = F(X)$ é uma variável aleatória contínua com distribuição uniforme no intervalo $(0,1)$
+]
+#proof[
+  Analidando a primeira afirmação, defina $U ~ "Unif"(0,1)$ e $X = F^(-1) (U)$.
+  $
+    PP(X <= x) = PP(F^(-1) (U) <= x) = PP(U <= F(x)) = PP(U <= u)
+  $
+  pois havíamos definido que $u = F(x)$
+
+  Para a segunda afirmação, seja $F$ a distribuição acumulada de uma variável aleatória contínua $X$ e queremos achar a distribuição de $U = F(X)$. Vale ressaltar que $F(X) != PP(X<=X)$, mas sim, aplicar a função diretamente em $X$. Por exemplo, suponha que $F(x) = 1 - e^(-lambda x)$, então $F(X) = 1 - e^(-lambda X)$, que é uma variável aleatória. Temos então
+  $
+    PP(U<=u) = PP(F(X) <= u) = PP(X <= F^(-1)(u)) = F(F^(-1)(u)) = u
+  $
+  como $u in (0,1)$, isso indica que $U ~ "Unif"(0,1)$
+]
+
+O que esse teorema quer me dizer? Ele quer dizer que, se eu tenho uma variável aleatória contínua com distribuição acumulada $F$, então eu consigo transformar ela em uma variável aleatória uniforme no intervalo $(0,1)$ aplicando a função $F$ diretamente nela. Mas qual que é a intuição por trás dessa transformação bizarra? Suponha que $X$ é a altura de uma pessoa sorteada ao acaso dentro de um gurpo. Se $F(x) = 0.9$, isso significa que $90\%$ das pessoas tem altura menor que $x$. Se eu sortear uma pessoa, qual é a chance de ela estar $75\%$ abaixo da altura $x$? A chance é de $75\%$! Justamente o que falamos de
+$
+  PP(F(X)<=u) = u
+$
+
+Mas e a volta? Sabemos que $U$ vive dentro do intervalo $(0,1)$. Podemos interpretar $U$ como uma probabilidade, do que? Não importa, mas é uma probabilidade. Se eu tenho essa probabilidade, quando eu pego ela e jogo dentro de um domínio $RR$ (justamente o que a função $F^(-1)$ faz), é como se eu dissesse: _"A probabilidade $0.2$ vai ser do ponto $x=1.6$, já a probabilidade $0.8$ vai ser do ponto $x=2.3$"_. Utilizando da minha analogia anterior com alturas, é como se eu falasse: _"$20\%$ da minha população vai estar abaixo da altura $x=1.6$, já $80\%$ vai estar abaixo da altura $x=2.3$"_. Mas com essa definição, fica bem óbvio que a distribuição acumulada dessa minha altura vai ser a regra inversa que eu usei pra assinalar as probabilidades (se eu falei que $0.8$ é a probabilidade de estar abaixo de $x=2.3$, então eu preciso da função que me diga que a probabilidade de estar abaixo de $x=2.3$ é $0.8$), como eu usei $F^(-1)$ para assinalar as probabilidades, então a distribuição acumulada vai ser justamente $F$.
+
+#pagebreak()
+
+#align(center+horizon)[
+  = Variáveis Aleatórias Contínuas Bidimensionais
+]
+
+#pagebreak()
+
+== Introdução
+Essa seção é mais focada para o curso de Ciência de Dados, afinal, como isso me ajuda nas minhas análises? Suponha que no meu dataset, temos duas colunas: "Tamanho de Terreno" e "Preço do Terreno". Intuitivamente, conseguimos saber que essas duas variáveis tem uma relação, mas como quantificar isso? Como talvez tentar prever uma dado que sabemos o valor da outra? Isso é possível? É aí que entramos no âmbito de trabalhar com múltiplas variáveis aleatórias.
+
+O âmbito de multivariação é bem complexo, e trata com $n$ variáveis de uma vez. Aqui nós abordaremos num contexto de *duas variáveis*, mas *todos* os teoremas são aplicáveis para $n$ variáveis. A ideia é que, se conseguimos entender o caso de duas variáveis, conseguimos generalizar para $n$ variáveis facilmente.
+
+== Definições
+Com variáveis únicas contínuas e discretas, nós definiamos suas distribuições para estar dentro de um intervalo. No entanto, com duas variáveis, precisamos definir uma *distribuição conjunta* que dita como *ambas as variáveis* se comportam.
+
+#definition([Densidade Conjunta])[
+  Uma função de densidade conjunta $f_(X,Y) (x, y)$ das variáveis aleatórias $X$ e $Y$ é uma função que satisfaz:
+  $
+    PP((X,Y) in A) = integral_A f_(X,Y) (x,y) dif x dif y quad (A subset.eq RR^2)
+  $
+  de forma que elas satisfaz as seguintes propriedades:
+  + $f_(X,Y) (x, y) >= 0 quad forall (x,y) in RR^2$
+  + $integral_(RR^2) f_(X,Y) (x,y) dif x dif y = 1$
+]
+
+Também podemos expandir as definições de média e variância para o caso de duas variáveis aleatórias.
+
+#definition([Média e Variância])[
+  Dada uma função de densidade conjunta $f_(X,Y) (x, y)$, temos que:
+  $
+    EE[X] = integral_(RR^2) x f_(X,Y) (x,y) dif x dif y    \
+
+    EE[Y] = integral_(RR^2) y f_(X,Y) (x,y) dif x dif y    \
+
+    VV[X] = EE[X^2] - (EE[X])^2    \
+
+    VV[Y] = EE[Y^2] - (EE[Y])^2
+  $
+]
+
+De forma que o teorema do @lotus também vale aqui com uma pequena alteração
+
+#theorem([LOTUS Multivariado])[
+  Seja $g(x, y)$ uma função de duas variáveis, e $f_(X,Y) (x, y)$ a função de densidade conjunta de $X$ e $Y$. Então:
+  $
+    EE[g(X, Y)] = integral_(RR^2) g(x, y) f_(X,Y) (x,y) dif x dif y
+  $
+]
+
+Conseguimos também obter a densidade marginal de uma variável aleatória contínua a partir da densidade conjunta, assim como fizemos com variáveis discretas. Nas discretas, fazemos:
+$
+  PP(X=x) = sum_(y in RR) PP(X=x, Y=y)
+$
+
+#theorem([Densidade Marginal])[
+  Seja $f_(X,Y) (x, y)$ a densidade conjunta de $X$ e $Y$. Então, a densidade marginal de $X$ é dada por
+  $
+    f_X (x) = integral_(-infinity)^(infinity) f_(X,Y) (x,y) dif y
+  $
+  e a densidade marginal de $Y$ é dada por
+  $
+    f_Y (y) = integral_(-infinity)^(infinity) f_(X,Y) (x,y) dif x
+  $
+]
+
+Como estamos trabalhando com duas variáveis, podemos também definir probabilidades condicionais!
+
+#definition([Distribuição condicional])[
+  Dadas duas v.a contínuas $X$ e $Y$ com densidade conjunta $f_(X,Y) (x, y)$, a distribuição condicional de $X$ dado que $Y=y$ é dada por
+  $
+    f_(X|Y) (x|y) = (f_(X,Y) (x,y)) / (f_Y (y))
+  $
+]
+
+Com essa definição, conseguimos também definir a esperança condicional de $X$ dado que $Y=y$:
+
+#definition([Esperança condicional])[
+  Dadas duas v.a contínuas $X$ e $Y$ com densidade conjunta $f_(X,Y) (x, y)$, a esperança condicional de $X$ dado que $Y=y$ é dada por
+  $
+    EE[X|Y=y] = integral_(-infinity)^(infinity) x f_(X|Y) (x|y) dif x
+  $
+]
+
+Não só isso, como a definição de independência também se mantém para variáveis contínuas, mas com uma pequena alteração. Nas discretas, dizemos que $X$ e $Y$ são independentes se
+$
+  PP(X=x, Y=y) = PP(X=x) PP(Y=y)
+$
+
+#definition([Independência])[
+  Duas v.a contínuas $X$ e $Y$ são independentes se
+  $
+    f_(X,Y) (x,y) = f_X (x) f_Y (y)
+  $
+]
