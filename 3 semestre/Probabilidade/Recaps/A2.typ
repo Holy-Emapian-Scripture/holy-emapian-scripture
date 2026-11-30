@@ -731,7 +731,7 @@ Esse é um teorema muito útil, mas confuso de entender. Optei por colocar ele n
   Seja $F$ uma função de distribuição acumulada de uma variável aleatória *contínua* e $F$ sendo *estritamente crescente* (ou seja, $F$ possui uma inversa), então temos que:
   + Seja $U ~ "Unif"(0,1)$ e $X = F^(-1) (U)$, então $X$ é uma variável aleatória contínua com distribuição acumulada $F$
   + Se $X$ é uma variável aleatória contínua com distribuição acumulada $F$, então $U = F(X)$ é uma variável aleatória contínua com distribuição uniforme no intervalo $(0,1)$
-]
+]<uniform-universality>
 #proof[
   Analidando a primeira afirmação, defina $U ~ "Unif"(0,1)$ e $X = F^(-1) (U)$.
   $
@@ -752,6 +752,25 @@ $
 $
 
 Mas e a volta? Sabemos que $U$ vive dentro do intervalo $(0,1)$. Podemos interpretar $U$ como uma probabilidade, do que? Não importa, mas é uma probabilidade. Se eu tenho essa probabilidade, quando eu pego ela e jogo dentro de um domínio $RR$ (justamente o que a função $F^(-1)$ faz), é como se eu dissesse: _"A probabilidade $0.2$ vai ser do ponto $x=1.6$, já a probabilidade $0.8$ vai ser do ponto $x=2.3$"_. Utilizando da minha analogia anterior com alturas, é como se eu falasse: _"$20\%$ da minha população vai estar abaixo da altura $x=1.6$, já $80\%$ vai estar abaixo da altura $x=2.3$"_. Mas com essa definição, fica bem óbvio que a distribuição acumulada dessa minha altura vai ser a regra inversa que eu usei pra assinalar as probabilidades (se eu falei que $0.8$ é a probabilidade de estar abaixo de $x=2.3$, então eu preciso da função que me diga que a probabilidade de estar abaixo de $x=2.3$ é $0.8$), como eu usei $F^(-1)$ para assinalar as probabilidades, então a distribuição acumulada vai ser justamente $F$.
+
+Mas como exatamente essa propriedade é útil? Hoje em dia você tem várias bibliotecas de programação que geram números aleatórios com a distribuição que você escolher, mas imagina que você, por algum motivo (talvez sua empresa te queira ver sofrer), não pode utilizar essas bibliotecas, como você faria para obter uma variável aleatória $T$ com distribuição exponencial, por exemplo? Para gerar uma variável aleatória uniforme entre $0$ e $1$ é bem fácil, seus chefes deixaram você pegar uma função pronta que gera números aleatórios uniformes entre $0$ e $1$, mas não te deixaram utilizar nenhuma função pronta que gere números aleatórios com distribuição exponencial. Como você faria? Pelo @uniform-universality, você poderia gerar um número a partir dessa função e aplicar a função inversa da distribuição acumulada da exponencial! Veja o código de exemplo a seguir
+
+```python
+import math
+import random
+
+def exponencial(lam: float) -> float:
+    """Gera uma amostra Exp(lam) pelo método da transformada inversa."""
+    if lam <= 0:
+        raise ValueError("lambda deve ser positivo")
+
+    u = random.random()  # uniforme em [0, 1)
+    return -math.log1p(-u) / lam
+```
+
+Essa função pega o valor $u$ e aplica a inversa da distribuição acumulada da exponencial, que é $F^(-1)(u) = -ln(1-u)/lambda$. A função `math.log1p` é utilizada para calcular o logaritmo natural de $1-u$ de forma mais precisa para valores pequenos de $u$.
+
+Mesmo que você não precise implementar isso, vale ressaltar que pode ocorrer de você querer implementar uma distribuição que não existe pronta em nenhuma biblioteca, e nesse caso, você pode utilizar do @uniform-universality para gerar números aleatórios com a distribuição que você quiser.
 
 #pagebreak()
 
@@ -801,7 +820,7 @@ De forma que o teorema do @lotus também vale aqui com uma pequena alteração
   $
     EE[g(X, Y)] = integral_(RR^2) g(x, y) f_(X,Y) (x,y) dif x dif y
   $
-]
+]<lotus-multivariate>
 
 Conseguimos também obter a densidade marginal de uma variável aleatória contínua a partir da densidade conjunta, assim como fizemos com variáveis discretas. Nas discretas, fazemos:
 $
@@ -848,3 +867,281 @@ $
     f_(X,Y) (x,y) = f_X (x) f_Y (y)
   $
 ]
+
+== Propriedades e Teoremas
+
+Com essas definições, podemos agora enunciar alguns teoremas interessantes dentro desse contexto.
+
+=== Independência
+
+#theorem[
+  $X$ e $Y$ são independentes $<=>$ $f_(X,Y) (x,y) = g(x) h(y)$ dentro de um retângulo $[a,b] times [c,d]$
+]
+#proof[
+  Definindo $[a,b] times [c,d] = A$, vamos começar pela volta
+  $
+    f_(X,Y) (x,y) = g(x) h(y) => integral_(RR^2) g(x) h(y) dif x dif y = integral_a^b g(x) dif x integral_c^d h(y) dif y = 1
+  $
+  se definirmos:
+  $
+    f_X (x) = g(x) integral_(c)^(d) h(y) dif y    \
+
+    f_Y (y) = h(y) integral_(a)^(b) g(x) dif x
+  $
+  vamos ter que
+  $
+    f_(X) (x) f_Y (y) = g(x) h(y) integral_(c)^(d) h(y) dif y integral_(a)^(b) g(x) dif x = g(x) h(y) = f_(X,Y) (x,y)
+  $
+
+  Para a ida, basta escolhermos $g(x) = f_X (x)$ e $h(y) = f_Y (y)$
+]
+
+Esse teorema é útil para conseguirmos identificar facilmente quando duas variáveis são independentes. Se a densidade conjunta delas for um produto de duas funções, uma que depende apenas de $x$ e outra que depende apenas de $y$, então elas são independentes, mesmo que as funções em si não sejam densidades. Parece confuso como isso pode ser possível, mas acontece que ao integrar ambas, os seus valores se compensam.
+
+#example[
+  Tome no quadrado $[0,1] times [0,1]$ a seguinte densidade
+  $
+    f_(X,Y) (x,y) = 4 x y
+  $
+  aqui, tomamos
+  $
+    f_(X) (x) = x   \
+
+    f_Y (y) = 4 y
+  $
+
+  nenhuma é uma densidade, veja:
+  $
+    integral_0^1 f_X (x) dif x = 1/2 != 1    \
+
+    integral_0^1 f_Y (y) dif y = 2 != 1
+  $
+  no entanto, multiplicando ambas, temos que
+  $
+    integral_0^1 integral_0^1 f_X (x) f_Y (y) dif x dif y    \
+
+    => integral_0^1 f_X (x) dif x integral_0^1 f_Y (y) dif y    \
+
+    => 1/2 dot 2 = 1
+  $
+  Logo, como integra $1$ e é sempre positivo, temos que $f_(X,Y) (x,y)$ é uma densidade conjunta, e como ela é um produto de duas funções, temos que $X$ e $Y$ são independentes
+]
+
+Vale ressaltar que para que o teorema seja válido, toda a função de densidade deve estar dentro do retângulo. Se houver massa fora dele (se a função for diferente de $0$ fora do retângulo), *nada se pode concluír sobre a dependência de $X$ e $Y$*.
+
+=== Esperança Condicional e Covariância sobre Independência
+O próximo teorema traz uma concretização matemática de uma intuição que temos quando falamos de $EE[X|Y]$. Quando pensamos em duas variáveis aleatórias, se o valor de $Y$ tem algum poder sobre o valor de $X$, é natural pensar que $EE[X|Y]$ será diferente para cada valor de $Y$. Porém, se $X$ e $Y$ são independentes, então o valor de $Y$ não tem influência sobre o valor de $X$, logo, a esperança condicional de $X$ dado que $Y=y$ será a mesma para qualquer valor de $y$, e será igual à esperança de $X$.
+
+#theorem[
+  Se $X$ e $Y$ são independentes, então $EE[X|Y=y] = EE[X]$ e $"Cov"(X,Y) = 0$
+]
+#proof[
+  Sabemos que $"Cov"(X,Y) = EE[X Y] - EE[X] EE[Y]$. Vamos calcular $EE[X Y]$ e mostrar que $EE[X Y] = EE[X] EE[Y]$, o que implica que $"Cov"(X,Y) = 0$. Pelo @lotus-multivariate, temos que
+  $
+    EE[X Y] &= integral_(RR^2) x y f_(X,Y) (x,y) dif x dif y   \
+
+    &= integral_(RR^2) x y f_X (x) f_Y (y) dif x dif y   \
+
+    &= integral_(RR) x f_X (x) dif x integral_(RR) y f_Y (y) dif y   \
+
+    &= EE[X] EE[Y]
+  $
+
+  Já para a esperança condicional, temos que
+  $
+    EE[X|Y=y] &= integral_(-infinity)^(infinity) x f_(X|Y) (x|y) dif x    \
+
+    &= integral_(-infinity)^(infinity) x (f_(X,Y) (x,y)) / (f_Y (y)) dif x    \
+
+    &= integral_(-infinity)^(infinity) x (f_X (x) f_Y (y)) / (f_Y (y)) dif x    \
+
+    &= integral_(-infinity)^(infinity) x f_X (x) dif x = EE[X]
+  $
+]
+
+=== Transformações
+Agora voltamos ao mesmo problema que tinhamos no primeiro capítulo desse documento, dado que eu tenho duas variáveis aleatórias, e eu aplico uma função nelas gerando duas novas variáveis, como eu consigo achar a densidade conjunta dessas novas variáveis?
+
+#theorem[
+  Sejam $X$ e $Y$ duas v.a contínuas com densidade conjunta $f_(X,Y) (x,y)$, e seja $W = g(X,Y)$ e $Z = h(X,Y)$, vamos ter que
+  $
+    f_(W,Z) (w,z) = f_(X,Y) (x,y) |J| quad forall (w,z) in RR^2   \
+
+    J = mat(
+      (partial x) / (partial w), (partial x) / (partial z);
+
+      (partial y) / (partial w), (partial y) / (partial z)
+    )
+  $
+
+  De forma que $J$ nunca se anula na região de interesse, a função $g$ e $h$ são *bijetivas* (ou seja, possuem inversas) e $f_(X,Y)$ é contínua em seu domínio
+]
+#proof[
+  A demonstração formal não foi abordada e nem é necessária, no entanto, vamos analisar uma demonstração um pouco mais intuitiva.
+
+  Seja $R$ a região de interesse onde $(X,Y)$ está definido e $T$ a transformação que leva $(X,Y)$ para $(W,Z)$, temos como premissa que $T$ é uma transformação bijetiva de $R$ para $T(R)$. Ou seja:
+  $
+    PP((X,Y) in R) = PP((W,Z) in T(R))    \
+
+    integral_R f_(X,Y) (x,y) dif x dif y = integral_(T(R)) f_(W,Z) (w,z) dif w dif z
+  $
+  do cálculo multivariado, sabemos que:
+  $
+    integral_R f_(X,Y) (x,y) dif x dif y = integral_(T(R)) f_(X,Y) (x,y) |(partial(x,y))/(partial(w,z))| dif w dif z    \
+
+    => f_(X,Y) (x,y) |(partial(x,y))/(partial(w,z))| = f_(W,Z) (w,z)
+  $
+]
+
+#example[
+  Seja $f_(X, Y) (x,y) = e^(-x-y)$ para $x > 0$ e $y > 0$ e $0$ caso contrário. Considere as transformações $W = X + Y$ e $Z = X - Y$. Primeiro, vamos inverter ambas as transformações para achar $X$ e $Y$ em função de $W$ e $Z$:
+  $
+    x = (w + z)/2    \
+    y = (w - z)/2
+  $
+  com isso, conseguimos ver o suporte de $W$ e $Z$
+  $
+    x > 0 => w + z > 0 => z > -w    \
+    y > 0 => w - z > 0 => z < w   \
+
+    => z in (-w, w) quad forall w > 0
+  $
+  Agora, vamos calcular o determinante jacobiano
+  $
+    lr(|mat(
+      (partial x) / (partial w), (partial x) / (partial z);
+
+      (partial y) / (partial w), (partial y) / (partial z)
+    )|) = lr(|mat(
+      1/2, 1/2;
+
+      1/2, -1/2
+    )|) = -1/2
+  $
+  logo, vamos aplicar o módulo desse determinante, que é $1/2$.
+
+  Aplicando a fórmula, vamos ter que
+  $
+    f_(W,Z) (w,z) = f_(X,Y) (x,y) |J| = 1/2 e^(-(w+z)/2 - (w-z)/2) = 1/2 e^(-w)
+  $
+
+  Perceba que essa função pode ser fatorada em $h(w) = 1/2 e^(-w)$ e $g(z) = 1$, no entanto, $W$ e $Z$ não são independentes, pois o seu suporte *não é um retângulo* (o suporte de $z$ depende diretamente de $w$).
+]
+
+== Adão e Eva
+São dois teoremas muito importantes dentro da probabilidade. Vamos enunciar cada um deles e depois vamos analisar o que eles significam.
+
+#theorem([Lei de Adão ou Iteratividade da Esperança])[
+  Seja $X$ e $Y$ duas v.a contínuas, temos que
+  $
+    EE[X] = EE[EE[X|Y]]
+  $
+]<adam-law>
+#proof[
+  $
+    EE[X|Y] = integral_(-infinity)^(infinity) x f_(X|Y) (x|y) dif x    \
+  $
+  perceba que isso é uma função de $y$, então, pelo @lotus-multivariate:
+  $
+    EE[EE[X|Y]] &= integral_(-infinity)^(infinity) EE[X|Y] f_Y (y) dif y    \
+    
+    &= integral_(-infinity)^(infinity) (integral_(-infinity)^(infinity) x f_(X|Y) (x|y) dif x) f_Y (y) dif y    \
+
+    &= integral_(-infinity)^(infinity) integral_(-infinity)^(infinity) x f_(X|Y) (x|y) f_Y (y) dif x dif y    \
+
+    &= integral_(-infinity)^(infinity) integral_(-infinity)^(infinity) x f_(X,Y) (x,y) dif x dif y    \
+
+    &= EE[X]
+  $
+]
+
+Esse teorema é muito útil! Imagine que temos uma aplicação e queremos saber a nota média de satisfação $X$. No entanto, dentro da nossa base, temos dois tipos de usuários, os prêmium, e os gratuitos. Sabemos também que $80\%$ dos usuários são *gratuitos* e $20\%$ são *prêmium*. Só que os usuários gratuitos não costumam responder os formulários, então com a tabela a seguir
+
+#figure(
+  table(
+    columns: 4,
+
+    table.header(
+      [plano], [proporção na base], [respostas], [nota média]
+    ),
+
+    [gratuito], [$0.8$], [$500$], [$6$],
+    [prêmium], [$0.2$], [$500$], [$9$]
+  )
+)
+
+Se tirássemos a média bruta da satisfação, teríamos $7.5$, só que isso tá enviezado, já que tá tratando como se metade da base fossem usuários prêmium, quando na verdade só $20\%$ são. O que o teorema de Adão nos diz é que podemos calcular a média de satisfação da seguinte forma:
+$
+  EE[X] = EE[EE[X|Y]] = sum_y EE[X|Y=y] PP(Y=y) = 6 dot 0.8 + 9 dot 0.2 = 6.6
+$
+Agora sim temos uma estimativa *consistente* da satisfação média da nossa base, e não uma estimativa enviesada.
+
+#theorem([Lei de Eva ou Iteratividade da Variância])[
+  Seja $X$ e $Y$ duas v.a contínuas, temos que
+  $
+    VV[X] = EE[VV[X|Y]] + VV[EE[X|Y]]
+  $
+]
+#proof[
+  Seja $g(Y) = EE[X|Y]$, pelo @adam-law, temos que $EE[g(Y)] = EE[X]$, logo:
+  $
+    EE[VV[X|Y]] = EE[EE[X^2|Y] - g(Y)^2] = EE[X^2] - EE[g(Y)^2]
+  $
+  temos também que
+  $
+    VV[EE[X|Y]] = EE[g(Y)^2] - (EE[g(Y)])^2 = EE[g(Y)^2] - (EE[X])^2
+  $
+  logo, vamos ter que:
+  $
+    EE[VV[X|Y]] + VV[EE[X|Y]] &= EE[X^2] - EE[g(Y)^2] + EE[g(Y)^2] - (EE[X])^2   \
+    
+    &= EE[X^2] - (EE[X])^2    \
+    
+    &= VV[X]
+  $
+]
+
+Com esse teorema, podemos analisar o cenário anterior com uma pequena alteração na pergunta. Antes, eu queria saber a méida de satisfação da minha base, mas agora, eu gostaria de saber *quanto da variância da minha satisfação é explicada pelo tipo de usuário*? Imagine que agora a minha tabela possui também uma variâinca pelo tipo de usuário:
+
+#figure(
+  table(
+    columns: 4,
+
+    table.header(
+      [plano], [proporção na base], [variância], [nota média]
+    ),
+
+    [gratuito], [$0.8$], [$4$], [$6$],
+    [prêmium], [$0.2$], [$1$], [$9$]
+  )
+)
+
+O que a pergunta está nos pedindo é:
+$
+  VV[EE[X|Y]] / VV[X]
+$
+
+Primeiro, calculamos:
+$
+  EE[VV[X|Y]] = 0.8 dot 4 + 0.2 dot 1 = 3.4
+$
+que representa a média da variância da satisfação *dentro de cada grupo*. Depois, calculamos:
+$
+  VV[EE[X|Y]] = 0.8 dot (6 - 6.6)^2 + 0.2 dot (9 - 6.6)^2 = 1.44
+$
+Que indica a variação entre as médias de cada grupo. Agora fica muito fácil de responder a pergunta:
+$
+  VV[X] = 3.4 + 1.44 = 4.84
+$
+$
+  VV[EE[X|Y]] / VV[X] = 1.44 / 4.84 approx 30\%
+$
+Ou seja, da variância que existe nas notas da satisfação, $30\%$ dela é explicada pelo tipo de usuário, e $70\%$ dela é explicada por outros fatores.
+
+#pagebreak()
+
+#align(center+horizon)[
+  = Momentos
+]
+
+#pagebreak()
