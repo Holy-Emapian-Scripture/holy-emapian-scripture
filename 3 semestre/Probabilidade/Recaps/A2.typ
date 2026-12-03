@@ -1145,3 +1145,502 @@ Ou seja, da variância que existe nas notas da satisfação, $30\%$ dela é expl
 ]
 
 #pagebreak()
+
+== Introdução
+Os momentos de uma distribuição são como as características do retrato falado da distribuição. Os momentos nos dão informações muito importantes sobre *como* a distribuição se comporta. É através dos momentos que conseguimos analisar, por exemplo, se uma distribuição é simétrica ou enviesada, se ela é mais achatada ou mais pontuda, entre outras características. Além disso, os momentos são muito utilizados para *estimar* parâmetros de distribuições, como média e variância.
+
+== Medidas de Centralidade
+Antes de adentrar nos momentos, vamos falar um pouco das medidas de centralidade de uma distribuição! Já vimos anteriormente o conceito de média, que indica mais ou menos o meio da distribuição. No entanto, a média não é a única medida de centralidade que existe.
+
+#definition([Mediana])[
+  Dizemos que $c$ é a mediana de uma variável aleatória $X$ se
+  $
+    PP(X <= c) = PP(X >= c) = 0.5
+  $
+]
+
+#definition([Moda])[
+  Para uma variável aleatória discreta $X$, dizemos que $c$ é a moda dessa variável se $c$ maximiza a função de massa de probabilidade, ou seja:
+  $
+    PP(X = c) >= PP(X = x) quad forall x in "Dom"(X)
+  $
+  Já se $X$ for uma variável aleatória contínua, a moda é o valor que maximiza a função de densidade de probabilidade.
+  $
+    f_X (c) >= f_X (x) quad forall x in RR
+  $
+]
+
+Cada uma dessas medidas de centralidade possuem suas vantagens, desvantagens, casos de bom uso ou de mal uso. Por exemplo, vamos supor que eu tenho um conjunto de dados com informações de casas e a coluna que eu to analisando é a "Preço da Casa", eu poderia dizer que essa coluna é uma variável aleatória com uma distribuição específica, e poderia dizer que o próximo valor que eu vou ver é uma dessas medidas de centralidade. A lógica por trás disso é que, se essas medidas são valores que são comuns de ver, faz sentido que o próximo valor que eu analisar será próximo deles.
+
+Mas como eu sei qual dessas medidas de centralidade é melhor para o meu caso? Essa análise requer um estudo mais aprofundado. Vamos supor que na sua empresa, se você errar o valor previsto para o preço da casa, você perde *muito* dinheiro. Então você quer que, ao prever o novo valor da casa, ele seja o *mais próximo possível do valor real*. Nesses casos, podemos utilizar o que chamamos de *funções de perca*. Um bom exemplo de função de perca é a seguinte:
+$
+  EE[(X - c)^2]
+$
+onde $c$ é a predição que você quer fazer. Essa função que mostrei, chamada de *perda quadrática*, pune sua predição $c$ se ela se afastar muito do valor real. Por exemplo, se $X=20.000$ e você previu $c=19.000$, a perda será de $1.000^2 = 1.000.000$, parece um valor baixo se erro, mas o quadrado da função faz com que ele cresça muito. Mas será que existe um valor de $c$ que minimiza essa função de perca? Existe sim, mas antes de partir para isso, vamos ver outra função de perca muito comum.
+
+Suponha que na empresa, você errar o valor previsto para o preço da casa não te faça perder tanto dinheiro, porém, a sua perca é *proporcional* ao que você errou. Ou seja, se você errou $1.000$, você perde $1.000$, se você errou $10.000$, você perde $10.000$. Nesse caso, podemos utilizar a seguinte função de perca:
+$
+  EE[ |X - c| ]
+$
+
+Todas essas funções de perca possuem uma solução *fechada* para a predição que as minimiza!
+
+#theorem()[
+  Seja $X$ uma variável aleatória com média $mu$ e mediana $m$, temos que:
+  - O valor de $c$ que minimiza a função de perca quadrática $EE[(X - c)^2]$ é $c = mu$
+  - O valor de $c$ que minimiza a função de perca absoluta $EE[ |X - c| ]$ é $c = m$
+]
+#proof[
+  Antes de demonstrar o teorema em si, vamos demonstrar uma identidade útil que vai nos ajudar da demonstração. Vamos mostrar que
+  $
+    EE[(X - c)^2] = VV[X] + (mu - c)^2
+  $
+  Lembrando que $mu = EE[X]$.
+  $
+    VV[X] &= VV[X - c]    \
+    &= EE[(X - c)^2] - (EE[X - c])^2    \
+    &= EE[(X - c)^2] - (EE[X] - c)^2    \
+    &= EE[(X - c)^2] - (mu - c)^2    \
+  $
+  Com essa identidade, e lembrando que $VV[X] >= 0$, então temos que
+  $
+    EE[(X - c)^2] >= EE[(X-mu)^2] quad forall c in RR
+  $
+  logo, o valor de $c$ que minimiza a função de perca quadrática é $c = mu$.
+
+  Para o segundo resultado, vamos fazer algumas manipulações algébricas na função de perca absoluta. Seja $a != m$, temos que mostrar que:
+  $
+    EE|X-a| >= EE|X-m| quad forall a in RR    \
+
+    <=> EE(|X-a| - |X-m|) >= 0 quad forall a in RR
+  $
+  vamos assumir que $m < a$ (o caso $m > a$ é análogo). Vamos ter então:
+  - Se $X <= m$, então $|X - a| - |X - m| = (a - X) - (m - X) = a - m$
+  - Se $X > m$, então $|X - a| - |X - m| = (X - a) - (X - m) = m - a$
+
+  Defina então as seguintes variáveis:
+  $
+    Y = |X - a| - |X - m|    \
+
+    I = cases(
+      1 quad -> X <= m,
+      0 quad -> X > m
+    )
+  $
+
+  Vamos ter então que:
+  $
+    EE[Y] = EE[Y dot I] + EE[Y dot (1 - I)]
+  $
+  como $Y$ e $I$ são independentes, temos que
+  $
+    EE[Y] &= (a-m) EE[I] + (m-a) EE[1-I]    \
+
+    &= (a-m) PP(X <= m) + (m-a) PP(X > m)    \
+
+    &= (a-m) PP(X <= m) + (m-a) (1 - PP(X <= m))    \
+
+    &= (a-m) [2 dot PP(X <= m) - 1]
+  $
+  Sabemos que, como $m < a$, a primeira parte é positiva, e pela definição de mediana, temos que $PP(X <= m) >= 0.5$, logo, a segunda parte também é positiva. Portanto, temos que $EE[Y] >= 0$, o que implica que
+  $
+    EE|X-a| >= EE|X-m| quad forall a in RR
+  $
+]
+
+Ao mesmo tempo que essas medidas de centralidade (além da variância) são muito úteis, elas não são suficientes pra descrever muitas características de uma distribuição. Veja esse exemplo:
+
+#figure(
+  image("images/A2/normal-and-lognormal.png"),
+  caption: [Imagem de uma $cal(N)(2,12)$ e uma log-normal com média e variância iguais]
+)
+
+A linha vermelha representa uma distribuição normal com média $2$ e variância $12$, enquanto a linha azul representa uma distribuição log-normal com média $2$ e variância $12$. Apesar de ambas possuírem a mesma média e variância, elas são completamente diferentes! A distribuição log-normal é assimétrica, enquanto a normal é simétrica. A distribuição log-normal é mais pontuda, enquanto a normal é mais achatada. Ou seja, essas medidas de centralidade não são suficientes para descrever completamente uma distribuição.
+
+Com isso em mente, chegou a hora de realmente definirmos os momentos e interpretar algumas características de uma distribuição a partir deles.
+
+== Definição
+
+#definition([Momento])[
+  Dada uma variável aleatória $X$ com média $mu$ e variãncia $sigma$, temos que
+  - O $n$-ésimo momento de $X$ é dado por $EE[X^n]$
+  - O $n$-ésimo momento central de $X$ é dado por $EE[(X - mu)^n]$
+  - O $n$-ésimo momento padronizado de $X$ é dado por $EE[((X - mu)/sigma)^n]$
+]
+
+Com essa definição de momentos, conseguimos definir algumas outras métricas muito úteis para avaliar distribuições!
+
+== Assimetria
+Quando falamos de distribuições, é interessante que possamos medir o que chamamos de *assimetria*. Não vamos dar uma definição formal logo de cara, mas pense na assimetria como medir se a pmf ou a pdf (depende se a variável é discreta ou contínua) é _"torta"_. Para dizer se uma distribuição é torta ou não, nós analisamos suas *caudas*. Para entendermos o que é a cauda, veja a seguinte imagem:
+
+#figure(
+  image("images/A2/beta-assymetric.png", width: 30%),
+  caption: [
+    Densidade da distribuição $"Beta"(2,8)$
+  ]
+)<beta-assymetry>
+
+Perceba que essa distribuição é meio torta, porque analisando sua moda, pra direita dela, a distribuição tem uma certa curvatura, enquanto para seu lado esquerdo, ela parece descer muito reto. Ambos os lados são *caudas*, no entanto, a do lado direito é uma *cauda pesada*, porque ela é bem mais curvada e achatada. Chamamos esse achatamento na cauda direita como *assimetria à direita* (assim como assimetria à esquerda é um achatamento na cauda esquerda)
+
+Só que ver isso no olho é meio complicado, então podemos definir uma medida para nos dizer o quão simétrica uma distribuição é!
+
+#definition([Assimetria])[
+  A assimetria de uma variável aleatória $X$ com média $mu$ e variância $sigma^2$ é o *terceiro momento normalizado*
+  $
+    "Skew"(X) = EE[((X-mu)/sigma)^3]
+  $
+]
+
+A ideia dessa definição é que, se o valor estiver longe de $0$, isso indica que a distribuição é *assimétrica*. Para pegarmos a ideia do porquê essa definição mede a assimetria, vamos considerar $X$ como uma variável discreta e $(X-mu)\/sigma = Y$, a definição da assimetria ficaria:
+$
+  "Skew"(X) = sum y^3 PP(X=x)
+$
+
+A ideia aqui é que, se os valores de $y$ estiverem muito longe de $0$, então eles vão *crescer muito*, e se não tiver um valor $-y$ que balanceie eles, o resultado do $"skew"$ vai ser puxado para um lado. Pegue por exemplo $X$ podendo assumir os valores ${-2,...,2}$ com probabilidade igual, temos então:
+$
+  mu = EE[X] = (-2 - 1 + 0 + 1 + 2)/5 = 0
+$
+$
+  sigma^2 = EE[(X - mu)^2] = ((-2)^2 + (-1)^2 + 0^2 + 1^2 + 2^2)/5 = (4 + 1 + 0 + 1 + 4)/5 = 2    \
+
+  sigma = sqrt(2)
+$
+
+Como $mu = 0$, temos $y = (x - mu)/sigma = x/sqrt(2)$, e então
+$
+  "Skew"(X)
+  &= sum_x ((x - mu)/sigma)^3 PP(X = x) \
+  &= 1/5 dot 1/(sqrt(2))^3 (
+    (-2)^3 + (-1)^3 + 0^3 + 1^3 + 2^3
+  ) \
+  &= 1/(10 sqrt(2)) (-8 - 1 + 0 + 1 + 8) \
+  &= 1/(10 sqrt(2)) dot 0 = 0
+$
+
+Como deu $0$, isso mostra que a distribuição é *simétrica*, veja como fica a PMF dessa variável em um gráfico:
+
+#figure(
+  image("images/A2/skew-x-pmf-symmetric.png", width: 70%),
+  caption: [
+    PMF da variável aleatória $X in {-2,...,2}$ com probabilidade uniformemente distribuida. Os pontos verdes são os pares ordenados $(x, PP(X=x))$
+  ]
+)
+
+No entanto, vamos supor que o valor $1$ tem uma probabilidade maior que os outros valores, vamos dar para $X$ a seguinte distribuição:
+$
+  PP(X=x) = cases(
+    0.4 -> x = 1,
+    0.15 "caso contrário"
+  )
+$
+
+veja como fica o gráfico da PMF
+
+#figure(
+  image("images/A2/skew-x-pmf-asymmetric.png"),
+  caption: [
+    Gráfico da PMF da variável $X in {-2,...,2}$ com distribuição $PP(X=1)=0.4$ e $PP(X=x)=0.15$ cas contrário. Os pontos vermelhos são os pares ordenados $(x, PP(X=x))$ e a linha verde é a média da distribuição
+  ]
+)<skew-x-pmf-assymetric>
+
+Essa distribuição é claramente assimétrica por conta do pico que se tem em $X=1$, vejamos como a medida que definimos se comporta com isso:
+
+$
+  mu = (-2)(0.15) + (-1)(0.15) + 0(0.15) + 1(0.4) + 2(0.15) = 0.25
+$
+$
+  sigma^2 &= EE[X^2] - mu^2   \
+  
+  &= (4 dot 0.15 + 1 dot 0.15 + 0 + 1 dot 0.4 + 4 dot 0.15) - 0.25^2    \
+  
+  &= 1.75 - 0.0625    \
+  
+  &= 1.6875   \
+$
+$
+  sigma = sqrt(1.6875) approx 1.299, quad sigma^3 approx 2.192
+$
+
+Como $sigma$ é constante, ele sai da soma:
+$
+  "Skew"(X) = 1/sigma^3 sum_x (x - mu)^3 PP(X=x)    \
+  
+  (-2.25)^3 (0.15) + (-1.25)^3 (0.15) + (-0.25)^3 (0.15) + (0.75)^3 (0.4) + (1.75)^3 (0.15) \
+
+  approx -1.709 - 0.293 - 0.002 + 0.169 + 0.804 \
+
+  = -1.031
+$
+$
+  "Skew"(X) approx (-1.031)/2.192 approx -0.47
+$
+
+O Skew ficou negativo, indicando uma *assimetria à esquerda*, ou seja, o lado esquerdo tem uma *cauda* na distribuição mais pesada. Outro exemplo de assimetria é o da @beta-assymetry no início dessa seção.
+
+Perceba também que na medida $"Skew"$ nós subtraímos a média da variável para que ela sempre fique centrada em $0$. Lembrando que a média é o valor mais provável. Pegue por exemplo a distribuição $cal(N)(-2,1)$ e $cal(N)(2,1)$, sabemos que a distribuição normal *é* simétrica, no entanto, se não subtrairmos a média, ambas dariam um valor de assimetria *diferente*, para evitar isso, nós subtraímos a média das distribuições.
+
+#figure(
+  image("images/A2/normal-2-and-minus-2.png", width: 70%),
+  caption: [A linha em azul é a densidade de $cal(N)(-2,1)$ e a vermelha é a densidade de $cal(N)(2,1)$]
+)
+
+Veja como ambas são simétricas, só que veja o que aconteceria com o valor da variável sem a subtração das médias. Escreva $X = m + Z$ com $Z ~ cal(N)(0,1)$, temos que:
+$
+  EE[Z] = 0, quad EE[Z^2] = 1, quad EE[Z^3] = 0.
+$
+$
+  EE[(X/sigma)^3] &= EE[X^3]    \
+  &= EE[(m + Z)^3] \
+  &= m^3 + 3 m^2 EE[Z] + 3 m EE[Z^2] + EE[Z^3] \
+  &= m^3 + 3m
+$
+$
+  m = 2: quad 2^3 + 3 dot 2 = 14, quad quad m = -2: quad (-2)^3 + 3 dot (-2) = -14
+$
+
+Ou seja, ambas são simétricas, mas sem a subtração, ambas dariam valores distintos de $"Skew"$.
+
+Nós também dividimos pelo desvio padrão para *remover a dependência de escala*. Imagine que temos um problema onde definimos uma variável aleatória medida em milímetros. Se fizéssemos o seu $"Skew"$ *sem dividir pelo desvio padrão*, e o resultado fosse, por exemplo, $100$, que parece uma assimetria muito grande! No entanto, se pegássemos a mesma variável, mas transformada para metros, isso seria o equivalente a $0.1$ metros! Para evitar esses problemas de escala, nós *dividímos* pelo desvio padrão.
+
+Dado todo esse contexto, agora podemos fazer uma *definição formal* da simetria de uma distribuição
+
+#definition([Assimetria de uma Distriuição])[
+  Dizemos que $X$ é uma variável aleatória com *distribuição simétrica em $mu$* quando a distribuição de $X - mu$ é igual a de $mu - X$
+]
+
+Com essa definição, conseguimos pegar uma propriedade muito interessante dessas distribuições!
+
+#theorem([Valor de $mu$])[
+  Se $X$ é simétrica em $mu$, então $EE[X] = mu$
+]
+#proof[
+  $
+    EE[X-mu] = EE[mu-X]   \
+
+    EE[X]-mu = mu - EE[X]   \
+
+    2 EE[X] = 2 mu    \
+
+    EE[X] = mu
+  $
+]
+
+#theorem([Equivalência da média e da moda])[
+  Se $X$ é simétrica, então $EE[X]$ é, além de sua média, sua *mediana*
+]
+#proof[
+  Pela simetria:
+  $
+    PP(X-mu<=0) = PP(mu - X <= 0) <=> PP(X<=mu) = PP(X>=mu)   \
+    
+    <=> PP(X<=mu) = PP(X>=mu) = 1/2
+  $
+]
+
+A ideia é que isso mostra formalmente que, quando a distribuição é simétrica, se vocẽ analisa a média, é como se a distribuição pro lado direito fosse o lado esquerdo só que espelhado! Analise novamente a @beta-assymetry, perceba como a média e a mediana são *diferentes*, reforçando a *assimetria*
+
+#theorem()[
+  Sejas $X$ uma variável aleatória com fdp $f_X (x)$, então $X$ é *simétria em $mu$*, e somente se, $f_X (x) = f_X (2mu + x) space forall x$
+]
+#proof[
+  Para a ida, assuma que $X$ é simétrica em $mu$ e defina $F_X$ com a fda de $X$. Temos então que:
+  $
+    F_X (x) &= PP(X-mu <= x - mu)   \
+    
+    &= PP(mu - X<= x-mu)    \
+    
+    &= PP(X >= 2 mu - x)    \
+    
+    &= 1 - F_X (2mu - x)
+  $
+  tirando a derivada em ambos os lados, temos que $f_X (x) = f_X (2mu - x)$
+
+  Para a volta, suponha que $f_X (x) = f_X (2mu + x) space forall x$. Temos então:
+  $
+    PP(X - mu <= t) &= integral_(-infinity)^(mu + t) f_X (x) dif t    \
+
+    &= integral_(-infinity)^(mu + t) f_X (2mu - x) dif t    \
+
+    &= integral_(mu - t)^infinity f_X (w) dif w   \
+
+    &= PP(mu - X <= t)
+  $
+]
+
+Algo muito interessante que podemos ver é a relação dessa propriedade de *simetria* com os *momentos ímpares* de uma distribuição!
+
+#theorem([Momentos centrais ímpares de distribuições simétricas])[
+  Deixe que $X$ seja uma variável aleatória com distribuição simétrica em $mu$. Temos então que para qualquer *número ímpar* $m$, temos que
+  $
+    EE[(X-mu)^m] = 0 "se o momento for bem definido"
+  $
+]
+#proof[
+  $
+    EE[(X-mu)^m] = EE[(mu-X)^m]
+  $
+  como $m$ é ímpar:
+  $
+    EE[(X-mu)^m] = (-1)^m EE[(X-mu)^m]    \
+
+    EE[(X-mu)^m] = -EE[(X-mu)^m]    \
+
+    <=> EE[(X-mu)^m] = 0
+  $
+]
+
+Justamente por conta dessa propriedade que escolhemos o *terceiro momento normalizado* para ser nossa medida de simetria!
+
+== Peso das Caudas
+Comentamos antes sobre as distribuições poderem ter caudas muito pesadas e visualizar isso pelas suas pdfs, mas será que tem uma forma de *medir* isso? É aí que entra a medida da *kurtosis*
+
+#definition([Kurtosis])[
+  A kurtosis de uma variável aleatória $X$ com média $mu$ e variância $sigma^2$ é o *quarto momento normalizado* menos $3$
+  $
+    "Kurt"(X) = EE[((X-mu)/sigma)^4] - 3
+  $
+]
+
+Antes de falar o porquê diabos existe aquele $-3$, vamos entender como essa medida checa o peso das caudas. A centralização, como já comentado antes, faz com que os valores *comuns* (próximos da média) fiquem próximos de $0$, ou seja, eles *não vão contribuir na soma final*, já os valores mais longes, vão contribuir mais (já que vão ser elevados à quarta potência). Já a divisão pelo desvio padrão serve para remover qualquer tipo de escala. Isso é legal, mas essa medida deixa em aberto se $0$ é um valor alto, ou se é baixo, se é neutro etc. Precisamos de uma *distribuição para comparação*, e é aí que entra a *normal padrão*, que é a $cal(N)(0,1)$. Não vamos entrar em detalhes, mas fazendo os cálculos, seu quarto momento normalizado dá $3$! Então colocamos $-3$ na fórmula para que seu $"Kurt"$ seja $0$.
+
+Dessa forma, altos valores de $"Kurt"$ indicam que valores outliers (os incomuns) bem mais comuns do que se comparados com uma $cal(N)(0,1)$. Se o valor for abaixo de $0$, então em comparação com a normal, os outliers são bem menos comuns.
+
+== Funções Geradoras de Momentos
+Eu falei anterioremente que momentos são como retratos falados de uma distribuição, mas retratos falados não são sempre precisos, e agora? É aqui que introduzimos o que podemos chamar de *RG de uma distribuição*, sua *função geradora de momentos*.
+
+#definition([Função Geradora de Momentos])[
+  A *função geradora de momentos* de uma variável aleatória $X$ é a seguinte função de $t$:
+  $
+    M_X (t) = EE[e^(t dot X)]
+  $
+  se essa esperança estiver bem definida dentro do domínio de $X$, do contrário, a função geradora *não existe*.
+]
+
+Vale ressaltar que, aqui, $t$ não possui uma *interpretação*, é meramente uma ferramenta matemática.
+
+#example([FGM de uma Geométrica])[
+  Se $X ~ "Geom"(p)$, então
+  $
+    M_X (t) &= EE[e^(t dot X)]    \
+
+    &= sum^infinity_(k=0) e^(t k) (1-p)^k p   \
+
+    &= p sum^infinity_(k=0) (q e^t)^k   \
+
+    &= p / (1 - q e^t)
+  $
+]
+
+#example([FGM de uma Uniforme])[
+  Seja $U ~ "Unif"(a,b)$, então
+  $
+    M_U (t) &= EE[e^(t dot U)]    \
+
+    &= integral_a^b e^(t x) 1/(b-a) dif x   \
+
+    &= 1/(b-a) integral_a^b e^(t x) dif x   \
+
+    &= (e^(t b) - e^(t a))/t(b-a)
+  $
+]
+
+Mas por que chamamos de *função geradora de momentos*? A resposta vem no próximo teorema!
+
+#theorem([Codificação de Momentos])[
+  Dada a FGM $M_X (t)$ de uma variável aleatória $X$, temos que o $n$-ésimo momento de $X$ é dado por
+  $
+    EE[X^n] = (dif^n M_X)/(dif t^n) (0)
+  $
+]
+#proof[
+  $
+    M_X (t) = EE[e^(t dot X)] = EE[sum^infinity_(n=0) (t^n)/(n!) X^n]    \
+
+    = sum^infinity_(n=0) (t^n)/(n!) EE[X^n]
+  $
+  Lembrando a expansão de Taylor de $M_X (t)$ em torno de $0$:
+  $
+    M_X (t) = sum^infinity_(n=0) (dif^n M_X)/(dif t^n) (0) (t^n)/(n!)
+  $
+  ou seja:
+  $
+    (dif^n M_X)/(dif t^n) (0) = EE[X^n]
+  $
+]
+
+Interessante, mas isso ainda não explica *como* essa função serve de RG pra uma distribuição.
+
+#theorem([Determinação de Distribuição])[
+  A FGM de uma variável aleatória $X$ determina a distribuição de $X$, ou seja, se duas variáveis aleatórias $X$ e $Y$ possuem a mesma FGM, então elas possuem a mesma distribuição.
+]<fgm-determination>
+
+A demonstração desse teorema não cabe no escopo desse resumo, no entanto, vale dizer que ela será *muito útil* no futuro.
+
+#theorem[
+  Se $X$ e $Y$ são independentes, então
+  $
+    M_(X+Y) (t) = M_X (t) dot M_Y (t)
+  $
+]<fgm-of-independent-sum>
+#proof[
+  $
+    M_(X+Y) (t) &= EE[e^(t(X+Y))]    \
+
+    &= EE[e^(t X) e^(t Y)]    \
+
+    &= EE[e^(t X)] dot EE[e^(t Y)]    \
+
+    &= M_X (t) dot M_Y (t)
+  $
+]
+
+#theorem[
+  Se $X$ tem FGM $M_X (t)$, então $a X + b$ tem FGM
+  $
+    M_(a X + b) (t) = e^(b t) dot M_X (a t)
+  $
+]<fgm-of-linear-transformation>
+#proof[
+  $
+    M_(a X + b) (t) &= EE[e^(t(a X + b))]    \
+
+    &= EE[e^(b t) e^(a t X)]    \
+
+    &= e^(b t) dot EE[e^(a t X)]    \
+
+    &= e^(b t) dot M_X (a t)
+  $
+]
+
+No entanto, a função geradora de momentos não é a única função que *codifica* os momentos de uma distribuição. Existe também a *função característica*. Essa é mais forte, pois a *geradora de momentos* tem a limitação de não existir para algumas distribuições, enquanto a *função característica* sempre existe.
+
+#definition([Função Característica])[
+  Dada uma variável aleatória $X$, a *função característica* de $X$ é a seguinte função de $t$:
+  $
+    psi_X (t) = EE[e^(i t X)] quad i = sqrt(-1)
+  $
+]<characteristic-function>
+
+Outra função que também caracteriza a distribuição de uma variável aleatória é a chamada *função geradora de probabilidade*.
+
+#definition([Função Geradora de Probabilidade])[
+  Dada uma v.a discreta inteira não-negativa com função de massa $p_k = PP(X=k)$, a função geradora de probabilidade de $X$ é a seguinte função de $t$:
+  $
+    EE[t^k] = sum^infinity_(k=0) p_k t^k
+  $
+]
+
+#theorem[
+  Sejam $X$ e $Y$ variáveis aleatórias discretas inteiras não-negativas com funções geradoras de probabilidade $g_X (t)$ e $g_Y (t)$, e supondo que $g_X (t) = g_Y (t) space forall t in (-a,a)$ com $a in (0,1)$, então $X$ e $Y$ têm a mesma distribuição e sua função de massa pode ser obtida como:
+  $
+    PP(X=k) = p_k = ((dif^k g_X)/(dif t^k) (0))/ k!
+  $
+]
+
+#pagebreak()
+
+#align(center+horizon)[
+  = Soma e Média de Variáveis Aleatórias
+]
+
+#pagebreak()
