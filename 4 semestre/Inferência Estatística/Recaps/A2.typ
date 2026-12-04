@@ -168,7 +168,7 @@ Ou seja, a probabilidade de que meu estimador esteja a pelo menos $10%$ de $thet
 #pagebreak()
 
 #align(center+horizon)[
-  = Distribuição Chi-Quadrado
+  = Distribuição Chi-Quadradob
 ]
 
 #pagebreak()
@@ -882,11 +882,12 @@ Ué, porque não falamos que *aceitamos* a hipótese $H_0$? Esse modo de visuali
 - *Hipótese Alternativa ($H_1$)*: É a afirmação que o pesquisador está tentando encontrar evidências para suportar. (Ex: "O réu é culpado.")
 
 Ou seja, o teste foca em coletar dados que são *inconsistentes* a $H_0$. Vamos tentar esclarecer com um exemplo. Você quer saber se uma nova dieta reduziu o peso médio dos participantes.
-- $H_0$: O peso médio não mudou (o efeito da dieta é zero).- $H_1$: O peso médio diminuiu.
-Se os dados mostrarem uma grande redução de peso, você rejeita a $H_0$ e conclui que a dieta funcionou. Se os dados mostrarem apenas uma pequena redução, ou um aumento, você não rejeita a $H_0$. Você conclui: "Os dados não fornecem evidência suficiente para dizer que a dieta reduziu o peso." Você não conclui: "A dieta definitivamente não teve efeito."
+- $H_0$: O peso médio não mudou (o efeito da dieta é zero).
+- $H_1$: O peso médio diminuiu.
+Se os dados mostrarem uma grande redução de peso, você rejeita a $H_0$ e conclui que a dieta funcionou. Se os dados mostrarem apenas uma pequena redução, ou um aumento, você não rejeita a $H_0$. Você conclui: "Os dados não fornecem evidência suficiente para dizer que a dieta reduziu o peso." Você não fala: "A dieta definitivamente não teve efeito."
 
 #example("Exemplo simples")[
-  Temos uma hipótese principal que é "Correr é diminui/intensifica os sintomas da depressão", então vamos dividir essa hipótese geral nas duas hipóteses que mencionamos anteriormente
+  Temos uma hipótese principal que é "Correr diminui/intensifica os sintomas da depressão", então vamos dividir essa hipótese geral nas duas hipóteses que mencionamos anteriormente
   - $H_0$: Correr não afeta em nada os sintomas da depressão
   - $H_1$: Correr diminui/intensifica os sintomas da depressão
 
@@ -1287,7 +1288,7 @@ Legal, mas será que conseguimos dizer algo sobre a *função poder* de um teste
 == Teste $t$ pareado
 Em vários experimentos, podemos desejar comparar a mesma variável em condições distintas na mesma amostra, então estaríamos interessados em comparar qual condição possui maior média. Nesses casos é comum fazer a subtração entre os valores de cada condição e tratar como uma variável aleatória normal
 
-#example("")[
+#example()[
   O *National Transportation Safety Board* coleta dados de testes de colisão referentes à quantidade e à localização dos danos em bonecos (*dummies*) colocados nos carros testados. Em uma série de testes, um boneco foi colocado no banco do motorista e outro no banco do passageiro dianteiro de cada carro. Uma das variáveis medidas foi o grau de lesão na cabeça de cada boneco. Entre outros aspectos, há interesse em saber se, e/ou em que medida, a quantidade de lesão na cabeça difere entre o banco do motorista e o banco do passageiro.
 
   Sejam $( X_1, dots, X_n )$ as diferenças entre os logaritmos das medidas de lesão na cabeça do lado do motorista e do lado do passageiro. Podemos modelar $( X_1, dots, X_n )$ como uma amostra aleatória de uma distribuição normal com média ( $mu$ ) e variância ( $sigma^2$ ). Suponha que desejamos testar a hipótese nula ( $H_0: mu <= 0$ ) contra a alternativa ( $H_1: mu > 0$ ), ao nível de significância ( $alpha_0 = 0.01$ ).
