@@ -1,6 +1,8 @@
-#import "@preview/ctheorems:1.1.3": *
+#import "@preview/ctheorems:2.0.0": *
+#import thm-state: thm-restate
+#import thm-themes.ams: *
+#show: thm-rules.with(qed-symbol: $square$)
 #import "@preview/lovelace:0.3.0": *
-#show: thmrules.with(qed-symbol: $square$)
 
 #import "@preview/codly:1.3.0": *
 #import "@preview/codly-languages:0.1.1": *
@@ -19,16 +21,16 @@
 
 #set heading(numbering: "1.1.1")
 
-#let theorem = thmbox("theorem", "Teorema")
-#let corollary = thmplain(
-  "corollary",
-  "Corolário",
-  base: "theorem",
-  titlefmt: strong
-)
-#let definition = thmbox("definition", "Definição", inset: (x: 1.2em, top: 1em))
-#let example = thmplain("example", "Exemplo").with(numbering: none)
-#let proof = thmproof("proof", "Demonstração")
+// #let theorem = thmbox("theorem", "Teorema")
+// #let corollary = thmplain(
+//   "corollary",
+//   "Corolário",
+//   base: "theorem",
+//   titlefmt: strong
+// )
+// #let definition = thmbox("definition", "Definição", inset: (x: 1.2em, top: 1em))
+// #let example = thmplain("example", "Exemplo").with(numbering: none)
+// #let proof = thmproof("proof", "Demonstração")
 
 #set math.equation(
   numbering: "(1)",
@@ -111,7 +113,7 @@ No entanto, considere que queremos saber a probabilidade de um *ser humano* ter 
 
 É nesse contexto que introduzimos as variáveis aleatórias *contínuas*
 
-#definition("Variável Aleatória Contínua")[
+#definition[Variável Aleatória Contínua"][
   Uma variável aleatória contínua é uma função
   $
     X: S -> RR
@@ -1544,6 +1546,17 @@ Vale ressaltar que, aqui, $t$ não possui uma *interpretação*, é meramente um
   $
 ]
 
+#example([FGM de uma Normal])[
+  Seja $X ~ cal(N)(mu, sigma^2)$, então
+  $
+    M_X (t) &= EE[e^(t dot X)]    \
+
+    &= integral_(-infinity)^infinity e^(t x) 1/(sqrt(2 pi) sigma) e^(-(x-mu)^2/(2 sigma^2)) dif x   \
+
+    &= e^(mu t + (sigma^2 t^2)/2)
+  $
+]<normal-mgf>
+
 Mas por que chamamos de *função geradora de momentos*? A resposta vem no próximo teorema!
 
 #theorem([Codificação de Momentos])[
@@ -1612,6 +1625,25 @@ A demonstração desse teorema não cabe no escopo desse resumo, no entanto, val
   $
 ]
 
+Com essa propriedade, conseguimos mostrar uma outra propriedade interessante das normais: a soma de variáveis aleatórias normais independentes também é uma variável aleatória normal.
+
+#theorem([Soma de Normais])[
+  Se $X ~ cal(N)(mu_X, sigma_X^2)$ e $Y ~ cal(N)(mu_Y, sigma_Y^2)$ são independentes, então
+  $
+    alpha X + beta Y ~ cal(N)(alpha mu_X + beta mu_Y, alpha^2 sigma_X^2 + beta^2 sigma_Y^2)
+  $
+]<sum-of-normals>
+#proof[
+  Sabendo que a FGM de uma normal é $M_X (t) = e^(mu t + (sigma^2 t^2)/2)$ pelo @normal-mgf, temos que:
+  $
+    M_(alpha X + beta Y) (t) &= M_X (alpha t) M_Y (beta t)  \
+
+    &= exp{mu_X alpha t + (sigma_X^2 (alpha t)^2)/2} exp{mu_Y beta t + (sigma_Y^2 (beta t)^2)/2}    \
+
+    &= exp{(alpha mu_X + beta mu_Y) t + (alpha^2 sigma_X^2 + beta^2 sigma_Y^2) t^2/2}
+  $
+]
+
 No entanto, a função geradora de momentos não é a única função que *codifica* os momentos de uma distribuição. Existe também a *função característica*. Essa é mais forte, pois a *geradora de momentos* tem a limitação de não existir para algumas distribuições, enquanto a *função característica* sempre existe.
 
 #definition([Função Característica])[
@@ -1640,7 +1672,419 @@ Outra função que também caracteriza a distribuição de uma variável aleató
 #pagebreak()
 
 #align(center+horizon)[
-  = Soma e Média de Variáveis Aleatórias
+  = Introdução à Inferência Estatística
 ]
 
 #pagebreak()
+
+== Introdução
+A inferência estatística é nada mais que um nome bonito para *chutar com base em algo*. A ideia da inferência estatística é que, com base em uma amostra de dados, podemos tirar algumas *conclusões* sobre a população que gerou esses dados. Por exemplo, se eu tenho uma amostra de $100$ pessoas, e $60$ delas são mulheres, posso inferir que a população tem $60\%$ de mulheres (é uma inferência besta, mas da pra pegar a ideia). A inferência estatística é muito utilizada em pesquisas de opinião, pesquisas de mercado, estudos científicos, entre outros.
+
+Nesse capítulo, nós vamos abordar alguns conceitos fundamentais da inferência estatística, mas sempre mantendo em um nível introdutório (não é a toa que temos uma matéria própria para essa área, se quiser ver o resumo, veja #link("https://github.com/Holy-Emapian-Scripture/holy-emapian-scripture/tree/main/4%20semestre/Infer%C3%AAncia%20Estat%C3%ADstica/Recaps", "Resumo de Inferência Estatística"))
+
+== Amostras e Momentos Amostrais
+Dentro da inferência estatística, sempre trabalhamos com um *conjunto de dados*, o problema é que esse conjunto de dados é só uma *parte* da população que queremos analisar. Por exemplo, se queremos fazer uma inferência sobre o pessoal do Ceará, é *muito difícil* analisar *todo mundo do Ceará*, então pegamos uma *parte* das pessoas e trabalhamos em cima apenas dessa parcela. Nesse nosso cenário, o pessoal do Ceará é a *população*, e a parcela que pegamos é a *amostra*. A ideia da inferência estatística é que, com base na amostra, podemos inferir algumas coisas sobre a população.
+
+#figure(
+  image("images/A2/population-and-sample.png", width: 70%),
+  caption: [Ilustração de população e amostra]
+)
+
+Vamos trabalhar em cima desse exemplo do pessoal do Ceará. Vamos supor que a gente quer fazer algum tipo de resultado em cima da *altura do pessoal do ceará*. A gente pode definir essa altura como uma variável aleatória $X$ com uma distribuição. Vamos definir, de antemão, $X ~ cal(N)(mu, sigma^2)$, mas não vamos definir $mu$ e $sigma^2$ e vamos assumir que *não sabemos* seus valores.
+
+Agora suponha que a gente tem um dataset com $n$ valores, cada valor representando uma altura diferente de uma pessoa do Ceará. Vamos chamar esses valores de $X_1, X_2, ..., X_n$. Esses valores são *observações*. Cada valor sozinho é uma *variável aleatória* também, já que cada uma representa a altura de uma pessoa diferente, só que todos seguem a *mesma distribuição* $cal(N)(mu, sigma^2)$ e *são independentes* (a altura do Seu Osvaldo não afeta a do Seu Joaquim). Por isso, podemos dizer que $X_1, X_2, ..., X_n$ são *variáveis aleatórias independentes e identicamente distribuídas* (i.i.d.) com distribuição $cal(N)(mu, sigma^2)$.
+
+A primeira pergunta que podemos fazer é: _"Será que tem alguma forma de obter uma aproximação para a média $mu$ da variável que a gente tem?"_. E sim, nós temos! A forma mais intuitiva que podemos pensar é tirar uma *média aritmética* dos valores que temos, ou seja:
+$
+  overline(X) = 1/n sum^n_(i=1) X_i
+$
+
+#definition([Momento Amostral])[
+  Sejam $X_1,...,X_n$ variáveis aleatórias i.i.d. O *momento amostral* de ordem $k$ é definido como:
+  $
+    M_k = 1/n sum^n_(i=1) X_i^k
+  $
+]
+
+Pela definição acima, a média amostral (que definimos como $overline(X)$) é o *primeiro momento amostral*. Podemos agora tentar definir uma aproximação para a variância $sigma^2$ da variável que a gente tem. A forma mais intuitiva que podemos pensar é tirar uma *média aritmética* dos quadrados das diferenças entre cada valor e a média amostral, ou seja:
+$
+  S_n^2 = 1/n sum^n_(i=1) (X_i - overline(X))^2
+$
+
+Vamos mostrar depois que essa aproximação é *tendenciosa*, ou seja, ela *não dá uma aproximação tão boa da variância*, e a aproximação que realmente dá uma boa aproximação da variância é a seguinte:
+$
+  S^2 = 1/(n-1) sum^n_(i=1) (X_i - overline(X))^2
+$
+
+O que? Por quê? Antes de entrarmos nos detalhes matemáticos, precisamos fazer algumas definições e teoremas.
+
+== Estimação de Parâmetros
+Parâmetros nada mais são que valores que trazem algum tipo de informação sobre uma distribuição. No exemplo de antes, $mu$ e $sigma^2$ são *parâmetros* da distribuição normal. No entanto, a gente vai usar a nomenclatura $theta$ pra representar um *parâmetro qualquer*. A ideia que estávamos seguindo antes é *estimar* um valor para $theta$ e, para isso, criamos um *estimador*
+
+#definition([Estimadores])[
+  Um estimador $hat(theta)$ de um parâemtro $theta$ é uma função das observações da amostra, isto é, uma variável aleatória
+  $
+    hat(theta) = g(X_1,...,X_n)
+  $
+]
+
+Pegando essa definição e olhando o que fizemos com $overline(X)$, veja que ela é nada mais que uma função das observações, nesse caso em específico, uma média aritmética das observações. Um estimador é *qualquer* função das observações, então isso daqui:
+$
+  g(X_1,...,X_n) = X_1 dot X_2 dot ... dot X_n
+$
+também é um estimador, agora se ele estima o parâmetro $theta$ de forma boa ou ruim é outra história. Justamente dessa ideia surge a pergunta: _"Quando que eu sei que meu estimador presta?"_
+
+#definition([Estimadores Não-Viezados])[
+  Um estimador $hat(theta)$ é não-viezado quando
+  $
+    EE[hat(theta)] = theta
+  $
+]
+
+A ideia é que, na média, o meu estimador vai se aproximar do valor real do parâmetro. Também podemos medir o *quanto* que meu estimador difere do valor real do parâmetro, e para isso, definimos o *viezamento* do estimador.
+
+#definition([Viés de um Estimador])[
+  O viés de um estimador $hat(theta)$ é definido como
+  $
+    "Bias"(hat(theta)) = EE[hat(theta)] - theta
+  $
+]
+
+Trazendo esse conceito, conseguimos mostrar que $overline(X)$ é um *bom estimador* da média de $X$ e $S_n^2$ *não é um bom estimador* da variância de $X$.
+
+#theorem([Não-Viezamento da Média Amostral])[
+  Seja $X_1,...,X_n$ variáveis aleatórias i.i.d. com média $mu$ e variância $sigma^2$. Então, a média amostral $overline(X)$ é um estimador não-viezado da média $mu$.
+]
+#proof[
+  $
+    EE[space overline(X) space] &= EE[1/n sum^n_(i=1) X_i]    \
+
+    &= 1/n sum^n_(i=1) EE[X_i]    \
+
+    &= 1/n sum^n_(i=1) mu    \
+
+    &= 1/n dot n mu = mu
+  $
+]
+
+#theorem([Viezamento da Variância Amostral])[
+  Seja $X_1,...,X_n$ variáveis aleatórias i.i.d. com média $mu$ e variância $sigma^2$. Então, a variância amostral $S_n^2$ é um estimador *viezado* da variância $sigma^2$, e temos que
+  $
+    EE[S_n^2] = (n-1)/n sigma^2
+  $
+]
+#proof[
+  $
+    EE[S_n^2] &= EE[1/n sum^n_(i=1) (X_i - overline(X))^2]    \
+
+    &= 1/n sum^n_(i=1) EE[(X_i - overline(X))^2]    \
+
+    &= 1/n sum^n_(i=1) (VV[X_i - overline(X)] + (underbrace(EE[X_i - overline(X)], 0))^2)    \
+
+    &= 1/n sum^n_(i=1) VV[X_i - overline(X)]    \
+  $
+
+  Precisamos então entender qual é o valor de $VV[X_i - overline(X)]$. Sem perca de generalidade, vamos analisar $i=1$
+  $
+    VV[X_1 - overline(X)] &= VV[X_1 - 1/n sum^n_(i=1) X_i]    \
+
+    &= VV[((n-1)X_1 - X_2 - ... - X_n)/n]    \
+
+    &= 1/n^2 VV[(n-1)X_1 - X_2 - ... - X_n]    \
+
+    &= ((n-1)^2 VV[X_1] + VV[X_2] + ... + VV[X_n])/n^2    \
+
+    &= ((n-1)^2 sigma^2 + (n-1) sigma^2)/n^2    \
+
+    &= ((n-1)^2 + (n-1)) sigma^2/n^2    \
+
+    &= (n^2 - 2n + 1 + n - 1)/n^2 sigma^2    \
+
+    &= (n^2 - n)/n^2 sigma^2    \
+
+    &= (n-1)/n sigma^2
+  $
+]
+
+#theorem([Não-Viezamento da Variância Populacional])[
+  Seja $X_1,...,X_n$ variáveis aleatórias i.i.d. com média $mu$ e variância $sigma^2$. Então, a variância populacional $S^2$ é um estimador não-viezado da variância $sigma^2$.
+  $
+    EE[S^2] = sigma^2
+  $
+]
+#proof[
+  Sendo
+  $
+    S^2 = 1/(n-1) sum^n_(i=1) (X_i - overline(X))^2
+  $
+  podemos reescrever como
+  $
+    S^2 = n/(n-1) S_n^2   \
+
+    => EE[S^2] = n/(n-1) EE[S_n^2] = n/(n-1) (n-1)/n sigma^2 = sigma^2
+  $
+]
+
+Perceba que nos teoremas que enunciei, *nenhum deles diz que $X$ tem que ser normal*, ou seja, essas propriedades valem para *qualquer distribuição* (incluindo, no nosso caso, a distribuição normal para as alturas do pessoal do Ceará).
+
+Ao mesmo tempo, será que não existe algum cenário que a gente possa escolher $S_n^2$? Afinal, se não fosse, eu nem taria perdendo meu tempo falando sobre esse estimador. E sim, existe! O ponto é que $S_n^2$ é um estimador *viezado*, mas ele é *mais eficiente* que $S^2$, ou seja, ele tem uma *variância menor*.
+
+#definition([Eficiência de um Estimador])[
+  Dados dois estimadores $hat(theta)_1$ e $hat(theta)_2$, dizemos que $hat(theta)_1$ é *mais eficiente* que $hat(theta)_2$ se
+  $
+    VV[hat(theta)_1] <= VV[hat(theta)_2]
+  $
+]
+
+A ideia é que eu quero que meu estimador, ao mesmo tempo que seja não-viezado, não fique oscilando demais em volta do valor real do parâmetro. Pegando $S_n^2$, por exemplo, mesmo ele sendo viezado, os pontos ficam mais bem comportados perto do valor $(n-1)/n sigma^2$ do que $S^2$ fica de $sigma^2$.
+
+#theorem([Eficiência de $S_n^2$])[
+  Seja $X_1,...,X_n$ variáveis aleatórias i.i.d. com média $mu$ e variância $sigma^2$. Então, a variância amostral $S_n^2$ é *mais eficiente* que a variância populacional $S^2$, ou seja
+  $
+    VV[S_n^2] <= VV[S^2]
+  $
+]
+
+Não vou colocar a demonstração aqui, ela não é complexa ou difícil, só exige bastante paciência e manipulações algébricas mesmo.
+
+== Lei dos Grandes Números
+Tudo bem, mas mesmo que o teorema diga que $EE[overline(X)] = mu$, isso não significa que $overline(X)$ será sempre igual a $mu$, e como ela é uma variável aleatória, o que garante que em algum caso específico ela não vai ser *muito* diferente de $mu$? É aí que entra a *Lei dos Grandes Números*
+
+#theorem([Lei dos Grandes Números Forte])[
+  A média amostral $overline(X)$ converge para a média real $mu=EE[X]$ conforme $n->infinity$, ou seja
+  $
+    PP(lim_(n->infinity) overline(X) = mu) = 1
+  $
+]
+
+A demonstração desse teorema é complexa e não cabe no escopo desse resumo, mas o que ele diz é que, se eu pegar uma amostra grande o suficiente, a média amostral vai ser *muito próxima* da média real da população. Ou seja, quanto maior a amostra, mais confiável é a nossa estimativa.
+
+Também existe uma versão *fraca* da Lei dos Grandes Números, mas antes de enunciar, vamos apenas demonstrar uma propriedade importante na demonstração da Lei dos Grandes Números Fraca
+
+#theorem([Variância da Média Amostral])[
+  A variância da média amostral $overline(X)$ é dada por
+  $
+    VV[overline(X)] = sigma^2/n
+  $
+]<sample-mean-variance>
+#proof[
+  $
+    VV[overline(X)] &= VV[1/n sum^n_(i=1) X_i]    \
+
+    &= 1/n^2 VV[sum^n_(i=1) X_i]    \
+
+    &= 1/n^2 sum^n_(i=1) VV[X_i]    \
+
+    &= 1/n^2 sum^n_(i=1) sigma^2    \
+
+    &= 1/n^2 dot n sigma^2 = sigma^2/n
+  $
+]
+
+#theorem([Lei dos Grandes Números Fraca])[
+  A média amostral $overline(X)$ converge em probabilidade para a média real $mu=EE[X]$ conforme $n->infinity$, ou seja
+  $
+    lim_(n->infinity) PP(|overline(X) - mu| > epsilon) = 0, quad forall epsilon > 0
+  $
+  Tendo que $X$ tem média e variância finitas.
+]
+#proof[
+  Usando a desigualdade de chebyshev, temos que
+  $
+    PP(|overline(X) - mu| > epsilon) <= VV[overline(X)] / epsilon^2
+  $
+  Substituindo a variância da média amostral (@sample-mean-variance), obtemos
+  $
+    PP(|overline(X) - mu| > epsilon) <= (sigma^2/n) / epsilon^2 = sigma^2 / (n epsilon^2)
+  $
+  Quando $n->infinity$, o lado direito converge para zero, ou seja,
+  $
+    lim_(n->infinity) PP(|overline(X) - mu| > epsilon) = 0
+  $
+]
+
+#corollary()[
+  Suponha que $X$ é uma realização de *Bernoulli* com probabilidade $p$ e $overline(X)$ é a proporção de sucessos em $n$ ensaios. Temos então que:
+  $
+    PP(|overline(X) - p| > epsilon) -> 0 quad n->infinity quad forall epsilon > 0
+  $
+  Ou seja, a proporção de sucessos converge para a probabilidade real de sucesso conforme o número de ensaios aumenta. É daí que vem a ideia de que para pegar a probabilidade de um evento, basta fazer
+  $
+    p = ("numero de sucessos")/("espaço amostral")
+  $
+]
+
+== Teorema Central do Limite
+Uma coisa que você deve ter percebido até o momento (ou se você já viu alguma coisa sobre inferência estatística antes) é o quanto a distribuição normal é amada. Eu comentei no início sobre suas propriedades boas, como simetria, soma de variáveis normais dar uma normal (ainda vamos enunciar essa propriedade), e também o fato de que ela é *muito comum* na natureza. Perai, comum na natureza? De onde que vem essa informação? É aí que entra o Teorema Central do Limite, que é um dos teoremas mais importantes da estatística.
+
+#theorem([Teorema Central do Limite])[
+  Seja $X_1,...,X_n$ variáveis aleatórias i.i.d. com média $mu$ e variância $sigma^2$. Então, a distribuição da média amostral $overline(X)$ converge para uma distribuição normal conforme $n->infinity$, ou seja
+  $
+    sigma (overline(X) - mu)/sqrt(n) -> cal(N)(0,1) quad n->infinity
+  $
+]
+#proof[
+  Aqui vamos assuimir que $X_j$ tem função geradora de momentos bem definida, mas o teorema vale mesmo que não tenha. Seja então $M(t) = EE[e^(t X_j)]$ e, sem perca de generalidade, vamos assumir que $mu=0$ e $sigma^2=1$. Temos então:
+  $
+    M(0) = 1 quad M'(0) = mu = 0 quad M''(0) = sigma^2 = 1
+  $
+  Queremos mostrar que a função geradora de momentos de $sqrt(n) overline(X)$ converge para a função geradora de momentos de uma normal padrão, ou seja, $e^(t^2/2)$. Temos então:
+  $
+    M_(sqrt(n) overline(X))(t) &= EE[exp{t (X_1+...+X_n)/sqrt(n)}]    \
+
+    &= product_(j=1)^n EE[exp{t X_j/sqrt(n)}]    \
+
+    &= (M(t/sqrt(n)))^n
+  $
+  Se fizermos $n->infinity$, temos a indeterminação $1^infinity$, então vamos aplicar o $log$ e tirar o limite
+  $
+    lim_(n->infinity) n log(M(t/sqrt(n)))
+  $
+  aplicando a substituição $y = 1/sqrt(n)$, temos que
+  $
+    lim_(n->infinity) n log(M(t/sqrt(n))) &= lim_(y->0) log(M(t y))/y^2   \
+
+    &= lim_(y->0) (t M'(t y))/(2 y M(t y)) wide "L'Hopital"   \
+
+    &= t / 2 lim_(y->0) (M'(t y)) / y wide M(t y) -> 1   \
+
+    &= t^2 / 2 lim_(y->0) M''(t y) / y wide "L'Hopital"   \
+
+    &= t^2/2
+  $
+  ou seja
+  $
+    (M(t/sqrt(n)))^n -> e^(t^2/2) quad n->infinity
+  $
+  logo, pela @fgm-determination, temos que
+  $
+    sqrt(n) (overline(X) - mu)/sigma -> cal(N)(0,1) quad n->infinity
+  $
+]
+
+Ou seja, *independente da distribuição de $X_j$*, a média amostral $overline(X)$ vai convergir para uma distribuição normal conforme o tamanho da amostra aumenta.
+
+#figure(
+  image("images/A2/tcl.png", width: 100%),
+  caption: [Simulação do Teorema Central do Limite com $X_j ~ "Exp"(1)$ e $n in {1,2,5,1000}$]
+)
+
+== Histórias
+Até o momento, a gente discutiu só sobre a soma de normais e demonstrou utilizando da função geradora de momentos. No entanto, a soma de variáveis aleatórias também pode dar origem a outras distribuições e algumas delas são bem intuitivas e vamos demonstrar utilizando de histórias.
+
+#theorem([Soma de Bernoullis])[
+  Seja $X_1,...,X_n$ variáveis aleatórias i.i.d. com distribuição Bernoulli com parâmetro $p$. Então, a soma $X_1 + ... + X_n$ tem distribuição Binomial com parâmetros $n$ e $p$, ou seja
+  $
+    X_1 + ... + X_n ~ "Bin"(n,p)
+  $
+]<bernoulli-sum>
+#proof[
+  Imagine um experimento que eu vou lançar uma moeda $n$ vezes e a cada lançamento eu vou dizer se ele foi cara ou não. Eu chamo o resultado do $i$-ésimo lançamento de $X_i$, que é uma variável aleatória Bernoulli com parâmetro $p$ (onde $p$ é a probabilidade de cair cara. Em uma moeda justa, $p=1\/2$). A soma $X_1 + ... + X_n$ é o número de caras que eu obtive nos $n$ lançamentos, e isso é exatamente o que a distribuição Binomial modela. Portanto, a soma de $n$ variáveis aleatórias Bernoulli independentes com parâmetro $p$ tem distribuição Binomial com parâmetros $n$ e $p$.
+]
+
+#theorem([Soma de Binomiais])[
+  Seja $X_1,...,X_n$ variáveis aleatórias i.i.d. com distribuição Binomial com parâmetros $m$ e $p$. Então, a soma $X_1 + ... + X_n$ tem distribuição Binomial com parâmetros $n m$ e $p$, ou seja
+  $
+    X_1 + ... + X_n ~ "Bin"(n m,p)
+  $
+]
+#proof[
+  Aqui, basta nós reescrevermos cada $X_i$ como $sum_(j=1)^m II[j]$ onde $II[j]$ é uma variável aleatória Bernoulli com parâmetro $p$. Ou seja
+  $
+    X_1 + ... + X_n = sum_(i=1)^n sum_(j=1)^m II[j] = sum_(k=1)^(n m) II[k]
+  $
+  que pelo @bernoulli-sum, nos dá uma distribuição Binomial com parâmetros $n m$ e $p$.
+]
+
+#theorem([Soma de Geométricas])[
+  Seja $X_1,...,X_n$ variáveis aleatórias i.i.d. com distribuição Geométrica com parâmetro $p$. Então, a soma $X_1 + ... + X_n$ tem distribuição Negativa Binomial com parâmetros $n$ e $p$, ou seja
+  $
+    X_1 + ... + X_n ~ "NegBin"(n,p)
+  $
+]
+#proof[
+  Se a distribuição geométrica conta a quantidade de fracassos até o primeiro sucesso, podemos rearranjar o cenário como $X_i$ representando a quantidade de fracassos desde o $i-1$-ésimo sucesso até o $i$-ésimo sucesso. Ou seja, a soma $X_1 + ... + X_n$ representa a quantidade de fracassos até o $n$-ésimo sucesso, que é exatamente o que a distribuição Negativa Binomial modela.
+]
+
+#theorem([Soma de Binomiais Negativas])[
+  Seja $X_1,...,X_n$ variáveis aleatórias i.i.d. com distribuição Negativa Binomial com parâmetros $m$ e $p$. Então, a soma $X_1 + ... + X_n$ tem distribuição Negativa Binomial com parâmetros $n m$ e $p$, ou seja
+  $
+    X_1 + ... + X_n ~ "NegBin"(n m,p)
+  $
+]
+#proof[
+  $X_1$ representa a quantidade de fracassos até o $m$-ésimo sucesso, então $X_i$ representa a quantidade de fracassos desde o $(i-1)m$-ésimo sucesso até o $i m$-ésimo sucesso. Ou seja, a soma $X_1 + ... + X_n$ representa a quantidade de fracassos até o $n m$-ésimo sucesso, que é exatamente o que a distribuição Negativa Binomial modela.
+]
+
+#theorem([Soma de Poissons])[
+  Seja $X_1,...,X_n$ variáveis aleatórias i.i.d. com distribuição Poisson com parâmetro $lambda$. Então, a soma $X_1 + ... + X_n$ tem distribuição Poisson com parâmetro $n lambda$, ou seja
+  $
+    X_1 + ... + X_n ~ "Poisson"(n lambda)
+  $
+]
+#proof[
+  Sabemos que cada variável conta quantas vezes um evento ocorreu dentro de um intervalo de tempo com média de eventos $lambda$, no entanto, para cada variável ser independente, elas tem que avaliar intervalos de tempo diferentes, mas de mesmo tamanho. Isso indica que, se cada variável analisasse um intervalo de tamanho $t$, por exemplo, a soma das variáveis analisaria um intervalo de tamanho $n t$, e como a média de eventos é proporcional ao tamanho do intervalo, a soma das variáveis teria uma média de eventos $n lambda$. Logo, a soma das variáveis tem distribuição Poisson com parâmetro $n lambda$.
+]
+
+#theorem([Soma de Exponenciais])[
+  Seja $X_1,...,X_n$ variáveis aleatórias i.i.d. com distribuição Exponencial com parâmetro $lambda$. Então, a soma $X_1 + ... + X_n$ tem distribuição $Gamma$ com parâmetros $n$ e $lambda$, ou seja
+  $
+    X_1 + ... + X_n ~ Gamma(n,lambda)
+  $
+]
+#proof[
+  Cada variável representa a chance de um evento *não ter ocorrido* até um momento $t$, então a soma das variáveis representa a chance de um evento *não ter ocorrido* até o momento $n t$, e como a distribuição Gamma modela o tempo até o $n$-ésimo evento, temos que a soma das variáveis tem distribuição Gamma com parâmetros $n$ e $lambda$.
+]
+
+#theorem([Soma de Gammas])[
+  Seja $X_1,...,X_n$ variáveis aleatórias i.i.d. com distribuição Gamma com parâmetros $alpha$ e $lambda$. Então, a soma $X_1 + ... + X_n$ tem distribuição Gamma com parâmetros $n alpha$ e $lambda$, ou seja
+  $
+    X_1 + ... + X_n ~ Gamma(n alpha,lambda)
+  $
+]
+#proof[
+  Cada variável representa a chance de $alpha$ eventos *não terem ocorrido* até o momento $t$, então a soma das variáveis representa a chance de um evento *não ter ocorrido* até o momento $n t$ com $n alpha$ eventos, e como a distribuição Gamma modela o tempo até o $alpha$-ésimo evento, temos que a soma das variáveis tem distribuição Gamma com parâmetros $n alpha$ e $lambda$.
+]
+
+== Estimadores Consistentes
+Dado todo esse contexto em inferência, podemos agora abordar uma outra categoria interessante de estimadores, que são os *estimadores consistentes*. A ideia é que, conforme o tamanho da amostra aumenta, o estimador vai se aproximando do valor real do parâmetro, mas não necessariamente na média, como é o caso dos estimadores não-viezados.
+
+#definition([Estimador Consistente])[
+  Um(a sequência de) estimador(es) $hat(theta)$ é consistente para um parâmetro $theta$ quando
+  $
+    lim_(n->infinity) PP(|hat(theta) - theta| > epsilon) = 0, quad forall epsilon > 0
+  $
+]
+
+Um bom exemplo de aplicação é a Lei dos Grandes números Fraca, que diz que a média amostral $overline(X)$ é um estimador consistente da média real $mu$.
+
+#theorem[
+  Se $lim_(n->infinity) "Bias"(hat(theta)) = 0$ e $lim_(n->infinity) VV[hat(theta)] = 0$ então $hat(theta)$ é consistente.
+]
+#proof[
+  Para o caso de $hat(theta)$ ser não-viezado, vejamos a desigualdade de chebyshev
+  $
+    0 <= PP(|hat(theta) - theta| > epsilon) <= VV[hat(theta)] / epsilon^2
+  $
+  como $epsilon$ é fixo e $lim_(n->infinity) VV[hat(theta)] = 0$, temos pelo teorema do confronto que
+  $
+    lim_(n->infinity) PP(|hat(theta) - theta| > epsilon) = 0
+  $
+
+  Já para o caso de $hat(theta)$ ser viezado, temos que pela desigualdade triangular:
+  $
+    |hat(theta) - theta| <= |hat(theta) - EE[hat(theta)]| + |EE[hat(theta)] - theta| = |hat(theta) - EE[hat(theta)]| + |"Bias"(hat(theta))|
+  $
+  portanto, tomando $epsilon < |hat(theta)-theta|$ temos $epsilon - |"Bias"(hat(theta))| < |hat(theta) - EE[hat(theta)]|$, logo
+  $
+    0 <= PP(|hat(theta) - theta| > epsilon) <= PP(|hat(theta) - EE[hat(theta)]| > epsilon - |"Bias"(hat(theta))|)
+  $
+  sabemos que $"Bias"(hat(theta)) -> 0$ quando $n -> infinity$, logo, podemos escolher $n$ grande o suficiente para que $|"Bias"(hat(theta))| < epsilon\/2$. Com isso temos
+  $
+    0 <= PP(|hat(theta) - theta| > epsilon) <= PP(|hat(theta) - EE[hat(theta)]| > epsilon/2)
+  $
+  só que a desigualdade da direita vai para $0$ pois $epsilon$ vai para $0$, logo, pelo teorema do confronto
+  $
+    lim_(n->infinity) PP(|hat(theta) - theta| > epsilon) = 0
+  $
+]
