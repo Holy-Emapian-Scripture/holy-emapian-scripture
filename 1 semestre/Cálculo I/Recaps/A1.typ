@@ -12,7 +12,11 @@
 #let conjecture  = conjecture.with(supplement: "Conjectura")
 #let corollary   = corollary.with(supplement: "Corolário")
 #let definition  = definition.with(supplement: "Definição")
-#let example     = example.with(supplement: "Exemplo")
+#let example     = example.with(
+  supplement: "Exemplo",
+  base: "heading",
+  counter: "Example",
+)
 #let problem     = problem.with(supplement: "Problema")
 #let remark      = remark.with(supplement: "Observação")
 #let claim       = claim.with(supplement: "Afirmação")
@@ -1013,6 +1017,30 @@ Por conta desse limite (e algumas outras contas que não entramos em detalhes), 
   $
 ]
 
+#proposition[
+  $
+    lim_(x->0) (cos(x) - 1) / x = 0
+  $
+]<limit-of-cosx-minus-one-over-x>
+#proof[
+  Multiplicando por $cos(x) + 1$ no numerador e no denominador, temos
+  $
+    lim_(x->0) (cos(x) - 1) / x &= lim_(x->0) ((cos(x)-1)(cos(x)+1)) / (x(cos(x)+1))   \
+
+    &= lim_(x->0) (sin^2(x)) / (x(cos(x)+1))   \
+
+    &= lim_(x->0) (sin(x)/x) dot lim_(x->0) (sin(x)/(cos(x)+1))   \
+
+    &= 1 dot lim_(x->0) (sin(x)/(cos(x)+1))   \
+
+    &= 1 dot (sin(0)/(cos(0)+1))   \
+
+    &= 1 dot (0/(1+1))   \
+
+    &= 0
+  $
+]
+
 #pagebreak()
 
 #align(center+horizon)[
@@ -1087,6 +1115,23 @@ como estaríamos analisando $x=a$ (porque $x->a$), isso seria indeterminado, e n
   Então no ponto $x=2$, por exeplo, a inclinação da reta tangente vai ser $-0.25$
 ]<derivative-of-one-over-x>
 
+#example[
+  Seja $f(x) = sin(x)$, qual é o valor da derivada de $f$ em um ponto $x=a$? Utilizando da @derivative-definition e o fato que $sin(a+b) = sin(a) cos(b) + cos(a) sin(b)$, temos
+  $
+    lim_(h->0) 1/h (sin(a+h) - sin(a)) &= lim_(h->0) 1/h (sin(a) cos(h) + cos(a) sin(h) - sin(a))   \
+
+    &= lim_(h->0) 1/h (sin(a)(cos(h)-1) + cos(a) sin(h))   \
+
+    &= lim_(h->0) sin(a) (cos(h)-1)/h + cos(a) sin(h)/h   \
+
+    &= sin(a) lim_(h->0) (cos(h)-1)/h + cos(a) lim_(h->0) sin(h)/h   \
+  $
+  Como vimos pela @limit-of-sinx-over-x e @limit-of-cosx-minus-one-over-x, temos
+  $
+    f'(a) = sin(a) dot 0 + cos(a) dot 1 = cos(a)
+  $
+]<derivative-of-sinx>
+
 Um ponto interessante de se observar é que, pela definição da derivada ser um limite, temos o seguinte teorema
 
 #theorem[
@@ -1119,7 +1164,26 @@ Legal, a gente sabe como calcular um limite, mas ficar toda hora aplicando os va
 
 Ao contrário das propriedades mostradas para os limites, aqui eu vou enunciar e demonstrar todas as propriedades de uma só vez e depois eu farei uma série de exemplos de derivação com base nos resultados que encontrarmos.
 
+Outro ponto que vale ressaltar é que, mesmo citando todas essas propriedades e demonstrações, a única forma de você ficar bom em derivadas é praticando, então tente pegar o básico e vá fazer muitos exercícios do livro para fixar todas as regras na sua cabeça.
+
 === Operações Básicas
+
+#proposition([Derivada da Constante])[
+  Seja $f: D -> RR$ uma função constante, ou seja, $f(x) = c$ para todo $x in D$, então a derivada de $f$ em qualquer ponto $a in D$ é
+  $
+    f'(a) = 0
+  $
+]<derivative-of-constant>
+#proof[
+  $
+    lim_(x->a) (f(x)-f(a))/(x-a) &= lim_(x->a) (c-c)/(x-a)    \
+
+    &= lim_(x->a) 0/(x-a)    \
+
+    &= 0
+  $
+]
+
 #proposition([Derivada da Soma])[
   Sejam $f, g: D -> RR$ ambas deriváveis em $x=a$ e $a in D$, a função $h(x) = f(x) + g(x)$ é derivável em $a$ e o resultado é
   $
@@ -1188,7 +1252,7 @@ Ao contrário das propriedades mostradas para os limites, aqui eu vou enunciar e
   $
     lim_(t->0) (h(a+t)-h(a))/(t) &= lim_(t->0) (f(a+t)g(a+t) - f(a)g(a))/t    \
 
-    &= lim_(t->0) (f(a+t)g(a+t) - f(a)g(a+t) + f(a)g(a+t) f(a)g(a))/t     \
+    &= lim_(t->0) (f(a+t)g(a+t) - f(a)g(a+t) + f(a)g(a+t) - f(a)g(a))/t     \
 
     &= lim_(t->0) (g(a+t) dot (f(a+t) - f(a)))/t + lim_(t->0) (f(a) dot (g(a+t)-g(a)))/t    \
 
@@ -1201,7 +1265,7 @@ Ao contrário das propriedades mostradas para os limites, aqui eu vou enunciar e
 === Regra da Cadeia
 
 #proposition([Regra da Cadeia])[
-  Sejam $f, g: D -> RR$ ambas deriváveis em $x=a$ e $a in D$, a função $h(x) = f(g(x))$ é derivável em $a$ e o resultado é
+  Sejam $f, g: D -> RR$ com $f$ derivável em $g(a)$ e $g$ derivável em $x=a$ e $a in D$, a função $h(x) = f(g(x))$ é derivável em $a$ e o resultado é
   $
     h'(a) = f'(g(a)) dot g'(a)
   $
@@ -1224,7 +1288,7 @@ Ao contrário das propriedades mostradas para os limites, aqui eu vou enunciar e
   $
 ]
 
-#corollary([Derivada da Multiplicação])[
+#corollary([Derivada do Quociente])[
   Sejam $f, g: D -> RR$ ambas deriváveis em $x=a$ e $a in D$, a função $h(x) = f(x) \/ g(x)$ é derivável em $a$ e o resultado é
   $
     h'(a) = (f'(a) dot g(a) - f(a) dot g'(a))/(g(a)^2)
@@ -1287,10 +1351,18 @@ Para conseguirmos provar as derivadas das exponenciais, devemos saber de algumas
   $
 ]
 
+#example[
+  Queremos saber a derivada de $e^x$ no ponto $x=a$. Sabemos que $e^x$ é uma exponencial com base $e$, logo, aplicando o @derivative-of-exponential, temos
+  $
+    (e^a)' = e^a dot ln(e) = e^a
+  $
+  Logo, para $f(x) = e^x$, temos $f'(x) = f(x)$.
+]<derivative-of-e-to-x>
+
 === Função Inversa
 
 #proposition([Derivada da Função Inversa])[
-  Seja $f: D -> RR$ uma função bijetiva com inversa $f^(-1): RR -> D$ e $f$ é derivável em $a$ com $a = f^(-1) (b)$ para algum $b$, então a derivada de $f^(-1) (b)$ é dada por
+  Seja $f: D -> RR$ uma função bijetiva com inversa $f^(-1): RR -> D$ e $f$ é derivável em $a$ com $a = f^(-1) (b)$ ($f^(-1)$ contínua em $b$) e $f'(a) != 0$ para algum $b$, então a derivada de $f^(-1) (b)$ é dada por
   $
     (f^(-1)(b))' = 1/(f'(f^(-1)(b)))
   $
@@ -1309,17 +1381,174 @@ Para conseguirmos provar as derivadas das exponenciais, devemos saber de algumas
 ]
 
 #example[
-  Queremos saber a derivada de $ln(x)$ no ponto $x=a$
-]
+  Queremos saber a derivada de $ln(x)$ no ponto $x=a$. Sabemos que $ln(x)$ é a inversa de $e^x$, logo, aplicando o @derivative-of-inverse, temos
+  $
+    (ln(x))' = 1/(e^(ln(a))) = 1/a
+  $
+]<derivative-of-ln>
 
 === Potência
 
 #proposition([Derivada de uma Função Elevado a uma Potência])[
-  Seja $f: D->RR$ e $r in RR$ com $f$ derivável em $a$, então a função $h(x) = f(x)^r$ é derivável e tem derivada em $a$ igual a
+  Seja $f: D->RR$ e $r in RR$ com $f$ derivável em $a$ e $f(a)>0$, então a função $h(x) = f(x)^r$ é derivável e tem derivada em $a$ igual a
   $
     h'(a) = r f(a)^(r-1) f'(a)
   $
 ]<derivative-of-power>
 #proof[
-  Como $f$ é derivável em $a$, então é contínua em $a$. Pela regra da cadeia, 
+  Como $f$ é derivável em $a$, então é contínua em $a$. Reescrevendo
+  $
+    f(x)^r = e^(r ln(f(x)))
+  $
+  Vamos ter que
+  $
+    (f(x)^r)' &= (e^(r ln(f(x))))'   \
+
+    &= e^(r ln(f(x))) dot (r ln(f(x)))'   \
+
+    &= f(x)^r dot r (ln(f(x)))'   \
+
+    &= f(x)^r dot r (1/f(x) dot f'(x))   \
+
+    &= r f(x)^(r-1) f'(x)
+  $
+  onde, na sequência de passos, usamos, respectivamente, @derivative-of-e-to-x, @chain-rule e @derivative-of-ln
 ]
+
+=== Exemplos
+
+#example[
+  Queremos saber a derivada de $f(x) = 4x^3 - 2x^2 + 7x - 1$. Para isso, utilizamos do @derivative-of-sums, @derivative-of-power e @derivative-of-constant, temos
+  $
+    f'(x) = 4 dot 3 x^2 - 2 dot 2 x^1 + 7 dot 1 x^0 - 0 = 12 x^2 - 4 x + 7
+  $
+]
+
+#example[
+  Queremos saber a derivada de $f(x) = (x^2 + 1)(x^3 - x)$. Pela @derivative-of-multipliactions, temos
+  $
+    f'(x) &= (x^2 + 1)' (x^3 - x) + (x^2 + 1) (x^3 - x)'   \
+
+    &= (2x)(x^3 - x) + (x^2 + 1)(3x^2 - 1)   \
+
+    &= 2 x^4 - 2 x^2 + 3 x^4 + 3 x^2 - x^2 - 1   \
+
+    &= 5 x^4 - 1
+  $
+]
+
+#example[
+  Queremos saber a derivada de $f(x) = (x^3 - 2x)^4$, pela @chain-rule, temos
+  $
+    f'(x) &= 4 (x^3 - 2x)^3 (x^3 - 2x)'   \
+
+    &= 4 (x^3 - 2x)^3 (3 x^2 - 2)
+  $
+]
+
+#example[
+  Queremos saber a derivada de $f(x) = (x^2 + 1)/(x-1)$, pela @derivative-of-quocient, temos
+  $
+    f'(x) &= ((x^2 + 1)' (x-1) - (x^2 + 1) (x-1)')/(x-1)^2   \
+
+    &= (2 x (x-1) - (x^2 + 1))/(x-1)^2   \
+
+    &= (2 x^2 - 2 x - x^2 - 1)/(x-1)^2   \
+
+    &= (x^2 - 2 x - 1)/(x-1)^2
+  $
+]
+
+#example[
+  Queremos saber a derivada de $f(x) = 2^(x^2-2x)$, pela @chain-rule e @derivative-of-exponential, temos
+  $
+    f'(x) &= 2^(x^2-2x) ln(2) (x^2-2x)'   \
+
+    &= 2^(x^2-2x) ln(2) (2 x - 2)
+  $
+]
+
+#example[
+  Queremos saber a derivada de $f(x) = x^2 e^x$, pela @derivative-of-multipliactions e @derivative-of-e-to-x, temos
+  $
+    f'(x) &= (x^2)' e^x + x^2 (e^x)'   \
+
+    &= 2 x e^x + x^2 e^x   \
+
+    &= e^x (2 x + x^2)
+  $
+]
+
+#example[
+  Queremos saber a derivada de $f(x) = tanh(x)$, onde $tanh(x) = (e^x - e^(-x))/(e^x + e^(-x))$. Pela @derivative-of-quocient, @derivative-of-e-to-x e @chain-rule, temos
+  $
+    f'(x) &= ((e^x - e^(-x))' (e^x + e^(-x)) - (e^x - e^(-x)) (e^x + e^(-x))')/(e^x + e^(-x))^2   \
+
+    &= ((e^x + e^(-x)) (e^x + e^(-x)) - (e^x - e^(-x)) (e^x - e^(-x)))/(e^x + e^(-x))^2   \
+
+    &= ((e^(2 x) + 2 + e^(-2 x)) - (e^(2 x) - 2 + e^(-2 x)))/(e^x + e^(-x))^2   \
+
+    &= 4/(e^(2 x) + 2 + e^(-2 x))   \
+
+    &=  1 - tanh(x)^2
+  $
+]
+
+#example[
+  Queremos saber a derivada de $f(x) = log_b (x)$, onde $b > 0$ e $b != 1$. Pela @chain-rule e propriedade da mudança de base dos logarítmos, temos
+  $
+    f'(x) &= (log_b (x))'   \
+
+    &= (ln(x)/ln(b))'   \
+
+    &= 1/ln(b) dot (ln(x))'   \
+
+    &= 1/(x ln(b))
+  $
+]
+
+#example[
+  Queremos saber a derivada de $f(x) = sqrt(x)$. Reescrevendo $sqrt(x) = x^(1/2)$, pela @derivative-of-power, temos
+  $
+    f'(x) = (1/2) x^(-1/2) = 1/(2 sqrt(x))
+  $
+]
+
+=== Derivadas Trigonométricas
+Nessa seção, vamos continuar com os exemplos de derivadas, mas vamos entrar no campo das derivadas de *algumas* funções trigonométricas. As outras que não citarmos pode ficar como exercício para você.
+
+#example[
+  Queremos saber a derivada de $f(x) = cos(x)$. Sabemos que $cos(x) = sin(x + pi/2)$, então pela @chain-rule e @derivative-of-sinx, temos
+  $
+    f'(x) = (sin(x + pi/2))' = cos(x + pi/2) = -sin(x)
+  $
+]<derivative-of-cosx>
+
+#example[
+  Queremos saber a derivada de $f(x) = tan(x)$. Sabemos que $tan(x) = sin(x)/cos(x)$, então pela @derivative-of-quocient, @derivative-of-sinx e @derivative-of-cosx, temos
+  $
+    f'(x) &= (sin(x)/cos(x))' =   \
+    
+    &= (cos(x) cos(x) - sin(x) (-sin(x)))/(cos(x))^2    \
+    
+    &= (cos^2(x) + sin^2(x))/(cos^2(x))   \
+    
+    &= 1/(cos^2(x)) = sec^2(x)
+  $
+]<derivative-of-tanx>
+
+#example[
+  Queremos saber a derivada de $f(x) = arctan(x)$. Sabemos que $arctan(x)$ é a inversa de $tan(x)$, então pela @derivative-of-inverse e @derivative-of-tanx, temos
+  $
+    f'(x) &= 1/(tan(arctan(x)))'    \
+
+    &= 1/(sec^2(arctan(x)))    \
+
+    &= 1/(1 + tan^2(arctan(x)))    \
+
+    &= 1/(1 + x^2)
+  $
+]
+
+== Derivação Implícita
+
