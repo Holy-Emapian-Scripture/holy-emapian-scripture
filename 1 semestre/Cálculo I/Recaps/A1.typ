@@ -1551,4 +1551,69 @@ Nessa seção, vamos continuar com os exemplos de derivadas, mas vamos entrar no
 ]
 
 == Derivação Implícita
+Nós vimos a derivação de funções explícitas, ou seja, funções que são dadas na forma $y = f(x)$. Mas existem funções que não são dadas dessa forma, e sim na forma *implícita*, ou seja, funções que são dadas na forma $F(x,y) = 0$. Um exemplo clássico é a equação da circunferência unitária:
+$
+  x^2 + y^2 - 1 = 0
+$
+Podemos pensar que, se eu tenho um ponto na circunferência, eu consigo traçar uma reta tangente e pegar a inclinação dela pra obter a derivada. Mas como eu não tenho uma função explícita, como eu faço para obter essa derivada? É aí que entra a derivação implícita.
 
+Aqui, a gente assume que $y$ é uma função de $x$, ou seja, $y = f(x)$, só que a gente *não sabe qual é essa função*. Então, a gente vai derivando a equação em relação a $x$, e quando a gente chega em um ponto que tem $y'$, a gente isola o $y'$ e descobre qual é a inclinação da reta tangente naquele ponto.
+
+Vamos pegar o exemplo de uma circunferência de raio $r$ centrada no ponto $(a,b)$. A equação dessa circunferência é
+$
+  (x-a)^2 + (y-b)^2 = r^2
+$
+
+Aplicando a derivada em relação a $x$, temos
+$
+  2(x-a) + 2(y-b)y' = 0
+$
+isolando o $y'$, temos
+$
+  y' = -(x-a)/(y-b)
+$
+
+Para uma visualização mais intuitiva, você pode acessar a lição no geogebra clicando #link("https://www.geogebra.org/calculator/tyefpwwt", "aqui"). Para clarear um pouco sobre esse conceito, vamos ver a ele na aplicação de um problema
+
+#problem[
+  Um triângulo $Delta P Q R$ está inscrito num semicírculo de diâmetro $30"cm"$ conforme a figura abaixo:
+
+  #figure(
+    image("images/A1/circunference-example.png", width: 70%),
+  )
+
+  Chamando $overline(P Q) = x$ e $overline(Q R) = y$ e sabendo que o ponto $Q$ varia sobre a circunferência e que o lado $y$ aumenta a uma taxa de $1"cm"\/s$, determine a taxa que a *área* do triângulo $Delta P Q R$ varia quando $overline(Q R) = 12"cm"$.
+]
+
+Aqui, sabemos que o triângulo é retângulo, então sua área vai ser dada por
+$
+  A(t) = (x(t) y(t))/2
+$
+onde $x$ e $y$ são funções do tempo $t$. Nós temos as seguintes informações:
+$
+  y(t)=12"cm" wide y'(t)=1"cm"\/s wide x(t)^2 + y(t)^2 = 15^2
+$ 
+Pela fórmula da área, sua derivada será
+$
+  (dif A)/(dif t) (t) = (1/2) (x(t) y'(t) + x'(t) y(t))
+$
+para o momento $t_0$ onde $y(t_0) = 12"cm"$ e $y'(t_0) = 1"cm"\/s$, temos que
+$
+  (dif A)/(dif t) (t_0) = (1/2) (x(t_0) dot 1 + x'(t_0) dot 12)
+$
+Para descobrir $x(t_0)$, basta substituir $y(t_0) = 12"cm"$ na equação da circunferência, temos
+$
+  x(t_0)^2 + 12^2 = 15^2 => x(t_0) = 9"cm"
+$
+Já para achar a variação de $x'(t_0)$, derivamos a equação da circunferência em relação a $t$:
+$
+  2x(t)x'(t) + 2y(t)y'(t) = 0
+$
+Substituindo os valores conhecidos, temos
+$
+  2(9)(x'(t_0)) + 2(12)(1) = 0 => x'(t_0) = -4/3"cm"\/s
+$
+Agora, podemos achar a variação da área naquele instante:
+$
+  (dif A)/(dif t) (t_0) = (1/2) (9 dot 1 + (-4/3) dot 12) = 1/2 (9 - 16) = -7/2"cm"^2\/s
+$
