@@ -1,6 +1,22 @@
-#import "@preview/ctheorems:1.1.3": *
+#import "@preview/ctheorems:2.0.0": *
 #import "@preview/lovelace:0.3.0": *
-#show: thmrules.with(qed-symbol: $square$)
+#import thm-state: thm-restate
+#import thm-themes.ams: *
+#show: thm-rules.with(
+  qed-symbol: $square$,
+)
+
+#let theorem     = theorem.with(supplement: "Teorema")
+#let proposition = proposition.with(supplement: "Proposição")
+#let lemma       = lemma.with(supplement: "Lema")
+#let conjecture  = conjecture.with(supplement: "Conjectura")
+#let corollary   = corollary.with(supplement: "Corolário")
+#let definition  = definition.with(supplement: "Definição")
+#let example     = example.with(supplement: "Exemplo")
+#let problem     = problem.with(supplement: "Problema")
+#let remark      = remark.with(supplement: "Observação")
+#let claim       = claim.with(supplement: "Afirmação")
+#let proof       = proof.with(supplement: "Demonstração")
 
 #import "@preview/codly:1.3.0": *
 #import "@preview/codly-languages:0.1.1": *
@@ -17,18 +33,7 @@
 
 #set figure(supplement: "Figura")
 
-#set heading(numbering: "1.1.1")
-
-#let theorem = thmbox("theorem", "Teorema")
-#let corollary = thmplain(
-  "corollary",
-  "Corolário",
-  base: "theorem",
-  titlefmt: strong
-)
-#let definition = thmbox("definition", "Definição", inset: (x: 1.2em, top: 1em))
-#let example = thmplain("example", "Exemplo").with(numbering: none)
-#let proof = thmproof("proof", "Demonstração")
+#set heading(numbering: "1.1.1", supplement: "Seção")
 
 #set math.equation(
   numbering: "(1)",
@@ -70,7 +75,7 @@
 #align(center + top)[
   FGV EMAp
 
-  João Pedro Jerônimo
+  João Pedro Jerônimo e José Thevez Gomes Guedes
 ]
 
 #align(horizon + center)[
@@ -106,7 +111,7 @@
 #pagebreak()
 
 #align(center+horizon)[
-  = Sequências
+  = Sequências <sequences>
 ]
 
 #pagebreak()
@@ -343,14 +348,978 @@ ou seja, $0/0$ é também uma indeterminação.
 
 #pagebreak()
 
+== Introdução
 Agora que já entendemos o conceito de limites em sequências, podemos estender esse conceito para funções. A ideia é a mesma, mas agora estamos olhando para o comportamento da função quando $x$ se aproxima de algum valor específico, ou até mesmo quando $x$ tende ao infinito. Agora que passamos pelas definições assustadoras e compreendemos elas um pouco melhor, vamos olhar para o conceito de limites de funções.
 
 #definition("Limite")[
   $
     forall epsilon > 0, exists delta > 0 "tal que, se" 0 < |x - a| < delta "então" |f(x) - L| < epsilon
   $
+]<limit-definition>
+
+O que *diabos* é isso que eu estou vendo? Na verdade é bem mais simples do que parece. Em síntese, o que esse enunciado diz é: *para qualquer valor de $x$ dentro do intervalo $(a-delta, a+delta)$, o valor de $f(x)$ estará dentro do intervalo $(L-epsilon, L+epsilon)$*. E lembra que a gente ta sempre olhando para $delta$ e $epsilon$ beeeeem pequenininhos, mas diferentes de $0$? Isso quer dizer que, conforme eu vou aproximando do valor $a$ (vou diminuindo $delta$), o valor de $f(x)$ vai ficando cada vez mais próximo de $L$ (diminuindo $epsilon$). E por fim, a condição de $0 < |x - a|$ quer dizer que eu não posso pegar o valor de $x = a$, ou seja, eu não posso olhar para o valor da função no ponto $a$, mas sim para os valores próximos a ele.
+
+Veja a função a seguir:
+$
+  f(x) = x^2 quad f: RR\\{0} -> RR
+$
+essa restrição que adicionamos no domínio da função (sem o valor $0$), faz com que a função *não esteja definida em $0$*.
+
+#figure(
+  image("images/A1/x2-with-discontinuity.png", width: 60%),
+  caption: [Gráfico de $f(x) = x^2$ com $|x|>0$. O ponto vermelho mostra a descontinuidade em $(0,0)$, ou seja, $f(0)$ não é definido]
+)<x2-with-discontinuity>
+
+No entanto, mesmo que a função não esteja definida em $0$, não quer dizer que o limite da função não esteja definido! A ideia é que, como você pode ver na @x2-with-discontinuity, se você vai aproximando o $x$ de $0$ (mas sem fazer com que $x=0$), a função fica cada vez mais próxima de $0$, de forma que
+$
+  lim_(x->0) f(x) = 0
+$
+mesmo que $f(0)$ *não seja definida*. Eu falei que esse limite existe de forma intuitiva, mas como resolvemos pela definição? Pela @limit-definition, temos que:
+$
+  forall epsilon > 0, space exists delta > 0: quad 0 < |x - 0| < delta => |x^2 - 0| < epsilon
+$
+aqui nós estamos analisando o candidato $L=0$. A condição $|x| > 0$ ja tá excluindo a descontinuidade $x=0$. Vamos partir do que queremos verificar:
+$
+  |x^2| &< epsilon    \
+
+  |x|^2 &< epsilon    \
+
+  |x| &< sqrt(epsilon)
+$
+isso nos sugere escolher $delta = sqrt(epsilon)$. Lembrando que eu posso fazer essa escolha porque a única restrição que nós temos é que $epsilon>0$ e $delta>0$, então eu posso escolher um $delta$ e um $epsilon$ que me ajudem desde que essas condições não sejam violadas. Sendo então $epsilon > 0$ e $delta = sqrt(epsilon) > 0$, se $0<|x|<delta$ então
+$
+  |x^2 - 0| = |x|^2 < delta^2 = epsilon
+$
+portanto
+$
+  lim_(x->0) x^2 = 0
+$
+O roteiro é bem simples, você manipula $|f(x) - L| < epsilon$ até aparecer $|x-a|$, depois escolhe $delta$ em função de $epsilon$ e, por fim, verifica se a escolha de $L$ funciona.
+
+== Propriedades
+Os limites parecem bacanas, mas ter que fazer sempre esse processo de escolher um $L$, aí escolher $delta$ e $epsilon$ parece ser um porre pra funções mais complicadas, deve ter algumas propriedades que ajudam, não? E tem várias! Vamos enunciar e demonstrar algumas delas
+
+A primeira delas, que vai nos ajudar a entender algumas coisas das próximas, é que, se a função é contínua
+$
+  lim_(x->a) f(x) = f(a)
+$
+
+Ou seja, pra eu calcular o limite de uma função, eu posso substituir o valor na função e resolver ela (por isso que quando fizemos $lim_(x->0) x^2$ o resultado foi $0$, pois $0^2 = 0$). Você pode ta se perguntando: _"Como assim função contínua? O que é isso?"_, mas jajá a gente volta nesse ponto, por enquanto, interprete todas as funções como contínuas.
+
+Com isso em mente, podemos ver outras propriedades muito interessantes que os limites tem.
+
+#proposition([Limite da Soma de Funções])[
+  Dadas duas funções $f(x)$ e $g(x)$, temos que
+  $
+    lim_(x->a) [f(x)+g(x)] = lim_(x->a) f(x) + lim_(x->a) g(x)
+  $
+]<limit-of-sums>
+#proof[
+  Vamos assumir que $lim_(x->a) f(x) = L_F$ e $lim_(x->a) g(x) = L_G$ e são bem definidos. Aqui nós vamos seguir o mesmo passo lógico que fizemos para verificar que $0$ era o limite de $x^2$ com $x->0$. Vamos analisar se $L_F + L_G$ é um candidato que satisfaz as restrições da função. Pela @limit-definition, temos
+  $
+    |f(x)+g(x)-L_F-L_G| < epsilon
+  $
+  e queremos provar que isso é verdade! Pela desigualdade triangular ($|a+b|<=|a|+|b|$), temos que
+  $
+    |(f(x)-L_F)+(g(x)-L_G)| <= |f(x)-L_F| + |g(x)-L_G|
+  $
+  Por conta que $L_F$ e $L_G$ são os limites da função, eu posso escolher um $epsilon$ qualquer de forma que elas sejam menores. Por coveniência, vou escolher de forma que:
+  $
+    0 < |f(x)-L_F| < epsilon/2    \
+
+    0 < |g(x)-L_G| < epsilon/2    \
+  $
+  Dessa forma, vamos ter que
+  $
+    |(f(x)-L_F)+(g(x)-L_G)| <= |f(x)-L_F| + |g(x)-L_G| < epsilon
+  $
+  Assim, provamos que $lim_(x->a) [f(x)+g(x)] = lim_(x->a) f(x) + lim_(x->a) g(x)$
 ]
 
-O que *diabos* é isso que eu estou vendo? Na verdade é bem mais simples do que parece, em síntese, o que esse enunciado diz é: *para qualquer valor de $x$ dentro do intervalo $(a-delta, a+delta)$, o valor de $f(x)$ estará dentro do intervalo $(L-epsilon, L+epsilon)$*. E lembra que a gente ta sempre olhando para $delta$ e $epsilon$ beeeeem pequenininhos, mas diferentes de $0$? Isso quer dizer que, conforme eu vou aproximando do valor $a$ (vou diminuindo $delta$), o valor de $f(x)$ vai ficando cada vez mais próximo de $L$ (diminuindo $epsilon$). E por fim, a condição de $0 < |x - a|$ quer dizer que eu não posso pegar o valor de $x = a$, ou seja, eu não posso olhar para o valor da função no ponto $a$, mas sim para os valores próximos a ele.
+#example[
+  Queremos saber
+  $
+    lim_(x->2) (x^2 + 3x)
+  $
+  temos então que
+  $
+    lim_(x->2) x^2 = 4    \
 
+    lim_(x->2) 3x = 6
+  $
+  logo, pelo @limit-of-sums
+  $
+    lim_(x->2) (x^2 + 3x) = 4+6 = 10
+  $
+]
 
+#proposition([Limite de uma Função por um Escalar])[
+  Seja $k in RR$ e $f$ uma função, temos que
+  $
+    lim_(x->a) k f(x) = k dot lim_(x->a) f(x)
+  $
+]<limit-of-func-dot-real>
+#proof[
+  Pela @limit-definition, podemos escolher um valor de $epsilon$ que seja conveniente, escolhemos então:
+  $
+    |k f(x) - k L| < epsilon / (|k| + 1)    \
+  $
+  esse $+1$ evita que precisamos analisar $|k|=0$ separadamente. Para esses valores de $x$,
+  $
+    |k f(x) - k L| = |k| |f(x) - L| <= |k| (epsilon / (|k|+1)) < epsilon 
+  $
+  logo
+  $
+    lim_(x->a) k f(x) = k dot lim_(x->a) f(x)
+  $
+]
+
+#example[
+  Queremos saber o limite de
+  $
+    lim_(x->3) 5 x^2
+  $
+  como $lim_(x->3) x^2 = 9$, temos que
+  $
+    lim_(x->3) 5 x^2 = 5 dot 9 = 45
+  $
+]
+
+#corollary([Limite da Diferença de Funções])[
+  Sejam $f(x)$ e $g(x)$ duas funções, temos que
+  $
+    lim_(x->a) [f(x)-g(x)] = lim_(x->a) f(x) - lim_(x->a) g(x)
+  $
+]<limit-of-diffs>
+#proof[
+  Chamando $h(x) = -g(x)$, temos que
+  $
+    lim_(x->a) [f(x)-g(x)] = lim_(x->a) [f(x)+h(x)]
+  $
+  pelo @limit-of-sums:
+  $
+    lim_(x->a) [f(x)+h(x)] = lim_(x->a)f(x) + lim_(x->a)h(x)
+  $
+  e pelo @limit-of-func-dot-real
+  $
+    lim_(x->a) h(x) = - lim_(x->a) g(x)
+  $
+  logo:
+  $
+    lim_(x->a) [f(x)-g(x)] = lim_(x->a) f(x) - lim_(x->a) g(x)
+  $
+]
+
+#example[
+  Queremos saber o limite de
+  $
+    lim_(x->1) (x^3 - 4x)
+  $ 
+  como
+  $
+    lim_(x->1) x^3 = 1
+  $
+  e
+  $
+    lim_(x->1) 4x = 4
+  $
+  temos que
+  $
+    lim_(x->1) (x^3 - 4x) = 1 - 4 = -3
+  $
+]
+
+#proposition([Limite da Multiplicação de Funções])[
+  Sejam $f$ e $g$ duas funções, temos que
+  $
+    lim_(x->a)[f(x) dot g(x)] = lim_(x->a) f(x) dot lim_(x->a) g(x)
+  $
+]<limit-of-multiplication>
+#proof[
+  Nomeando $lim_(x->a) f(x) = L_F$ e $lim_(x->a) g(x) = L_G$, perceba que:
+  $
+    (f(x) - L_F)(g(x) - L_G) = f(x)g(x) - g(x)L_F - f(x)L_G + L_F L_G
+  $
+  rearranjando:
+  $
+    f(x) g(x) = (f(x) - L_F)(g(x) - L_G) + g(x)L_F + f(x)L_G - L_F L_G
+  $
+  Aplicando o limite e utilizando do @limit-of-sums e @limit-of-func-dot-real, temos então
+  $
+    lim_(x->a) f(x)g(x) = lim_(x->a)(f(x) - L_F)(g(x) - L_G) + L_F lim_(x->a)g(x) + L_G lim_(x->a)f(x) - L_F L_G
+  $
+  Como $lim_(x->a)(f(x) - L_F)(g(x) - L_G) = 0$ (já vamos provar, só para não perder o raciocínio), temos então que
+  $
+    lim_(x->a) f(x)g(x) = L_F L_G + L_F L_G - L_F L_G = L_F L_G
+  $
+
+  Agora vamos mostrar que $lim_(x->a)(f(x) - L_F)(g(x) - L_G) = 0$. Pela @limit-definition, temos
+  $
+    |(f(x)-L_F)(g(x)-L_G)| < epsilon => |(f(x)-L_F)| |(g(x)-L_G)| < epsilon
+  $
+  Como $L_F$ e $L_G$ são os limites de $f(x)$ e $g(x)$, vamos escolher:
+  $
+    |f(x)-L_F-0| < sqrt(epsilon)    \
+    |g(x)-L_G-0| < sqrt(epsilon)    \
+  $
+  Logo:
+  $
+    |f(x)-L_F| |g(x)-L_G| < epsilon
+  $
+]
+
+#example[
+  Voltemos ao exemplo mais simples! Queremos
+  $
+    lim_(x->3) x^2
+  $
+  Como $lim_(x->3) x = 3$, então
+  $
+    lim_(x->3) x^2 = 3 dot 3 = 9
+  $
+]
+
+#proposition([Limite de um Real elevado a uma Função])[
+  Seja $b > 0 in RR$ e $f$ uma função, temos que
+  $
+    lim_(x->a) b^(f(x)) = b^(lim_(x->a) f(x))
+  $
+]<limit-of-real-powered-by-fx>
+#proof[
+  Vamos nomear $lim_(x->a) f(x) = L$. Também vamos utilizar do fato que, se $b > 1$, então
+  $
+    b^(1/n) -> 1 quad n->infinity
+  $
+
+  Caso $b>1$: Dado $epsilon>0$, tome $n$ tal que $b^(1/n) - 1 < epsilon/(b^L)$. Pela @limit-definition, temos que
+  $
+    |f(x) - L| < 1/n
+  $
+  Pela monotonicidade em $b^h$ ($b^h$ é uma função crescente), temos que, com $h = f(x)-L$:
+  $
+    b^(-1/n) < b^h < b^(1/n)
+  $
+  Como $1-b^(-1/n) <= b^(1/n) - 1$, temos que $|b^h - 1| < b^(1/n) - 1$, portanto
+  $
+    |b^(f(x)) - b^(L)| = b^L |b^h - 1| < epsilon
+  $
+
+  Caso $b=1$ a função é constante
+
+  Caso $b<1$, utilize
+  $
+    b^(f(x)) = (1/b)^(-f(x))
+  $
+  e aplique a mesma lógica do caso $b>1$
+]
+
+#example[
+  Queremos saber
+  $
+    lim_(x->2) 3^(x^2 - 1)
+  $
+  como
+  $
+    lim_(x->2) x^2 - 1 = 3
+  $
+  então
+  $
+    lim_(x->2) 3^(x^2 - 1) = 3^3 = 27
+  $
+]
+
+#corollary([Limite de Funções elevadas a uma Potência])[
+  Seja $f$ uma função e $r in RR$, temos que
+  $
+    lim_(x -> a) f(x)^r = (lim_(x->a) f(x))^r
+  $
+]<limit-of-function-to-real-power>
+#proof[
+  Chamando $lim_(x -> a) f(x) = L$, sabemos que:
+  $
+    a^b = e^(ln(a) dot b)
+  $
+  logo
+  $
+    lim_(x -> a) f(x)^r = lim_(x->a) e^(ln(f(x)) dot r)
+  $
+  então pelo @limit-of-real-powered-by-fx, vamos ter que
+  $
+    lim_(x -> a) f(x)^r = e^(r dot ln( L )) = L^r
+  $
+]
+
+#example[
+  Queremos saber
+  $
+    lim_(x->1) (2x + 1)^4
+  $
+  sabemos que
+  $
+    lim_(x->1) 2x + 1 = 3
+  $
+  logo
+  $
+    lim_(x->1) (2x + 1)^4 = 3^4 = 81
+  $
+]
+
+#corollary([Limite da Divisão de Funções])[
+  Sejam $f$ e $g$ duas funções, temos
+  $
+    lim_(x->a) [(f(x))/(g(x))] = (lim_(x->a)f(x))/(lim_(x->a)g(x))
+  $
+]<limit-of-divisions>
+#proof[
+  Chamando $lim_(x->a)f(x) = L_F$ e $lim_(x->a)g(x) = L_G$, defina também $h(x) = 1\/g(x)$. Temos então pelo @limit-of-multiplication que
+  $
+    lim_(x->a) [f(x) / g(x)] = lim_(x->a) f(x) h(x) = lim_(x->a) f(x) lim_(x->a) 1/g(x)
+  $
+  como $1/g(x)$ = $(g(x))^(-1)$, então pelo @limit-of-function-to-real-power:
+  $
+    lim_(x->a) 1/(g(x)) = 1/(L_G)
+  $
+  logo
+  $
+    lim_(x->a) [(f(x))/(g(x))] = (L_F)/(L_G)
+  $
+]
+
+#example[
+  Queremos saber
+  $
+    lim_(x->0) (e^x)/(x + 2)
+  $
+  como
+  $
+    lim_(x->0) e^x = 1
+  $
+  e
+  $
+    lim_(x->0) x + 2 = 2
+  $
+  temos que
+  $
+    lim_(x->0) (e^x)/(x + 2) = 1/2
+  $
+]
+
+== Continuidade e Limites Laterais
+Veja a imagem a seguir
+
+#figure(
+  image("images/A1/lateral-limits-example.png", width: 40%),
+  caption: [
+    Gráfico da função $f(x) = x^2 + 1$ para $x<0$ e $f(x) = -x^2 +3$ para $x>=0$
+  ]
+)<discontinuous-functino-example>
+
+Perceba que o gráfico dessa função é todo quebrado, ela da um salto irregular. Essa é a noção *intuitiva* de uma função *descontínua*. Imagine que você vai desenhar o gráfico de uma função, se em algum momento, você precisa *tirar o lápis do papel*, então a função *é descontínua*, e o local que você precisou tirar o lápis é chamado de *ponto de descontinuidade*. No exemplo da @discontinuous-functino-example, o ponto de descontinuidade é $x=0$, pois quando a gente chega em $x=0$, a gente tira o lápis do papel de $y=1$ para $y=3$ e então continuamos o gráfico.
+
+Existe uma definição formal para funções contínuas, e é a seguinte
+
+#definition([Função Contínua])[
+  Seja $f: D -> RR$ e $a in D$, dizemos que $f$ é *contínua em $a$* se
+  $
+    forall epsilon > 0, space exists delta > 0, space forall x in D: quad |x-a| < delta => |f(x)-f(a)| < epsilon
+  $
+  e dizemos que $f$ é contínua se ela for contínua $forall a in D$
+]<continuous-function>
+
+A ideia da definição é que se a gente escolhe um $epsilon>0$ muito pequeno (tão pequeno quanto quisermos), então vai existir algum valor $delta > 0$ que vai fazer que, para todos os valores de $x$ dentro do intervalo $(a-delta, a+delta)$, o valor $f(x)$ vai tá dentro do intervalo $(f(a)-epsilon,f(a)+epsilon)$.
+
+Perceba que a @continuous-function é muito parecida com a @limit-definition. O que diferencia é que a definição de limite pergunta pra onde a função $f$ vai quando $x$ se aproxima de $a$, enquanto a definição de continuidade pergunta, além disso, se $f$ de fato chega no ponto $f(a)$. Com essa definição, agora conseguimos mostrar o porquê podemos só substituir os pontos $x$ por $a$ quando calculamos o limite!
+
+#theorem[
+  Se $f$ é contínua em $a$ se, e somente se
+  $
+    lim_(x->a) f(x) = f(a)
+  $
+]<limit-of-continuous-function>
+#proof[
+  ($==>$) Seja $epsilon > 0$, pela continuidade, existe $delta > 0$ tal que, para todo $x in D$, temos
+  $
+    |x-a| < delta => |f(x)-f(a)| < epsilon
+  $
+  Em particular, se $x in D$ e $0 < |x-a| < delta$, então $|x-a| < delta$ de qualquer forma, portanto $|f(x)-f(a)| < epsilon$, que é justamente a definição de limite com $L = f(a)$.
+
+  ($<==$) Se $lim_(x->a) f(x) = f(a)$, o mesmo $delta$ serve para os pontos com $0 < |x-a| < delta$, e o ponto que falta, $x=a$, satisfaz $|f(a)-f(a)| = 0 < epsilon$, assim, para $a in D$, temos que $f$ é contínua em $a$
+]
+
+Então se quiséssemos saber
+$
+  lim_(x->2) (x^2 + 4x - 3)
+$
+basta fazer
+$
+  (2)^2 + 4 dot 2 - 3 = 4 + 8 - 3 = 9
+$
+
+Só que fazer essas contas e analisar essa definição sempre é meio complicado, será que tem alguma coisa que ajude a gente a ver essa questão de continuidade? Na verdade sim! Voltando para a @discontinuous-functino-example, e analisando $x=0$, você pode ver como, do lado direito, a função vai pra um canto e pelo lado esquerdo ela vai para outro. Com essa noção, podemos definir os *limites laterais*
+
+#definition([Limite Lateral])[
+  Seja $f: D -> RR$
+
+  Limite à direita $lim_(x->a^+) f(x) = L$ quando
+  $
+    forall epsilon > 0, space exists delta > 0, space forall x in D: quad 0 < x - a < delta => |f(x)-L| < epsilon
+  $
+
+  Limite à esquerda $lim_(x->a^-) f(x) = L$ quando
+  $
+    forall epsilon > 0, space exists delta > 0, space forall x in D: quad 0 < a-x < delta => |f(x)-L| < epsilon
+  $
+]<lateral-limit-definition>
+
+Perceba que na @limit-definition, nós analisamos todos os números no intervalo $(a - delta, a+delta)$, só que para os limites laterais, a gente pega só os valores à esquerda ou à direita. Com essa definição, o teorema a seguir é trivial
+
+#proposition[
+  $
+    lim_(x->a) f(x) = L <=> lim_(x->a^-) f(x) = lim_(x->a^+) f(x) = L
+  $
+]<lateral-limit-equality-condition>
+
+Ou seja, para que o limite da função no ponto $a$ exista, a função tem que se aproximar de $L$ tanto pela esquerda quanto pela direita. Analisando a @discontinuous-functino-example no ponto $x=0$, a gente tem que
+$
+  lim_(x->0^-) f(x) = 0^2 + 1 = 1   \
+
+  lim_(x->0^+) f(x) = -0^2 + 3 = 3
+$
+
+Dessa forma, o limite não existe, como o limite não existe, o @limit-of-continuous-function *não vale*, ou seja, *a função é descontínua em $x=a$*.
+
+Com essas definições, conseguimos classificar os pontos de descontinuidade em *dois tipos*.
+
+- *Descontinuidades Removiveis*: Os limites laterais em $x=a$ existem, chamemos de $L$, no entanto, eles são *diferentes* de $f(a)$ (ou $f(a) != L$ ou $f(a)$ não está definido). Um bom exemplo é o da @x2-with-discontinuity
+
+- *Descontinuidades Não-Removiveis*: São as descontinuidades "de salto", quando os limites laterais *são diferentes*, ou seja, o limite em $x=a$ *não existe*. Como, por exemplo, a função da @discontinuous-functino-example
+
+== Teorema do Valor Intermediário
+Agora vamos começar a entrar na parte interessante do cálculo. Esse teorema tem um enunciado estranho, mas a sua ideia é simples e intuitiva, tanto que você pode até se perguntar: _"E isso lá precisa de demonstração? Parece ser tão trivial"_, mas na matemática até as afirmações mais óbvias precisam ser demonstradas né.
+
+#theorem([Teorema do Valor Intermediário (TVI)])[
+  Seja $f: [a,b] -> RR$ contínua com $f(a) != f(b)$ e $f(a) < k < f(b)$, então $exists c in (a,b)$ com $f(c) = k$
+]<tvi>
+#proof[
+  Considere o conjunto
+  $
+    S = {x in [a,b]: f(x) < k}
+  $
+  $S$ não é vazio, pois $a in S$, e é limitado superiormente por $b$. Seja $c = sup S in [a,b]$, vamos descartar as duas alternativas e chegar que $f(c)=k$
+
+  Se $f(c) < k$, então $c < b$, pois $f(b) > k$. Tomando $epsilon = k - f(c)$, na continuidade, obtemos $f(x) < k$ para todo $x in [a,b]$ próximo de $c$. Logo, há pontos de $S$ à direita de $c$, o que contradiz $c$ ser a cota superior
+
+  Se $f(c) > k$, tomando $epsilon = f(c)-k$, existe $delta > 0$ tal que $f(x) > k$ para todo $x in [a,b]$ com $|x-c| < delta$. Assim, nenhum ponto de $S$ está em $(c-delta, c]$ e $c - delta$ também é cota superior de $S$, o que contradiz $c$ ser a menor
+
+  Portanto $f(c) = k$
+]
+
+O enunciado parece complicado, mas ele só ta me dizendo que, se $f$ é uma função contínua, e $k$ é um valor entre $f(a)$ e $f(b)$, existe algum valor entre $a$ e $b$ que me da $f(c) = k$. Mas esse teorema tem alguma utilidade? Na verdade tem! E é a partir dele que criamos *algoritmos de raízes de funções*
+
+A ideia é que, dada uma função qualquer $f$, selecionamos um intervalo $(a,b)$ de forma que $f(a)<0$ e $f(b)>0$. Pelo @tvi, existe algum valor $c$ entre $(a,b)$ que faz que $f(c)=0$, ou seja, $c$ é uma *raíz* de $f$.
+
+#figure(
+  image("images/A1/cubic-graph.png", width: 30%),
+  caption: [Gráfico da função $f(x) = x^3 - 4x + 1$]
+)<x3-minus-4x-plus-1>
+
+Lembra da intuição de continuidade? Onde eu desenho o gráfico sem tirar a caneta do papel? A ideia que esse teorema formaliza é que, se eu começo a desenhar o gráfico em baixo do eixo $x$ ($f(a)<0$) e vou desenhando até chegar em cima do eixo $x$, sem tirar a caneta do papel ($f(b)>0$), em algum momento, eu vou ter que passar a caneta no eixo $x$, de forma que aonde eu passo a caneta, eu tenho a raíz da minha função. Veja por exemplo a @x3-minus-4x-plus-1.
+
+Em algoritmos para achar raízes de funções, eles pegam um intervalo com essa característica que descrevi ($(a,b)$ com $f(a) < 0 < f(b)$) e vão mexendo em cada extremidade do intervalo, aumentando ou diminuindo conforme os valores de $f(a)$ e $f(b)$ vão se aproximando ou se distanciando de $0$.
+
+== Limites Infinitos
+Lembra quando falamos de séries que o limite de uma série podia ir pro infinito? Tipo quando fazíamos
+$
+  lim_(n->infinity) n = infinity
+$
+e isso queria dizer que a série divergia? Isso também acontece com funções. Tome por exemplo a seguinte função
+$
+  f(x) = 1/x
+$
+e veja o seu gráfico
+
+#figure(
+  image("images/A1/one-over-x.png", width: 41%)
+)
+
+Perceba que, conforme $x$ se aproxima de $0$ pelo lado direito (valores positivos), a função explode para o infinito (positivo), e quando os valores são próximos de $0$ pela esquerda (valores negativos), a função explode para o infinito também (negativo), ou seja
+$
+  lim_(x->0^-) 1/x = - infinity     \
+
+  lim_(x->0^+) 1/x = +infinity
+$
+
+E perceba também que, quando fazemos $x$ ir para o infinito a função converge
+$
+  lim_(x->+infinity) 1/x = lim_(x -> -infinity) 1/x = 0
+$
+
+== Teorema do Confronto
+Outro teorema que vai nos ajudar muito é o do *confronto* ou do *sanduíche*. A ideia é que a gente não conhece o limite $L$ de uma função $f$, só que naquele ponto, outras duas funções $g$ e $h$ tem um limite bem definido, não só isso, como naquela região, $f$ ta *sempre* entre $g$ e $h$. A ideia é que se minha função $f$ ta sempre entre essas duas, e ambas convergem pra um valor $L$, então $f$ também vai convergir pra esse valor $L$
+
+#theorem([Teorema do Confronto])[
+  Sejam $f, g, h: D -> RR$, suponha que exista $r > 0$ tal que, para todo ponto $x in D$ com $0 < |x - a| < r$ vale
+  $
+    g(x) <= f(x) <= h(x)
+  $
+  Se
+  $
+    lim_(x->a) g(x) = lim_(x->a) h(x) = L
+  $
+  então
+  $
+    lim_(x->a) f(x) = L
+  $
+]<confront-theorem>
+#proof[
+  Seja $epsilon > 0$, como $g(x) -> L$ e $h(x) -> L$, existem $delta_g, delta_h > 0$ tais que, para $x in D$
+  $
+    0 < |x-a| < delta_g => L - epsilon < g(x) < L + epsilon     \
+
+    0 < |x-a| < delta_h => L - epsilon < h(x) < L + epsilon
+  $
+
+  Tome então $delta = min{r, delta_g, delta_h}$. Se $x in D$ e $0 < |x-a| < delta$, valem as duas desigualdades acima e também $g(x) <= f(x) <= h(x)$. Logo
+  $
+    L - epsilon < g(x) <= f(x) <= h(x) < L + epsilon
+  $
+  Portanto, $|f(x)-L| < epsilon$, ou seja, $lim_(x->a) f(x) = L$
+]
+
+Não vou dar um exemplo de utilização desse teorema agora, pois na próxima seção, vamos utilzar ele de forma magnífica para resolver uma indeterminação.
+
+== Indeterminações e Limites Fundamentais
+Vimos na @sequences que alguns limites dão *indeterminados*, ou seja, não conseguimos dizer com certeza seu valor. Por exemplo:
+$
+  lim_(x->infinity) (1/x) / (1/x)
+$
+substituindo $x$ direto, teríamos
+$
+  0/0
+$
+só que é óbvio ver que a expressão se simplifica para $1$. Nessa seção, vamos ver algumas indeterminações famosas com resultados *não-triviais*, mas *finitos*
+
+#proposition[
+  $
+    lim_(x->0) (sin(x)/x) = 1
+  $
+]<limit-of-sinx-over-x>
+#proof[
+  Substituindo direto, o resultado nos dá $0/0$. Para acharmos o valor desse limite, vamos analidar o círculo trigonométrico.
+
+  #figure(
+    image("images/A1/circulo-trigonometrico.png", width: 50%)
+  )
+
+  Sendo $x$ o ângulo destacado em cinza e chamando o ponto $(1,0) = F$, perceba que o triângulo $D A F$ tem área
+  $
+    sin(x) / 2
+  $
+  Pois a base é $1$ e a altura é $sin(x)$. Sabemos que a área do arco $A F$ é
+  $
+    x/2
+  $
+  Analisando o triângulo $D E F$, sua área é de
+  $
+    tan(x) / 2
+  $
+  logo, vamos ter que
+  $
+    sin(x)/2 < x < tan(x)/2   \
+
+    sin(x) < x < tan(x)   \
+
+    sin(x) < x < sin(x) / cos(x)
+  $
+  dessa forma, vamos ter que
+  $
+    1 > sin(x) / x > cos(x)
+  $
+  Assim, tirando o limite em todos, temos que pelo teorema do confronto
+  $
+    lim_(x->0) sin(x)/x = lim_(x->0) cos(x) = 1
+  $
+]
+
+Por conta desse limite (e algumas outras contas que não entramos em detalhes), que muitas vezes, utilizamos o próprio ângulo $theta$ como uma aproximação do seu seno ($sin(theta) approx theta$), só que essa aproximação só vale para $theta$ em radianos, em graus ela não vale.
+
+#proposition[
+  $
+    lim_(n->infinity) (1 + 1/n)^n = e
+  $
+]<euler-limit>
+#proof[
+  Antes de partir para a demonstração, saiba que o número de euler é definido como
+  $
+    e = sum_(k=0)^infinity 1/(k!)
+  $
+  Então precisamos ver se conseguimos sair de $(1+1/n)^n$ e aplicando o limite chegar em $sum_(k=0)^infinity 1/k!$. Para isso, vamos utilizar do binômio de newton:
+  $
+    (a+b)^n = sum_(k=0)^n mat(n;k) a^(n-k) b^k
+  $
+  Aplicando o binômio em $(1+1/n)^n$, temos
+  $
+    (1+1/n)^n &= sum_(k=0)^n mat(n;k) (1/n)^k     \
+
+    &= sum_(k=0)^n (n!)/((n-k)! k!) dot 1/(n^k)   \
+
+    &= sum_(k=0)^n 1/k! n/n (n-1)/n (n-2)/n ... (n-k+1)/n     \
+
+    &= sum_(k=0)^n 1/k! product_(j=0)^(k-1) (n-j) / n     \
+
+    &= sum_(k=0)^n 1/k! product_(j=0)^(k-1) (1 - j/n)
+  $
+  Aplicando o limite e utilizando dos @limit-of-sums e @limit-of-multiplication, temos
+  $
+    lim_(n->infinity) (1 + 1/n)^n = sum_(k=0)^n 1/k! product_(j=0)^(k-1) lim_(n->infinity) (1 - j/n)
+  $
+  e como podemos ver
+  $
+    lim_(n->infinity) (1 - j/n) = 1 quad forall j
+  $
+  logo
+  $
+    lim_(n->infinity) (1 + 1/n)^n = sum_(k=0)^infinity 1/(k!) = e
+  $
+]
+
+#proposition[
+  $
+    lim_(x->0) (a^x - 1) / x = ln(a)
+  $
+]<limit-of-a-to-x-minux-one-over-x>
+#proof[
+  Definindo $t = a^x + 1$, temos $a^x = t+1$,logo:
+  $
+    x ln(a) &= ln(t+1)   \
+
+    x &= ln(t+1) / ln(a)
+  $
+  fazendo as substuitções, como $x->0$, $a->0$, logo, $t->0$
+  $
+    lim_(t->0) t / (ln(t+1)/ln(a))    \
+
+    ln(a) dot lim_(t->0)(t / ln(t+1))   \
+
+    ln(a) dot lim_(t->0) (1 / (ln(t+1)/t))    \
+
+    ln(a) dot 1/(lim_(t->0) ln((t+1)^(1/t)))    \
+
+    ln(a) dot 1/(ln(lim_(t->0) (t+1)^(1/t)))
+  $
+  só que esse último limite é o mesmo da @euler-limit, então
+  $
+    ln(a) / ln(e) = ln(a)
+  $
+]
+
+#pagebreak()
+
+#align(center+horizon)[
+  = Derivadas
+]
+
+#pagebreak()
+
+== Introdução
+Uma coisa muito comum que a gente tem na matemática são retas. Não só retas como suas *inclinações*. Vamos pegar por exemplo a *velocidade* na física. Sabemos que se um corpo, por exemplo, um carinha qualquer, se move com velocidade constante, a gente consegue obter sua velocidade fazendo
+$
+  V = (Delta S)/(Delta t)
+$
+que $Delta S$ é *quanto* que o corpo se mexeu e $Delta t$ representa em *quanto tempo* ele percorreu aquela distância. Mas o que eu acho que você pode nunca ter percebido, é que isso é a *inclinação de uma reta*. Se a gente fizer o descolamento do carinha ser uma função de $t$, ou seja, se eu digo qual é o momento $t$ ele vai me informar quanto que meu carinha se mexeu até ali, isso daria algo mais ou menos como esse gráfico aqui:
+
+#figure(
+  image("images/A1/distance-over-time.png", width: 60%),
+  caption: [Gráfico da função $S(t) = 2 t$]
+)
+
+No ensino médio, a gente viu que a inclinação de uma reta é calculada como
+$
+  (y_0 - y_1)/(x_0 - x_1)
+$
+e representa *quanto minha função aumenta ou diminui* quando eu ando $x$ em uma unidade. Traduzindo isso para nosso exemplo, essa inclinação indica *quantas unidades de distância* (metro, kilômetro, milha,...) meu carinha anda (para trás ou para frente) quando se passa *uma unidade de tempo* (segundos, horas, etc.). Veja só, isso é *exatamente a definição de velocidade*, ou seja, a velocidade indica a *inclinação da reta* nesse meu gráfico. A mesma coisa acontece em um cenário de *aceleração constante* e quando colocamos um gráfico da *velocidade* em função do *tempo*, de forma que a aceleração é obtida por
+$
+  a = (Delta V)/(Delta t)
+$
+
+Muito legal, que coisa bacana, só que a gente sabe que quando eu to atrasado pro trabalho, eu ando a $100"km"\/"h"$ por hora na avenida, um maluco me fecha e eu sou forçado a freiar, aí eu acelero de novo e começo a xingar o cara, e assim por diante. Ou seja, voltando no meu exemplo, meu deslocamento *não é* uma reta bonitinha, ele seria algo mais ou menos assim:
+
+#figure(
+  image("images/A1/distance-over-time-irregular.png", width: 30%),
+  caption: [Gráfico da função $S(t) = 2t + 1.5 sin(2t) + 0.5 sin(5t)$ com $t in [0,10]$]
+)
+
+Mas aí isso já fica meio difícil né, já que se eu pegar dois pontos quaisquer no gráfico, eles vão começar a dar inclinações diferentes, então como eu sei qual era minha velocidade no instante $t=4$ com certeza? É com esse tipo de cenário que nós conhecemos as *derivadas*
+
+== Definição
+A ideia da derivada é que a gente pega um ponto qualquer $a$, pega um outro ponto arbitrário $x$ e vai aproximando $x$ de $a$, de forma que a gente quer saber a inclinação da reta no limite de $x -> a$. Para uma visualização mais intuitiva, você pode acessar a lição no geogebra clicando #link("https://www.geogebra.org/calculator/cgnwszq8", "aqui").
+
+#figure(
+  image("images/A1/derivada.png", width: 57%),
+  caption: [Gráfico da função $S(t) = 2t + 1.5 sin(2t) + 0.5 sin(5t)$ com um ponto $B = (1.5, S(1.5))$ e um $A=(x,f(x))$ arbitrário]
+)<derivada-example>
+
+A ideia é que a gente faça com que o ponto $A=(x,f(x))$ fique cada vez mais próximo do ponto $B=(1.5,f(1.5))$ (nesse nosso exemplo, $a=1.5$). Só que se fôssemos substituir na fórmula da inclinação:
+$
+  (f(x)-f(a))/(x-a)
+$
+como estaríamos analisando $x=a$ (porque $x->a$), isso seria indeterminado, e não estaria definido, no entanto, essa inclinação *existe no limite*, e é aí que surge a definição de *derivada*
+
+#definition([Derivada])[
+  Seja $f: D -> RR$ com $D subset.eq RR$ e $a in D$, definimos a derivada de $f(x)$ em $a$ como
+  $
+    (dif f)/(dif x) (a) &= lim_(x->a) (f(x)-f(a))/(x-a)   \
+
+    &= lim_(h->0) (f(a+h) - f(a))/h
+  $
+  Se o limite existe, dizemos que $f(x)$ é *derivável* em $a$. Também podemos usar a notação $f'(a)$
+]<derivative-definition>
+
+#example[
+  Seja $f(x) = 1/x$, qual é o valor da derivada de $f$ em um ponto $x=a$? Utilizando da @derivative-definition, temos
+  $
+    lim_(h->0) 1/h (1/(x+h) - 1/x) = lim_(h->0) (-1)/(x (x+h))
+  $
+  logo, substituindo $h$ por $0$
+  $
+    f'(a) = -1/(a^2)
+  $
+  Então no ponto $x=2$, por exeplo, a inclinação da reta tangente vai ser $-0.25$
+]<derivative-of-one-over-x>
+
+Um ponto interessante de se observar é que, pela definição da derivada ser um limite, temos o seguinte teorema
+
+#theorem[
+  Se $f(x)$ é derivável em $a$, então $f(x)$ é contínua em $a$
+]
+#proof[
+  Para $x!=a$ no domínio
+  $
+    f(x) - f(a) = (f(x)-f(a))/(x-a) (x-a)
+  $
+  Ambos os fatores tem limite quando $x->a$, o primeiro vai para $f'(a)$, pois $f$ é derivável e o segundo tende a $0$. Pelo @limit-of-multiplication
+  $
+    lim_(x->a) (f(x) - f(a)) = f'(a) dot 0 = 0
+  $
+  E pelo limite da soma
+  $
+    lim_(x->a) f(x) = f(a)
+  $
+  Logo, pelo @limit-of-continuous-function, $f$ é contínua em $a$
+]
+
+Só que a recíproca não vale, não é porque a função é contínua que $x$ tem derivada. Um ótimo exemplo é a função:
+$
+  f(x)=|x|
+$
+Aqui, a inclinação para valores de $x>0$ é $1$, já para valores $x<0$ é $-1$, ou seja, os limites laterais da inclinação são *diferentes*, logo, pela @lateral-limit-equality-condition, o limite em $x=0$ da inclinação *não existe*.
+
+== Propriedades
+Legal, a gente sabe como calcular um limite, mas ficar toda hora aplicando os valores na fórmula pode ser massante. Assim como os limites tinham o @limit-of-continuous-function que permite substituir $x$ por $a$ na função quando calculamos o limite com $x->a$, as derivadas tem algumas propriedades que nos ajudam a calcular elas de forma fácil
+
+Ao contrário das propriedades mostradas para os limites, aqui eu vou enunciar e demonstrar todas as propriedades de uma só vez e depois eu farei uma série de exemplos de derivação com base nos resultados que encontrarmos.
+
+=== Operações Básicas
+#proposition([Derivada da Soma])[
+  Sejam $f, g: D -> RR$ ambas deriváveis em $x=a$ e $a in D$, a função $h(x) = f(x) + g(x)$ é derivável em $a$ e o resultado é
+  $
+    h'(a) = f'(a) + g'(a)
+  $
+]<derivative-of-sums>
+#proof[
+  $
+    lim_(x->a) (h(x)-h(a))/(x-a) &= lim_(x->a) (f(x)+g(x)-f(a)-g(a))/(x-a)    \
+
+    &= lim_(x->a) [(f(x)-f(a))/(x-a)+(g(x)-g(a))/(x-a)]    \
+
+    &= lim_(x->a) (f(x)-f(a))/(x-a) + lim_(x->a) (g(x)-g(a))/(x-a)    \
+
+    &= f'(a) + g'(a)
+  $
+]
+
+#proposition([Derivada de uma Função por um Escalar])[
+  Seja $f: D->RR$ e $a in RR$ e $c in RR$, a derivada da função $g(x) = c dot f(x)$ em $a$ é
+  $
+    g'(a) = c dot f'(a)
+  $
+]<derivative-of-function-by-real>
+#proof[
+  $
+    lim_(x->a) (g(x)-g(a))/(x-a) &= lim_(x->a) (c f(x) - c f(a))/(x-a)    \
+
+    &= lim_(x->a) c((f(x)-f(a))/(x-a))    \
+
+    &= c dot lim_(x->a) ((f(x)-f(a))/(x-a))    \
+
+    &= c dot f'(a)    \
+  $
+]
+
+#corollary([Derivada da Diferença])[
+  Sejam $f, g: D -> RR$ ambas deriváveis em $x=a$ e $a in D$, a função $h(x) = f(x) - g(x)$ é derivável em $a$ e o resultado é
+  $
+    h'(a) = f'(a) - g'(a)
+  $
+]
+#proof[
+  Chamge $l(x) = -g(x)$, então $h(x) = f(x) + l(x)$ aplicando o @derivative-of-sums, temos
+  $
+    h'(a) = f'(a) + l'(a)
+  $
+  e aplicando o @derivative-of-function-by-real em $l$, temos
+  $
+    l'(a) = -g'(a)
+  $
+  logo
+  $
+    h'(a) = f'(a) - g'(a)
+  $
+]
+
+#proposition([Derivada da Multiplicação])[
+  Sejam $f, g: D -> RR$ ambas deriváveis em $x=a$ e $a in D$, a função $h(x) = f(x) dot g(x)$ é derivável em $a$ e o resultado é
+  $
+    h'(a) = f'(a) dot g(a) + f(a) dot g'(a)
+  $
+]<derivative-of-multipliactions>
+#proof[
+  Utilizando da definição com $t->0$, temos
+  $
+    lim_(t->0) (h(a+t)-h(a))/(t) &= lim_(t->0) (f(a+t)g(a+t) - f(a)g(a))/t    \
+
+    &= lim_(t->0) (f(a+t)g(a+t) - f(a)g(a+t) + f(a)g(a+t) f(a)g(a))/t     \
+
+    &= lim_(t->0) (g(a+t) dot (f(a+t) - f(a)))/t + lim_(t->0) (f(a) dot (g(a+t)-g(a)))/t    \
+
+    &= lim_(t->0) g(a+t) dot lim_(t->0) (f(a+t)-f(a))/t + f(a) dot lim_(t->0) (g(a+t)-g(a))/t     \
+
+    &= g(a) dot f'(a) + f(a) dot g'(a)
+  $
+]
+
+=== Regra da Cadeia
+
+#proposition([Regra da Cadeia])[
+  Sejam $f, g: D -> RR$ ambas deriváveis em $x=a$ e $a in D$, a função $h(x) = f(g(x))$ é derivável em $a$ e o resultado é
+  $
+    h'(a) = f'(g(a)) dot g'(a)
+  $
+]<chain-rule>
+#proof[
+  $
+    lim_(x->a) (h(x)-h(a))/(x-a) &= lim_(x->a) (f(g(x)) - f(g(a)))/(x-a)
+  $
+  Multiplicando isso por
+  $
+    (g(x)-g(a))/(g(x)-g(a)) = 1
+  $
+  vamos ter que
+  $
+    lim_(x->a) (h(x)-h(a))/(x-a) &= lim_(x->a) (f(g(x))-f(g(a)))/(g(x)-g(a)) dot (g(x)-g(a))/(x-a)    \
+
+    &= lim_(x->a) (f(g(x))-f(g(a)))/(g(x)-g(a)) dot lim_(x->a) (g(x)-g(a))/(x-a)    \
+
+    &= f'(g(a)) dot g'(a)
+  $
+]
+
+#corollary([Derivada da Multiplicação])[
+  Sejam $f, g: D -> RR$ ambas deriváveis em $x=a$ e $a in D$, a função $h(x) = f(x) \/ g(x)$ é derivável em $a$ e o resultado é
+  $
+    h'(a) = (f'(a) dot g(a) - f(a) dot g'(a))/(g(a)^2)
+  $
+]<derivative-of-quocient>
+#proof[
+  Pela @derivative-of-multipliactions:
+  $
+    (f(a)/g(a))' = (f'(a))/g(a) + f(a) dot (1/g(a))'
+  $
+  Agora precisamos saber quanto é $(1\/g(a))'$. Para isso, considere $l(x) = 1\/x$, então $(1\/g(a))' = (l(g(a))'$, logo, pela @chain-rule e pelo resultado encontrado no @derivative-of-one-over-x
+  $
+    (1/g(a))' = - (g'(a))/g(a)^2
+  $
+  Substituindo no que achamos antes
+  $
+    (f(a)/g(a))' &= (f'(a))/g(a) - f(a) dot (g'(a))/g(a)^2   \
+
+    &= (f'(a) g(a) - g'(a) f(a)) / g(a)^2
+  $
+]
+
+=== Exponencial
+Para conseguirmos provar as derivadas das exponenciais, devemos saber de algumas propriedades. Seja $f(x) = a^x$ para $a>0$ e $a!=1$, temos:
+- $f(0) = 1$
+- $f(x+t) = f(x) f(t)$
+- $f(x) > 0$
+- $a>1 => f$ crescente e $a < 1 => f$ decrescente
+
+#proposition[
+  Seja $f: D -> RR$ com $f(0)=1$ e $f(a+b)=f(a)f(b)$ para todo $a,b in RR$ e com $f$ sendo derivável em $0$, temos que
+  $
+    f'(alpha) = f(alpha) dot f'(0)
+  $
+]
+#proof[
+  $
+    lim_(t->0) (f(alpha+t) - f(alpha))/t &= lim_(t->0) (f(alpha) f(t) - f(alpha))/t     \
+
+    &= lim_(t->0) f(alpha) (f(t) - f(0))/t    \
+
+    &= f(alpha) f'(0)
+  $
+]
+
+#corollary([Derivada da Exponencial de base Genérica])[
+  Se $f(x) = b^x$ com $b>0$ e $b!=1$, então
+  $
+    f'(a) = b^a dot ln(b)
+  $
+]<derivative-of-exponential>
+#proof[
+  Precisamos apenas provar que $f'(0) = ln(b)$. Ou seja, calcular o limite
+  $
+    lim_(h->0) (b^h - 1)/h
+  $
+  só que pela @limit-of-a-to-x-minux-one-over-x, já sabemos que isso é igual a $ln(b)$, logo
+  $
+    f'(a) = b^a dot ln(b)
+  $
+]
+
+=== Função Inversa
+
+#proposition([Derivada da Função Inversa])[
+  Seja $f: D -> RR$ uma função bijetiva com inversa $f^(-1): RR -> D$ e $f$ é derivável em $a$ com $a = f^(-1) (b)$ para algum $b$, então a derivada de $f^(-1) (b)$ é dada por
+  $
+    (f^(-1)(b))' = 1/(f'(f^(-1)(b)))
+  $
+]<derivative-of-inverse>
+#proof[
+  Lembremos que $f(x) = y <=> f^(-1)(y) = x$, então sabemos que para um ponto $a$, temos $f^(-1)(b) = a <=> f(a) = b$. A derivada fica então
+  $
+    lim_(y->b) (f^(-1)(y)-f^(-1)(b))/(y-b) &= lim_(x->a) (x-a)/(f(x)-f(a))   \
+
+    &= 1/(f'(a))
+  $
+  mas como estamos derivando em relação a $b$, como $a = f^(-1)(b)$, temos que
+  $
+    1/(f'(f^(-1)(b)))
+  $
+]
+
+#example[
+  Queremos saber a derivada de $ln(x)$ no ponto $x=a$
+]
+
+=== Potência
+
+#proposition([Derivada de uma Função Elevado a uma Potência])[
+  Seja $f: D->RR$ e $r in RR$ com $f$ derivável em $a$, então a função $h(x) = f(x)^r$ é derivável e tem derivada em $a$ igual a
+  $
+    h'(a) = r f(a)^(r-1) f'(a)
+  $
+]<derivative-of-power>
+#proof[
+  Como $f$ é derivável em $a$, então é contínua em $a$. Pela regra da cadeia, 
+]
