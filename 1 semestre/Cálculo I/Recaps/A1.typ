@@ -100,16 +100,6 @@
 
 #pagebreak()
 
-#block(
-  width: 100%,
-  fill: rgb(255, 148, 162),
-  inset: 1em,
-  stroke: 1.5pt + rgb(117, 6, 21),
-  radius: 5pt
-)[
-  *Nota*: Este material foi feito por um aluno de Ciência de Dados, então muitos conceitos não terão demonstrações rígidas, utilizando bastante dos conceitos intuitivos.
-]
-
 #outline(title: [Sumário])
 
 #pagebreak()
@@ -1617,3 +1607,214 @@ Agora, podemos achar a variação da área naquele instante:
 $
   (dif A)/(dif t) (t_0) = (1/2) (9 dot 1 + (-4/3) dot 12) = 1/2 (9 - 16) = -7/2"cm"^2\/s
 $
+
+== Máximos e Mínimos
+Outra utilização muito interessante de derivadas é encontrar os *máximos* e *mínimos* de uma função. Para fixar melhor essa motivação, vejamos o seguinte problema
+
+#problem([O Curral de Luciano])[
+  Luciano quer construir um curral para suas ovelhas, e ele tem, no total, $100"m"$ de cerca. Ele quer construir um curral retangular, só que ele quer garantir que o curral tenha o *maior espaço possível* para suas ovelhas (ou seja, a maior área). Qual deve ser o tamanho do curral que ele deve construir?
+]<luciano-corrals>
+
+Antes de partirmos para a utilidade das derivadas para resolver esse problema, vamos definir o que são *máximos* e *mínimos* de uma função.
+
+#definition([Máximo Absoluto])[
+  Seja $f: D -> RR$, dizemos que $f(c)$ é o valor *máximo absoluto* de $f$ em $D$ quando
+  $
+    f(c) >= f(x) quad forall x in D
+  $
+]
+
+#definition([Máximo Relativo])[
+  Seja $f: D -> RR$, dizemos que $f(c)$ é o valor *máximo relativo* de $f$ quando:
+  $
+    exists delta > 0 quad forall x in D quad |x-c| < delta => f(c) >= f(x)
+  $
+]
+
+#definition([Mínimo Absoluto])[
+  Seja $f: D -> RR$, dizemos que $f(c)$ é o valor *mínimo absoluto* de $f$ em $D$ quando
+  $
+    f(c) <= f(x) quad forall x in D
+  $
+]
+
+#definition([Mínimo Relativo])[
+  Seja $f: D -> RR$, dizemos que $f(c)$ é o valor *mínimo relativo* de $f$ quando:
+  $
+    exists delta > 0 quad forall x in D quad |x-c| < delta => f(c) <= f(x)
+  $
+]
+
+Para fixar melhor essas definições, vamos analisar o gráfico da função $f(x) = x^3 - 3x$ com o domínio sendo o intervalo fechado $[-2.5, 3]$
+
+#figure(
+  image("images/A1/cubic-with-mins-maxs.png", width: 20%),
+  caption: [Gráfico da função $f(x) = x^3 - 3x$ com o domínio sendo o intervalo fechado $[-2.5, 3]$]
+)<cubic-with-mins-maxs>
+
+Perceba que no gráfico da @cubic-with-mins-maxs, temos um ponto de *máximo global* em $x=3$ com $f(3)=18$, pois nenhum outro valor da função é maior que $18$. Temos também um ponto de *mínimo global* em $x=-2.5$ com $f(-2.5)=-8.125$, pois nenhum outro valor da função é menor que $-8.125$. Já os pontos de *máximo relativo* e *mínimo relativo* são, respectivamente, $x=-1$ com $f(-1)=2$ e $x=1$ com $f(1)=-2$. Aqui, os pontos são *relativos* pois, por mais que na função existam outros valores maiores/menores que eles, dentro de uma vizinhança, eles são os maiores/menores valores.
+
+Note também que, se traçarmos uma reta tangente nos pontos de máximo e mínimos relativos, ela tem que ficar reta, *paralela ao eixo $x$*. Da uma olhada no ponto $x=-1$, por exemplo. Para os valores antes de $x=-1$, a função tá *crescendo*, ou seja, a derivada é *positiva*, só que para valores depois de $x=-1$, a função tá *decrescendo*, ou seja, a derivada é *negativa*. Logo, no ponto $x=-1$, a derivada tem que ser $0$, porque ela vai sair de valores positivos e ir para negativos. A mesma lógica vale para o ponto de mínimo relativo $x=1$, só que nesse caso, a função vai sair de valores negativos e ir para positivos, logo, a derivada também tem que ser $0$.
+
+#theorem([Teorema de Weierstrass])[
+  Seja $f: D -> RR$ uma função contínua em um intervalo fechado $[a,b] subset.eq D$, então $f$ possui *máximo absoluto* e *mínimo absoluto* em $[a,b]$
+]<weierstrass-theorem>
+
+Não vamos demonstrar esse teorema, mas a ideia é que, se a função é contínua e ta definida em um *intervalo fechado*, ela *sempre vai ter* um ponto de máximo e um ponto de mínimo *global*. A gente pode não saber onde eles estão, mas a gente sabe que eles existem.
+
+#theorem([Teorema de Fermat])[
+  Seja $f: D -> RR$ uma função derivável em um ponto $c in D$. Se $f(c)$ é um ponto de *máximo relativo* ou *mínimo relativo*, então
+  $
+    f'(c) = 0
+  $
+]<fermat-theorem>
+#proof[
+  Suponha que exista $(dif f)/(dif x) (c)$, então
+  $
+    f'(c) = lim_(h -> 0) (f(c + h) - f(c))/h
+  $
+  Se $f(c)$ é máximo relativo, então existe $delta > 0$ tal que para todo $x in D$ com $|x-c| < delta$, temos $f(c) >= f(x)$. Fazendo com que $h$ seja positivo e *menor* que $delta$, temos que a seguinte desigualdade vale
+  $
+    f(c + h) <= f(c)
+  $
+  Se $h > 0$, então
+  $
+    (f(c+h)-f(c))/h <= 0
+  $
+  logo, o limite desse lado, ou seja, o limite lateral direito, é menor ou igual a $0$. Analogamente, se $h < 0$, então
+  $
+    (f(c+h)-f(c))/h >= 0
+  $
+  e o limite do lado direito é maior ou igual a $0$. Como os limites laterais são iguais, se um lado é positivo e o outro é negativo, então o limite tem que ser $0$, logo
+  $
+    f'(c) = 0
+  $
+
+  A demonstração para $f(c)$ mínimo relativo é análoga.
+]
+
+Com isso em mente, vamos voltar para o @luciano-corrals. Se a gente tem $100$ metros de cerca, e a gente chama uma lateral do curral de $x$, então a outra lateral vai ser $50 - x$, de forma que as quatro laterais vão somar $100$. A área do curral vai ser, então, dada por
+$
+  A(x) = x(50-x) = 50x-x^2
+$
+Derivando a função da área, temos
+$
+  A'(x) = 50 - 2x
+$
+Se queremos achar o valor que faz com que a derivada seja $0$, colocamos $A'(x) = 0$ e resolvemos
+$
+  0 = 50 - 2x => x = 25
+$
+Logo, para eu obter a maior área possível, eu devo construir o curral com $25"m"$ de largura e $50 - 25 = 25"m"$ de comprimento, ou seja, o curral deve ser quadrado.
+
+#theorem([Teorema de Rolle])[
+  Seja $f: D -> RR$ uma função contínua em um intervalo fechado $[a,b] subset.eq D$ e derivável em um intervalo aberto $(a,b) subset.eq D$. Se $f(a) = f(b)$, então existe $c in (a,b)$ tal que
+  $
+    f'(c) = 0
+  $
+]<rolle-theorem>
+
+O que esse teorema está me dizendo é que, se eu começo a desenhar minha função em $f(a)$, vou desenhando e eu termino em $f(a)$ novamente ($f(a)=f(b)$), então em *algum momento*, vai ter um ponto com derivada igual a $0$. A ideia é que se você começa desenhando pra cima, uma hora você vai ter que desenhar pra baixo pra voltar pro $f(a)$, e nesse exato ponto que você para de subir e começa a descer, a derivada tem que ser $0$. A mesma lógica vale se você começa desenhando pra baixo, uma hora você vai ter que desenhar pra cima pra voltar pro $f(a)$, e nesse exato ponto que você para de descer e começa a subir, a derivada tem que ser $0$.
+
+Esse teorema parece não ter uma utilidade de cara e parece ser bem óbvio, mas ele é o caso particular de um outro teorema!
+
+#problem([O Radar de Trânsito])[
+  Uma rodovia tem limite de $100"km"\/"h"$ e duas câmeras separadas por $30"km"$. Um carro passa pela primeira às $14$h$00$ e pela segunda às $14$h$15$. Em ambas, o velocímetro marcava $90"km"\/"h"$. O motorista pode ser multado?
+]
+
+À primeira vista parece que não, afinal o motorista estava dentro do limite de velocidade em ambas as câmeras. Só que se a gente olha pra velocidade média dele
+$
+  (30 "km")/(0.25 "h") = 120"km"\/"h"
+$
+A intuição diz que, para fazer essa média, em algum momento o carro precisou estar a $120"km"\/"h"$ ou mais. Mas como garantir que a velocidade foi exatamente $120"km"\/"h"$ em algum instante, sem ter observado o caminho entre as câmeras?
+
+#theorem([Teorema do Valor Médio])[
+  Seja $f: D -> RR$ uma função contínua em um intervalo fechado $[a,b] subset.eq D$ e derivável em um intervalo aberto $(a,b) subset.eq D$. Então existe $c in (a,b)$ tal que
+  $
+    f'(c) = (f(b)-f(a))/(b-a)
+  $
+]<mean-value-theorem>
+
+Pelo @mean-value-theorem, no nosso cenário, existe um instante $c$ entre $14$h$00$ e $14$h$15$ tal que a velocidade instantânea do carro foi exatamente a velocidade média, ou seja, $120"km"\/"h"$, logo o motorista *pode* ser multado.
+
+== Derivadas de $n$-ésima Ordem e Construção de Gráficos
+Imagina que você tem uma função qualquer, e você quer entender como ela se comporta (seu gráfico), mas você ta sem internet pra colocar ela num site que faz isso pra você. O que você faz? Como os antigos sabiam os gráficos das funções sem geogebra? As derivadas e os limites *também* podem nos ajudar a entender o comportamento de uma função.
+
+Vamos definir um passo a passo para construir o gráfico de uma função $f: D -> RR$. A primeira coisa que fazemos é entender como nossa função *converge* ou *diverge*, então calculamos
+$
+  lim_(x->infinity) f(x) quad "e" quad lim_(x->-infinity) f(x)
+$
+Depois que entendemos se ela converge ou diverge, precisamos saber os pontos que ela cruza o eixo $x$ e o eixo $y$, então calculamos suas *raízes* e o valor de $f(0)$, respectivamente. Depois que a gente sabe onde a função cruza os eixos, a gente pode achar os pontos de máximo e mínimo da função, então calculamos todos os pontos onde
+$
+  f'(x) = 0
+$
+Além disso, para dizer se o ponto é de máximo ou de mínimo, analisamos o *sinal* da primeira derivada antes e depois do ponto crítico. Se a primeira derivada muda de *positiva* para *negativa*, o ponto é de máximo, e se muda de *negativa* para *positiva*, o ponto é de mínimo.
+
+Só que para fazer o gráfico ainda falta um ponto muito importante, a minha função é barrigudinha? Ela é pontuda? Para isso precisamos de algumas outras definições.
+
+Até esse momento, a gente tinha uma função e obtia a sua derivada, só que a derivada *também* é uma função, então ela *também* pode ser derivada. A derivada da derivada é chamada de *segunda derivada*, e a segunda derivada também pode ser derivada, e assim por diante. Então, vamos definir o que são as derivadas de $n$-ésima ordem.
+
+#definition([Derivadas de $n$-ésima Ordem])[
+  Seja $f: D -> RR$ uma função derivável em $D$. A primeira derivada de $f$ é denotada por $f'$. A segunda derivada de $f$ é denotada por $f'' = (f')'$. A terceira derivada de $f$ é denotada por $f''' = (f'')'$. E assim por diante, a n-ésima derivada de $f$ é denotada por
+  $
+    (dif f^(n))/(dif x^n)
+  $
+  onde $n in NN$ e $n >= 1$
+]
+
+Precisamos dessa definição pois, para construção de gráficos, vamos utilizar também da *segunda derivada* da função. Precisamos disso pois as raízes da segunda derivada nos dizem onde estão os *pontos de inflexão*
+
+#definition([Ponto de Inflexão])[
+  Seja $f: D -> RR$ uma função derivável em $D$. Dizemos que $f(c)$ é um ponto de inflexão da função $f$ quando
+  $
+    f''(c) = 0
+  $
+]
+
+O ponto de inflexão nos fala *quando* a *concavidade* da função muda. Analise novamente a @cubic-with-mins-maxs, por exemplo. Do ponto $x=0$ para trás, a função é *côncava para baixo*, ela fica parecendo esse símbolo aqui $inter$. Enquanto do ponto $x=0$ para frente, a função é *côncava para cima*, ela fica parecendo esse símbolo aqui $union$. O ponto $x=0$ é o ponto de inflexão da função, pois é o ponto onde a concavidade muda. Vamos pegar a segunda derivada de $f(x)=x^3-3x$ e mostrar isso
+$
+  f'(x) = 3x^2 - 3    \
+
+  f''(x) = 6x   \
+
+  => f''(x) = 0 <=> x = 0
+$
+
+Outro ponto importante é o *sinal* da segunda derivada. Quando ela é $0$, fala que a concavidade da função muda, mas ela ser *positiva* ou *negativa* também fala *qual o tipo de concavidade* que a função tem. Se a segunda derivada é *positiva*, a função é côncava para cima, e se a segunda derivada é *negativa*, a função é côncava para baixo. No exemplo anterior, perceba que $f''(x) > 0$ para $x > 0$ e $f''(x) < 0$ para $x < 0$ e exatamente em $x<0$ ela é côncava para baixo e em $x>0$ ela é côncava para cima.
+
+Para fixar melhor esse ponto, vamos construir juntos o gráfico da seguinte função
+$
+  f(x) = e^(-x^2)
+$
+O primeiro ponto é ver se nossa função converge ou diverge. Para isso, vamos calcular os limites
+$
+  lim_(x->infinity) e^(-x^2) = 0 quad "e" quad lim_(x->-infinity) e^(-x^2) = 0
+$
+ou seja, nossa função vai se aproximar de $0$ quando $x$ tende para $infinity$ ou $-infinity$. O próximo passo é saber os locais que essa função cruza os eixos $x$ e $y$. Para o eixo $y$, basta calcular $f(0)$, temos
+$
+  f(0) = e^(-0^2) = e^0 = 1
+$
+Só que essa função não tem raíz, ou seja, $exists.not x in RR: f(x) = 0$, então ela *nunca cruza* o eixo $x$. Agora, vamos achar os pontos de máximo e mínimo da função, para isso, vamos derivar a função
+$
+  f'(x) = (e^(-x^2))' = e^(-x^2) (-2x) = -2x e^(-x^2)   \
+
+  => f(x) = 0 <=> -2x e^(-x^2) = 0 <=> x = 0
+$
+Logo, o único ponto crítico que vamos ter é $x=0$. Mas ele é máximo ou mínimo? Para descobrir, veja que $e^(-x^2)$ é sempre positiva, então o que dita o sinal é $-2x$. Para valores de $x < 0$, $-2x > 0$, então a primeira derivada é positiva, e para valores de $x > 0$, $-2x < 0$, então a primeira derivada é negativa. Portanto, o ponto $x=0$ é um ponto de *máximo*.
+
+Agora precisamos entender a concavidade da função. Calculando a segunda derivada:
+$
+  f''(x) = (-2x e^(-x^2))' = -2 e^(-x^2) + 4x^2 e^(-x^2) = (4x^2 - 2) e^(-x^2)   \
+$
+E para os pontos de inflexão
+$
+  f''(x) = 0 <=> (4x^2 - 2) e^(-x^2) = 0 <=> x = -sqrt(2)/2 quad "ou" quad x = sqrt(2)/2
+$
+E analisando o sinal da segunda derivada, temos que para os valores de $x < -sqrt(2)/2$ e $x > sqrt(2)/2$, a segunda derivada é *positiva*, então a função é côncava para cima, e para os valores de $-sqrt(2)/2 < x < sqrt(2)/2$, a segunda derivada é *negativa*, então a função é côncava para baixo. Com isso, conseguimos construir o gráfico da função $f(x) = e^(-x^2)$. Infelizmente, nesse documento, não consigo fazer um desenho ao-vivo, mas podemos ver o gráfico da função e comparar com as propriedades que encontramos
+
+#figure(
+  image("images/A1/ex2.png", width: 100%),
+  caption: [Gráfico de $f(x) = e^(-x^2)$ onde os pontos azul e verde são $(-sqrt(2)/2, f(-sqrt(2)/2))$ e $(sqrt(2)/2, f(sqrt(2)/2))$ respectivamente]
+)
+
+Note como o gráfico segue todas as propriedades que descrevemos. Converge no limite de $x$ tendendo a $infinity$ e $-infinity$, cruza o eixo $y$ em $1$, não cruza o eixo $x$, tem um ponto de máximo em $(0,1)$ e pontos de inflexão em $(-sqrt(2)/2, f(-sqrt(2)/2))$ e $(sqrt(2)/2, f(sqrt(2)/2))$, onde de $x<-sqrt(2)/2$ e $x>sqrt(2)/2$ a função é côncava para cima, e de $-sqrt(2)/2 < x < sqrt(2)/2$ a função é côncava para baixo.
