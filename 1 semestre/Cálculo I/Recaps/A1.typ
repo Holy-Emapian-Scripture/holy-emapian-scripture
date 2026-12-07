@@ -95,7 +95,7 @@
 #align(bottom + center)[
   Rio de Janeiro
 
-  2025
+  2026
 ]
 
 #pagebreak()
@@ -1122,7 +1122,7 @@ como estaríamos analisando $x=a$ (porque $x->a$), isso seria indeterminado, e n
   $
 ]<derivative-of-sinx>
 
-Um ponto interessante de se observar é que, pela definição da derivada ser um limite, temos o seguinte teorema
+Vale ressaltar que $(dif f) / (dif x)$ é apenas uma notação, não é uma fração, então não podemos fazer operações de frações com ela. Outro ponto interessante de se observar é que, pela definição da derivada ser um limite, temos o seguinte teorema
 
 #theorem[
   Se $f(x)$ é derivável em $a$, então $f(x)$ é contínua em $a$
@@ -1736,6 +1736,19 @@ A intuição diz que, para fazer essa média, em algum momento o carro precisou 
 ]<mean-value-theorem>
 
 Pelo @mean-value-theorem, no nosso cenário, existe um instante $c$ entre $14$h$00$ e $14$h$15$ tal que a velocidade instantânea do carro foi exatamente a velocidade média, ou seja, $120"km"\/"h"$, logo o motorista *pode* ser multado.
+
+Esse teorema também nos permite provar uma propriedade interessante. Conforme as propriedades que já vimos e as intuições, faz sentido pensar que uma função que tem derivada $0$ em um certo intervalo é *constante* nesse intervalo, mas só ter a intuição não é suficiente para a matemática né?
+
+#corollary[
+  Seja $f: D -> RR$ uma função contínua em um intervalo fechado $[a,b] subset.eq D$ e derivável em um intervalo aberto $(a,b) subset.eq D$. Se $f'(x) = 0$ para todo $x in (a,b)$, então $f$ é constante em $[a,b]$
+]
+#proof[
+  Tome qualquer $x in (a,b]$. A função $f$ é contínua em $[a,x]$ e derivável em $(a,x)$. Então o @mean-value-theorem garante que existe $c in (a,x)$ tal que
+  $
+    f(x) - f(a) = f'(c) (x-a) = 0
+  $
+  Logo, $f(x) = f(a)$ para todo $x in (a,b]$, ou seja, $f$ é constante em $[a,b]$
+]
 
 == Derivadas de $n$-ésima Ordem e Construção de Gráficos
 Imagina que você tem uma função qualquer, e você quer entender como ela se comporta (seu gráfico), mas você ta sem internet pra colocar ela num site que faz isso pra você. O que você faz? Como os antigos sabiam os gráficos das funções sem geogebra? As derivadas e os limites *também* podem nos ajudar a entender o comportamento de uma função.

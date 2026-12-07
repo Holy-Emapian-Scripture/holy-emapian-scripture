@@ -110,7 +110,7 @@
 
   1. $||x|| >= 0$, e $||x|| = 0 <=> x = 0$
   2. $||x + y|| <= ||x|| + ||y||$
-  3. $||alpha x|| = |alpha|||x||$
+  3. $||alpha x|| = |alpha| dot ||x||$
 ]
 
 Normalmente vemos a norma-2, ou a *Norma Euclidiana*, que representa o *tamanho* de um vetor. Com base nisso, podemos definir uma *norma-p*.
