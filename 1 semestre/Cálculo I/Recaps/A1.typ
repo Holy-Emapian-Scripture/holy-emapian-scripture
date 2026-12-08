@@ -170,7 +170,7 @@ Ou seja, sequências são só uma lista de números que seguem algum tipo de pad
 Então sequências limitadas são aquelas que possuem algum tipo de valor que limita os valores da sequência, seja por cima ou por baixo. Ou seja, a sequência não cresce infinitamente para cima ou para baixo.
 
 == Sequências Convergentes
-Sequências convergentes, de forma intuitiva, são aquelas que a sequência fica *cada vez mais próxima* de algum número real, chamado de *limite da sequência*. Antes de entrar em detalhes na definição formal, mas vamos olhar dois exemplos para fixar a ideia
+Sequências convergentes, de forma intuitiva, são aquelas que a sequência fica *cada vez mais próxima* de algum número real, chamado de *limite da sequência*. Antes de entrar em detalhes na definição formal, vamos olhar dois exemplos para fixar a ideia
 
 #example[
   A sequência $a_n = 1/n$ converge para $0$. Ou seja, o limite da sequência é $0$, pois os números vão ficando cada vez mais próximos de $0$.
@@ -189,14 +189,14 @@ Ou seja, se eu tenho um valor $L$ que minha sequência *não ultrapassa* (seja p
   $
 ]
 
-*Minha nossa senhora*, o que é ese bando de coisa que ta escrito? Vamos por partes. Eu estou afirmando primeiramente que $epsilon > 0$, assim eu posso ter *qualquer* valor $epsilon$ desde que seja maior que $0$, então eu poderia ter $epsilon = 0.01$, $epsilon=0.00001$, $epsilon = 0.0000000000000000000000001$ e assim vai. Depois eu estou dizendo que existe algum $n_0$ nos naturais que a condição descrita depois passa a valer. Quando eu faço $|x-y|$, eu estou pegando a distância entre $x$ e $y$, por exemplo, se eu faço $|1-3|$, eu tenho uma distância de $2$ unidades, então $|a_n - L| < epsilon$ diz que a distância entre $a_n$ e $L$ é menor que $epsilon$, ou seja, a sequência está ficando cada vez mais próxima de $L$. E por fim, eu estou dizendo que isso vale para todo $n$ maior ou igual a $n_0$, ou seja, depois de algum ponto da sequência, todos os números da sequência ficam cada vez mais próximos de $L$. Essa condição de ser $<epsilon$ permite que a sequência fique cada vez mais próxima de $L$, mas nunca chegue a ser igual a $L$, como no exemplo de $1/n$, onde os números chegam cada vez mais perto de $0$, mas nunca chegam a ser $0$.
+*Minha nossa senhora*, o que é esse bando de coisa que ta escrito? Vamos por partes. Eu estou afirmando primeiramente que $epsilon > 0$, assim eu posso ter *qualquer* valor $epsilon$ desde que seja maior que $0$, então eu poderia ter $epsilon = 0.01$, $epsilon=0.00001$, $epsilon = 0.0000000000000000000000001$ e assim vai. Depois eu estou dizendo que existe algum $n_0$ nos naturais que a condição descrita depois passa a valer. Quando eu faço $|x-y|$, eu estou pegando a distância entre $x$ e $y$, por exemplo, se eu faço $|1-3|$, eu tenho uma distância de $2$ unidades, então $|a_n - L| < epsilon$ diz que a distância entre $a_n$ e $L$ é menor que $epsilon$, ou seja, a sequência está ficando cada vez mais próxima de $L$. E por fim, eu estou dizendo que isso vale para todo $n$ maior ou igual a $n_0$, ou seja, depois de algum ponto da sequência, todos os números da sequência ficam cada vez mais próximos de $L$. Essa condição de ser $<epsilon$ permite que a sequência fique cada vez mais próxima de $L$, mas nunca chegue a ser igual a $L$, como no exemplo de $1/n$, onde os números chegam cada vez mais perto de $0$, mas nunca chegam a ser $0$.
 
 #figure(
   image("images/A1/convergent-sequence.jpg", width: 60%),
   caption: "Visualização dos termos da definição formal",
 )
 
-Pelos exemplos que eu passei, perceba que a segunda sequência *é limitada*, pois os valores sempre ficam no intervalo $[-1,1]$, mas ela *não é convergente*, isso nos dá um teorema bem importante (que não entrarei em detalhes da demonstração)
+Pelos exemplos que eu passei, perceba que a segunda sequência *é limitada*, pois os valores sempre ficam no intervalo $[-1,1]$, mas ela *não é convergente*, isso nos dá um teorema bem importante (cuja demonstração não detalharei)
 
 #theorem[
   Dada uma sequência ${a_n}$
@@ -207,11 +207,11 @@ Pelos exemplos que eu passei, perceba que a segunda sequência *é limitada*, po
 ]
 
 == Primeira noção de limites
-Conversamos que em uma sequência convergente, os números vão ficando cada vez mais próximos de um valor específico, muitas vezes *sem chegar nesse valor*, mas qualquer outro valor menor que esse em específico, a sequência eventualmente vai ultrapassá-lo. Podemos _"formalizar"_ isso com a seguinte notação:
+Vimos que em uma sequência convergente, os números vão ficando cada vez mais próximos de um valor específico, muitas vezes *sem chegar nesse valor*, mas qualquer outro valor menor que esse em específico, a sequência eventualmente vai ultrapassá-lo. Podemos _"formalizar"_ isso com a seguinte notação:
 $
   lim_(n -> infinity) a_n = L
 $
-onde $L$ é o valor que a sequência converge, ou seja, o limite da sequência. A notação $n -> infinity$ significa que estamos olhando para os valores da sequência quando $n$ fica cada vez maior. No entanto, como vimos antes, existem algumas sequências que divergem, ou até outras que podem convergir, mas tem um padrão estranho. Por conta disso, existe um teorema interessante
+onde $L$ é o valor que a sequência converge, ou seja, o limite da sequência. A notação $n -> infinity$ significa que estamos olhando para os valores da sequência quando $n$ fica cada vez maior. No entanto, como vimos antes, existem algumas sequências que divergem, ou até outras que podem convergir, mas têm um padrão estranho. Por conta disso, existe um teorema interessante
 
 #theorem("Convergência das subsequências")[
   $
@@ -245,7 +245,7 @@ Sequências monótonas são aquelas que sempre crescem ou sempre decrescem, ou s
   Uma sequência ${a_n}$ é dita decrescente se $a_n >= a_(n+1)$ para todo $n in NN$.
 ]
 
-Essa propriedade de monotonicidade da origem a dois teoremas fáceis de se visualizar
+Essa propriedade de monotonicidade dá origem a dois teoremas fáceis de se visualizar
 
 #theorem[
   Se uma sequência ${a_n}$ é crescente e limitada superiormente, então ela converge.
@@ -290,9 +290,9 @@ Para as próximas propriedades, considere que $lim_(n->infinity) a_n = infinity$
 - Se $lim_(n->infinity) a_n = 0$ e $a_n > 0$ para todo $n$, então $lim_(n->infinity) 1/a_n = infinity$
 
 === Casos problemáticos
-No entanto, nem todas as formulações de limites são intuitivas e simples, nós temos a presença de alguns *casos problemáticos*
+No entanto, nem todas as formulações de limites são intuitivas e simples: existem alguns *casos problemáticos*
 
-Vamos supor que duas sequências tendem ao infinito, parece ser intuitivo pensar que $infinity - infinity = 0$ correto? Mas na verdade isso não é verdade! Vamos ter por exemplo $a_n = n + c$ e $b_n = n$, ambas $-> infinity$ quando $n->infinity$, porém
+Vamos supor que duas sequências tendem ao infinito. Parece ser intuitivo pensar que $infinity - infinity = 0$, correto? Mas na verdade isso não é verdade! Vamos ter por exemplo $a_n = n + c$ e $b_n = n$, ambas $-> infinity$ quando $n->infinity$, porém
 $
   a_n - b_n = c => a_n - b_n -> c
 $
@@ -357,7 +357,7 @@ Veja a função a seguir:
 $
   f(x) = x^2 quad f: RR\\{0} -> RR
 $
-essa restrição que adicionamos no domínio da função (sem o valor $0$), faz com que a função *não esteja definida em $0$*.
+essa restrição que adicionamos no domínio da função (sem o valor $0$) faz com que a função *não esteja definida em $0$*.
 
 #figure(
   image("images/A1/x2-with-discontinuity.png", width: 60%),
@@ -372,7 +372,7 @@ mesmo que $f(0)$ *não seja definida*. Eu falei que esse limite existe de forma 
 $
   forall epsilon > 0, space exists delta > 0: quad 0 < |x - 0| < delta => |x^2 - 0| < epsilon
 $
-aqui nós estamos analisando o candidato $L=0$. A condição $|x| > 0$ ja tá excluindo a descontinuidade $x=0$. Vamos partir do que queremos verificar:
+aqui nós estamos analisando o candidato $L=0$. A condição $|x| > 0$ já tá excluindo a descontinuidade $x=0$. Vamos partir do que queremos verificar:
 $
   |x^2| &< epsilon    \
 
@@ -417,7 +417,7 @@ Com isso em mente, podemos ver outras propriedades muito interessantes que os li
   $
     |(f(x)-L_F)+(g(x)-L_G)| <= |f(x)-L_F| + |g(x)-L_G|
   $
-  Por conta que $L_F$ e $L_G$ são os limites da função, eu posso escolher um $epsilon$ qualquer de forma que elas sejam menores. Por coveniência, vou escolher de forma que:
+  Como $L_F$ e $L_G$ são os limites da função, eu posso escolher um $epsilon$ qualquer de forma que elas sejam menores. Por conveniência, vou escolher de forma que:
   $
     0 < |f(x)-L_F| < epsilon/2    \
 
@@ -441,7 +441,7 @@ Com isso em mente, podemos ver outras propriedades muito interessantes que os li
 
     lim_(x->2) 3x = 6
   $
-  logo, pelo @limit-of-sums
+  logo, pela @limit-of-sums
   $
     lim_(x->2) (x^2 + 3x) = 4+6 = 10
   $
@@ -490,11 +490,11 @@ Com isso em mente, podemos ver outras propriedades muito interessantes que os li
   $
     lim_(x->a) [f(x)-g(x)] = lim_(x->a) [f(x)+h(x)]
   $
-  pelo @limit-of-sums:
+  pela @limit-of-sums:
   $
     lim_(x->a) [f(x)+h(x)] = lim_(x->a)f(x) + lim_(x->a)h(x)
   $
-  e pelo @limit-of-func-dot-real
+  e pela @limit-of-func-dot-real
   $
     lim_(x->a) h(x) = - lim_(x->a) g(x)
   $
@@ -538,7 +538,7 @@ Com isso em mente, podemos ver outras propriedades muito interessantes que os li
   $
     f(x) g(x) = (f(x) - L_F)(g(x) - L_G) + g(x)L_F + f(x)L_G - L_F L_G
   $
-  Aplicando o limite e utilizando do @limit-of-sums e @limit-of-func-dot-real, temos então
+  Aplicando o limite e utilizando as @limit-of-sums e @limit-of-func-dot-real, temos então
   $
     lim_(x->a) f(x)g(x) = lim_(x->a)(f(x) - L_F)(g(x) - L_G) + L_F lim_(x->a)g(x) + L_G lim_(x->a)f(x) - L_F L_G
   $
@@ -637,7 +637,7 @@ Com isso em mente, podemos ver outras propriedades muito interessantes que os li
   $
     lim_(x -> a) f(x)^r = lim_(x->a) e^(ln(f(x)) dot r)
   $
-  então pelo @limit-of-real-powered-by-fx, vamos ter que
+  então pela @limit-of-real-powered-by-fx, vamos ter que
   $
     lim_(x -> a) f(x)^r = e^(r dot ln( L )) = L^r
   $
@@ -665,7 +665,7 @@ Com isso em mente, podemos ver outras propriedades muito interessantes que os li
   $
 ]<limit-of-divisions>
 #proof[
-  Chamando $lim_(x->a)f(x) = L_F$ e $lim_(x->a)g(x) = L_G$, defina também $h(x) = 1\/g(x)$. Temos então pelo @limit-of-multiplication que
+  Chamando $lim_(x->a)f(x) = L_F$ e $lim_(x->a)g(x) = L_G$, defina também $h(x) = 1\/g(x)$. Temos então pela @limit-of-multiplication que
   $
     lim_(x->a) [f(x) / g(x)] = lim_(x->a) f(x) h(x) = lim_(x->a) f(x) lim_(x->a) 1/g(x)
   $
@@ -708,7 +708,7 @@ Veja a imagem a seguir
   ]
 )<discontinuous-functino-example>
 
-Perceba que o gráfico dessa função é todo quebrado, ela da um salto irregular. Essa é a noção *intuitiva* de uma função *descontínua*. Imagine que você vai desenhar o gráfico de uma função, se em algum momento, você precisa *tirar o lápis do papel*, então a função *é descontínua*, e o local que você precisou tirar o lápis é chamado de *ponto de descontinuidade*. No exemplo da @discontinuous-functino-example, o ponto de descontinuidade é $x=0$, pois quando a gente chega em $x=0$, a gente tira o lápis do papel de $y=1$ para $y=3$ e então continuamos o gráfico.
+Perceba que o gráfico dessa função é todo quebrado, ela dá um salto irregular. Essa é a noção *intuitiva* de uma função *descontínua*. Imagine que você vai desenhar o gráfico de uma função, se, em algum momento, você precisa *tirar o lápis do papel*, então a função *é descontínua*, e o local em que você precisou tirar o lápis é chamado de *ponto de descontinuidade*. No exemplo da @discontinuous-functino-example, o ponto de descontinuidade é $x=0$, pois quando a gente chega em $x=0$, a gente tira o lápis do papel de $y=1$ para $y=3$ e então continuamos o gráfico.
 
 Existe uma definição formal para funções contínuas, e é a seguinte
 
@@ -725,7 +725,7 @@ A ideia da definição é que se a gente escolhe um $epsilon>0$ muito pequeno (t
 Perceba que a @continuous-function é muito parecida com a @limit-definition. O que diferencia é que a definição de limite pergunta pra onde a função $f$ vai quando $x$ se aproxima de $a$, enquanto a definição de continuidade pergunta, além disso, se $f$ de fato chega no ponto $f(a)$. Com essa definição, agora conseguimos mostrar o porquê podemos só substituir os pontos $x$ por $a$ quando calculamos o limite!
 
 #theorem[
-  Se $f$ é contínua em $a$ se, e somente se
+  $f$ é contínua em $a$ se, e somente se
   $
     lim_(x->a) f(x) = f(a)
   $
@@ -784,9 +784,9 @@ Dessa forma, o limite não existe, como o limite não existe, o @limit-of-contin
 
 Com essas definições, conseguimos classificar os pontos de descontinuidade em *dois tipos*.
 
-- *Descontinuidades Removiveis*: Os limites laterais em $x=a$ existem, chamemos de $L$, no entanto, eles são *diferentes* de $f(a)$ (ou $f(a) != L$ ou $f(a)$ não está definido). Um bom exemplo é o da @x2-with-discontinuity
+- *Descontinuidades Removíveis*: Os limites laterais em $x=a$ existem, chamemos de $L$, no entanto, eles são *diferentes* de $f(a)$ (ou $f(a) != L$ ou $f(a)$ não está definido). Um bom exemplo é o da @x2-with-discontinuity
 
-- *Descontinuidades Não-Removiveis*: São as descontinuidades "de salto", quando os limites laterais *são diferentes*, ou seja, o limite em $x=a$ *não existe*. Como, por exemplo, a função da @discontinuous-functino-example
+- *Descontinuidades Não Removíveis*: São as descontinuidades "de salto", quando os limites laterais *são diferentes*, ou seja, o limite em $x=a$ *não existe*. Como, por exemplo, a função da @discontinuous-functino-example
 
 == Teorema do Valor Intermediário
 Agora vamos começar a entrar na parte interessante do cálculo. Esse teorema tem um enunciado estranho, mas a sua ideia é simples e intuitiva, tanto que você pode até se perguntar: _"E isso lá precisa de demonstração? Parece ser tão trivial"_, mas na matemática até as afirmações mais óbvias precisam ser demonstradas né.
@@ -808,25 +808,25 @@ Agora vamos começar a entrar na parte interessante do cálculo. Esse teorema te
   Portanto $f(c) = k$
 ]
 
-O enunciado parece complicado, mas ele só ta me dizendo que, se $f$ é uma função contínua, e $k$ é um valor entre $f(a)$ e $f(b)$, existe algum valor entre $a$ e $b$ que me da $f(c) = k$. Mas esse teorema tem alguma utilidade? Na verdade tem! E é a partir dele que criamos *algoritmos de raízes de funções*
+O enunciado parece complicado, mas ele só ta me dizendo que, se $f$ é uma função contínua, e $k$ é um valor entre $f(a)$ e $f(b)$, existe algum valor entre $a$ e $b$ que me dá $f(c) = k$. Mas esse teorema tem alguma utilidade? Na verdade tem! E é a partir dele que criamos *algoritmos de raízes de funções*
 
-A ideia é que, dada uma função qualquer $f$, selecionamos um intervalo $(a,b)$ de forma que $f(a)<0$ e $f(b)>0$. Pelo @tvi, existe algum valor $c$ entre $(a,b)$ que faz que $f(c)=0$, ou seja, $c$ é uma *raíz* de $f$.
+A ideia é que, dada uma função qualquer $f$, selecionamos um intervalo $(a,b)$ de forma que $f(a)<0$ e $f(b)>0$. Pelo @tvi, existe algum valor $c$ entre $(a,b)$ que faz que $f(c)=0$, ou seja, $c$ é uma *raiz* de $f$.
 
 #figure(
   image("images/A1/cubic-graph.png", width: 30%),
   caption: [Gráfico da função $f(x) = x^3 - 4x + 1$]
 )<x3-minus-4x-plus-1>
 
-Lembra da intuição de continuidade? Onde eu desenho o gráfico sem tirar a caneta do papel? A ideia que esse teorema formaliza é que, se eu começo a desenhar o gráfico em baixo do eixo $x$ ($f(a)<0$) e vou desenhando até chegar em cima do eixo $x$, sem tirar a caneta do papel ($f(b)>0$), em algum momento, eu vou ter que passar a caneta no eixo $x$, de forma que aonde eu passo a caneta, eu tenho a raíz da minha função. Veja por exemplo a @x3-minus-4x-plus-1.
+Lembra da intuição de continuidade? Onde eu desenho o gráfico sem tirar a caneta do papel? A ideia que esse teorema formaliza é que, se eu começo a desenhar o gráfico em baixo do eixo $x$ ($f(a)<0$) e vou desenhando até chegar em cima do eixo $x$, sem tirar a caneta do papel ($f(b)>0$), em algum momento, eu vou ter que passar a caneta no eixo $x$, de forma que onde eu passo a caneta, eu tenho a raíz da minha função. Veja por exemplo a @x3-minus-4x-plus-1.
 
 Em algoritmos para achar raízes de funções, eles pegam um intervalo com essa característica que descrevi ($(a,b)$ com $f(a) < 0 < f(b)$) e vão mexendo em cada extremidade do intervalo, aumentando ou diminuindo conforme os valores de $f(a)$ e $f(b)$ vão se aproximando ou se distanciando de $0$.
 
 == Limites Infinitos
-Lembra quando falamos de séries que o limite de uma série podia ir pro infinito? Tipo quando fazíamos
+Lembra quando falamos de sequências que o limite de uma série podia ir pro infinito? Tipo quando fazíamos
 $
   lim_(n->infinity) n = infinity
 $
-e isso queria dizer que a série divergia? Isso também acontece com funções. Tome por exemplo a seguinte função
+e isso queria dizer que a sequência divergia? Isso também acontece com funções. Tome por exemplo a seguinte função
 $
   f(x) = 1/x
 $
@@ -849,7 +849,7 @@ $
 $
 
 == Teorema do Confronto
-Outro teorema que vai nos ajudar muito é o do *confronto* ou do *sanduíche*. A ideia é que a gente não conhece o limite $L$ de uma função $f$, só que naquele ponto, outras duas funções $g$ e $h$ tem um limite bem definido, não só isso, como naquela região, $f$ ta *sempre* entre $g$ e $h$. A ideia é que se minha função $f$ ta sempre entre essas duas, e ambas convergem pra um valor $L$, então $f$ também vai convergir pra esse valor $L$
+Outro teorema que vai nos ajudar muito é o do *confronto* ou do *sanduíche*. A ideia é que a gente não conhece o limite $L$ de uma função $f$, só que naquele ponto, outras duas funções $g$ e $h$ têm um limite bem definido, não só isso, como naquela região, $f$ ta *sempre* entre $g$ e $h$. A ideia é que se minha função $f$ ta sempre entre essas duas, e ambas convergem pra um valor $L$, então $f$ também vai convergir pra esse valor $L$
 
 #theorem([Teorema do Confronto])[
   Sejam $f, g, h: D -> RR$, suponha que exista $r > 0$ tal que, para todo ponto $x in D$ com $0 < |x - a| < r$ vale
@@ -880,7 +880,7 @@ Outro teorema que vai nos ajudar muito é o do *confronto* ou do *sanduíche*. A
   Portanto, $|f(x)-L| < epsilon$, ou seja, $lim_(x->a) f(x) = L$
 ]
 
-Não vou dar um exemplo de utilização desse teorema agora, pois na próxima seção, vamos utilzar ele de forma magnífica para resolver uma indeterminação.
+Não vou dar um exemplo de utilização desse teorema agora, pois na próxima seção, vamos utilizá-lo de forma magnífica para resolver uma indeterminação.
 
 == Indeterminações e Limites Fundamentais
 Vimos na @sequences que alguns limites dão *indeterminados*, ou seja, não conseguimos dizer com certeza seu valor. Por exemplo:
@@ -899,7 +899,7 @@ só que é óbvio ver que a expressão se simplifica para $1$. Nessa seção, va
   $
 ]<limit-of-sinx-over-x>
 #proof[
-  Substituindo direto, o resultado nos dá $0/0$. Para acharmos o valor desse limite, vamos analidar o círculo trigonométrico.
+  Substituindo direto, o resultado nos dá $0/0$. Para acharmos o valor desse limite, vamos analisar o círculo trigonométrico.
 
   #figure(
     image("images/A1/circulo-trigonometrico.png", width: 50%)
@@ -935,7 +935,7 @@ só que é óbvio ver que a expressão se simplifica para $1$. Nessa seção, va
   $
 ]
 
-Por conta desse limite (e algumas outras contas que não entramos em detalhes), que muitas vezes, utilizamos o próprio ângulo $theta$ como uma aproximação do seu seno ($sin(theta) approx theta$), só que essa aproximação só vale para $theta$ em radianos, em graus ela não vale.
+Por conta desse limite (e algumas outras contas cujos detalhes não entramos), que, muitas vezes, utilizamos o próprio ângulo $theta$ como uma aproximação do seu seno ($sin(theta) approx theta$), só que essa aproximação só vale para $theta$ em radianos, em graus ela não vale.
 
 #proposition[
   $
@@ -943,7 +943,7 @@ Por conta desse limite (e algumas outras contas que não entramos em detalhes), 
   $
 ]<euler-limit>
 #proof[
-  Antes de partir para a demonstração, saiba que o número de euler é definido como
+  Antes de partir para a demonstração, saiba que o número de Euler é definido como
   $
     e = sum_(k=0)^infinity 1/(k!)
   $
@@ -963,7 +963,7 @@ Por conta desse limite (e algumas outras contas que não entramos em detalhes), 
 
     &= sum_(k=0)^n 1/k! product_(j=0)^(k-1) (1 - j/n)
   $
-  Aplicando o limite e utilizando dos @limit-of-sums e @limit-of-multiplication, temos
+  Aplicando o limite e utilizando as @limit-of-sums e @limit-of-multiplication, temos
   $
     lim_(n->infinity) (1 + 1/n)^n = sum_(k=0)^n 1/k! product_(j=0)^(k-1) lim_(n->infinity) (1 - j/n)
   $
@@ -989,7 +989,7 @@ Por conta desse limite (e algumas outras contas que não entramos em detalhes), 
 
     x &= ln(t+1) / ln(a)
   $
-  fazendo as substuitções, como $x->0$, $a->0$, logo, $t->0$
+  fazendo as substituições, como $x->0$, $a->0$, logo, $t->0$
   $
     lim_(t->0) t / (ln(t+1)/ln(a))    \
 
@@ -1044,7 +1044,7 @@ Uma coisa muito comum que a gente tem na matemática são retas. Não só retas 
 $
   V = (Delta S)/(Delta t)
 $
-que $Delta S$ é *quanto* que o corpo se mexeu e $Delta t$ representa em *quanto tempo* ele percorreu aquela distância. Mas o que eu acho que você pode nunca ter percebido, é que isso é a *inclinação de uma reta*. Se a gente fizer o descolamento do carinha ser uma função de $t$, ou seja, se eu digo qual é o momento $t$ ele vai me informar quanto que meu carinha se mexeu até ali, isso daria algo mais ou menos como esse gráfico aqui:
+em que $Delta S$ é *quanto* que o corpo se mexeu e $Delta t$ representa em *quanto tempo* ele percorreu aquela distância. Mas o que eu acho que você pode nunca ter percebido, é que isso é a *inclinação de uma reta*. Se a gente fizer o deslocamento do carinha ser uma função de $t$, ou seja, se eu digo qual é o momento $t$ ele vai me informar quanto que meu carinha se mexeu até ali, isso daria algo mais ou menos como esse gráfico aqui:
 
 #figure(
   image("images/A1/distance-over-time.png", width: 60%),
@@ -1055,12 +1055,12 @@ No ensino médio, a gente viu que a inclinação de uma reta é calculada como
 $
   (y_0 - y_1)/(x_0 - x_1)
 $
-e representa *quanto minha função aumenta ou diminui* quando eu ando $x$ em uma unidade. Traduzindo isso para nosso exemplo, essa inclinação indica *quantas unidades de distância* (metro, kilômetro, milha,...) meu carinha anda (para trás ou para frente) quando se passa *uma unidade de tempo* (segundos, horas, etc.). Veja só, isso é *exatamente a definição de velocidade*, ou seja, a velocidade indica a *inclinação da reta* nesse meu gráfico. A mesma coisa acontece em um cenário de *aceleração constante* e quando colocamos um gráfico da *velocidade* em função do *tempo*, de forma que a aceleração é obtida por
+e representa *quanto minha função aumenta ou diminui* quando eu ando $x$ em uma unidade. Traduzindo isso para nosso exemplo, essa inclinação indica *quantas unidades de distância* (metro, quilômetro, milha,...) meu carinha anda (para trás ou para frente) quando se passa *uma unidade de tempo* (segundos, horas, etc.). Veja só, isso é *exatamente a definição de velocidade*, ou seja, a velocidade indica a *inclinação da reta* nesse meu gráfico. A mesma coisa acontece em um cenário de *aceleração constante* e quando colocamos um gráfico da *velocidade* em função do *tempo*, de forma que a aceleração é obtida por
 $
   a = (Delta V)/(Delta t)
 $
 
-Muito legal, que coisa bacana, só que a gente sabe que quando eu to atrasado pro trabalho, eu ando a $100"km"\/"h"$ por hora na avenida, um maluco me fecha e eu sou forçado a freiar, aí eu acelero de novo e começo a xingar o cara, e assim por diante. Ou seja, voltando no meu exemplo, meu deslocamento *não é* uma reta bonitinha, ele seria algo mais ou menos assim:
+Muito legal, que coisa bacana, só que a gente sabe que quando eu to atrasado pro trabalho, eu ando a $100"km"\/"h"$ na avenida, um maluco me fecha e eu sou forçado a frear, aí eu acelero de novo e começo a xingar o cara, e assim por diante. Ou seja, voltando no meu exemplo, meu deslocamento *não é* uma reta bonitinha, ele seria algo mais ou menos assim:
 
 #figure(
   image("images/A1/distance-over-time-irregular.png", width: 30%),
@@ -1070,7 +1070,7 @@ Muito legal, que coisa bacana, só que a gente sabe que quando eu to atrasado pr
 Mas aí isso já fica meio difícil né, já que se eu pegar dois pontos quaisquer no gráfico, eles vão começar a dar inclinações diferentes, então como eu sei qual era minha velocidade no instante $t=4$ com certeza? É com esse tipo de cenário que nós conhecemos as *derivadas*
 
 == Definição
-A ideia da derivada é que a gente pega um ponto qualquer $a$, pega um outro ponto arbitrário $x$ e vai aproximando $x$ de $a$, de forma que a gente quer saber a inclinação da reta no limite de $x -> a$. Para uma visualização mais intuitiva, você pode acessar a lição no geogebra clicando #link("https://www.geogebra.org/calculator/cgnwszq8", "aqui").
+A ideia da derivada é que a gente pega um ponto qualquer $a$, pega um outro ponto arbitrário $x$ e vai aproximando $x$ de $a$, de forma que a gente quer saber a inclinação da reta no limite de $x -> a$. Para uma visualização mais intuitiva, você pode acessar a lição no GeoGebra clicando #link("https://www.geogebra.org/calculator/cgnwszq8", "aqui").
 
 #figure(
   image("images/A1/derivada.png", width: 57%),
@@ -1102,7 +1102,7 @@ como estaríamos analisando $x=a$ (porque $x->a$), isso seria indeterminado, e n
   $
     f'(a) = -1/(a^2)
   $
-  Então no ponto $x=2$, por exeplo, a inclinação da reta tangente vai ser $-0.25$
+  Então no ponto $x=2$, por exemplo, a inclinação da reta tangente vai ser $-0.25$
 ]<derivative-of-one-over-x>
 
 #example[
@@ -1132,7 +1132,7 @@ Vale ressaltar que $(dif f) / (dif x)$ é apenas uma notação, não é uma fra�
   $
     f(x) - f(a) = (f(x)-f(a))/(x-a) (x-a)
   $
-  Ambos os fatores tem limite quando $x->a$, o primeiro vai para $f'(a)$, pois $f$ é derivável e o segundo tende a $0$. Pelo @limit-of-multiplication
+  Ambos os fatores tem limite quando $x->a$, o primeiro vai para $f'(a)$, pois $f$ é derivável e o segundo tende a $0$. Pela @limit-of-multiplication
   $
     lim_(x->a) (f(x) - f(a)) = f'(a) dot 0 = 0
   $
@@ -1150,7 +1150,7 @@ $
 Aqui, a inclinação para valores de $x>0$ é $1$, já para valores $x<0$ é $-1$, ou seja, os limites laterais da inclinação são *diferentes*, logo, pela @lateral-limit-equality-condition, o limite em $x=0$ da inclinação *não existe*.
 
 == Propriedades
-Legal, a gente sabe como calcular um limite, mas ficar toda hora aplicando os valores na fórmula pode ser massante. Assim como os limites tinham o @limit-of-continuous-function que permite substituir $x$ por $a$ na função quando calculamos o limite com $x->a$, as derivadas tem algumas propriedades que nos ajudam a calcular elas de forma fácil
+Legal, a gente sabe como calcular um limite, mas ficar toda hora aplicando os valores na fórmula pode ser maçante. Assim como os limites tinham o @limit-of-continuous-function que permite substituir $x$ por $a$ na função quando calculamos o limite com $x->a$, as derivadas têm algumas propriedades que nos ajudam a calcular elas de forma fácil
 
 Ao contrário das propriedades mostradas para os limites, aqui eu vou enunciar e demonstrar todas as propriedades de uma só vez e depois eu farei uma série de exemplos de derivação com base nos resultados que encontrarmos.
 
@@ -1217,11 +1217,11 @@ Outro ponto que vale ressaltar é que, mesmo citando todas essas propriedades e 
   $
 ]
 #proof[
-  Chamge $l(x) = -g(x)$, então $h(x) = f(x) + l(x)$ aplicando o @derivative-of-sums, temos
+  Chame $l(x) = -g(x)$, então $h(x) = f(x) + l(x)$ aplicando a @derivative-of-sums, temos
   $
     h'(a) = f'(a) + l'(a)
   $
-  e aplicando o @derivative-of-function-by-real em $l$, temos
+  e aplicando a @derivative-of-function-by-real em $l$, temos
   $
     l'(a) = -g'(a)
   $
@@ -1371,7 +1371,7 @@ Para conseguirmos provar as derivadas das exponenciais, devemos saber de algumas
 ]
 
 #example[
-  Queremos saber a derivada de $ln(x)$ no ponto $x=a$. Sabemos que $ln(x)$ é a inversa de $e^x$, logo, aplicando o @derivative-of-inverse, temos
+  Queremos saber a derivada de $ln(x)$ no ponto $x=a$. Sabemos que $ln(x)$ é a inversa de $e^x$, logo, aplicando a @derivative-of-inverse, temos
   $
     (ln(x))' = 1/(e^(ln(a))) = 1/a
   $
@@ -1408,7 +1408,7 @@ Para conseguirmos provar as derivadas das exponenciais, devemos saber de algumas
 === Exemplos
 
 #example[
-  Queremos saber a derivada de $f(x) = 4x^3 - 2x^2 + 7x - 1$. Para isso, utilizamos do @derivative-of-sums, @derivative-of-power e @derivative-of-constant, temos
+  Queremos saber a derivada de $f(x) = 4x^3 - 2x^2 + 7x - 1$. Para isso, utilizamos a @derivative-of-sums, a @derivative-of-power e a @derivative-of-constant, temos
   $
     f'(x) = 4 dot 3 x^2 - 2 dot 2 x^1 + 7 dot 1 x^0 - 0 = 12 x^2 - 4 x + 7
   $
@@ -1437,7 +1437,7 @@ Para conseguirmos provar as derivadas das exponenciais, devemos saber de algumas
 ]
 
 #example[
-  Queremos saber a derivada de $f(x) = (x^2 + 1)/(x-1)$, pela @derivative-of-quocient, temos
+  Queremos saber a derivada de $f(x) = (x^2 + 1)/(x-1)$, pelo @derivative-of-quocient, temos
   $
     f'(x) &= ((x^2 + 1)' (x-1) - (x^2 + 1) (x-1)')/(x-1)^2   \
 
@@ -1470,7 +1470,7 @@ Para conseguirmos provar as derivadas das exponenciais, devemos saber de algumas
 ]
 
 #example[
-  Queremos saber a derivada de $f(x) = tanh(x)$, onde $tanh(x) = (e^x - e^(-x))/(e^x + e^(-x))$. Pela @derivative-of-quocient, @derivative-of-e-to-x e @chain-rule, temos
+  Queremos saber a derivada de $f(x) = tanh(x)$, onde $tanh(x) = (e^x - e^(-x))/(e^x + e^(-x))$. Pelo @derivative-of-quocient, pelo @derivative-of-e-to-x e pela @chain-rule, temos
   $
     f'(x) &= ((e^x - e^(-x))' (e^x + e^(-x)) - (e^x - e^(-x)) (e^x + e^(-x))')/(e^x + e^(-x))^2   \
 
@@ -1505,17 +1505,17 @@ Para conseguirmos provar as derivadas das exponenciais, devemos saber de algumas
 ]
 
 === Derivadas Trigonométricas
-Nessa seção, vamos continuar com os exemplos de derivadas, mas vamos entrar no campo das derivadas de *algumas* funções trigonométricas. As outras que não citarmos pode ficar como exercício para você.
+Nessa seção, vamos continuar com os exemplos de derivadas, mas vamos entrar no campo das derivadas de *algumas* funções trigonométricas. As outras que não citarmos podem ficar como exercício para você.
 
 #example[
-  Queremos saber a derivada de $f(x) = cos(x)$. Sabemos que $cos(x) = sin(x + pi/2)$, então pela @chain-rule e @derivative-of-sinx, temos
+  Queremos saber a derivada de $f(x) = cos(x)$. Sabemos que $cos(x) = sin(x + pi/2)$, então pela @chain-rule e pelo @derivative-of-sinx, temos
   $
     f'(x) = (sin(x + pi/2))' = cos(x + pi/2) = -sin(x)
   $
 ]<derivative-of-cosx>
 
 #example[
-  Queremos saber a derivada de $f(x) = tan(x)$. Sabemos que $tan(x) = sin(x)/cos(x)$, então pela @derivative-of-quocient, @derivative-of-sinx e @derivative-of-cosx, temos
+  Queremos saber a derivada de $f(x) = tan(x)$. Sabemos que $tan(x) = sin(x)/cos(x)$, então pelo @derivative-of-quocient, pelo @derivative-of-sinx e pelo @derivative-of-cosx, temos
   $
     f'(x) &= (sin(x)/cos(x))' =   \
     
@@ -1528,7 +1528,7 @@ Nessa seção, vamos continuar com os exemplos de derivadas, mas vamos entrar no
 ]<derivative-of-tanx>
 
 #example[
-  Queremos saber a derivada de $f(x) = arctan(x)$. Sabemos que $arctan(x)$ é a inversa de $tan(x)$, então pela @derivative-of-inverse e @derivative-of-tanx, temos
+  Queremos saber a derivada de $f(x) = arctan(x)$. Sabemos que $arctan(x)$ é a inversa de $tan(x)$, então pela @derivative-of-inverse e pelo @derivative-of-tanx, temos
   $
     f'(x) &= 1/(tan(arctan(x)))'    \
 
@@ -1563,7 +1563,7 @@ $
   y' = -(x-a)/(y-b)
 $
 
-Para uma visualização mais intuitiva, você pode acessar a lição no geogebra clicando #link("https://www.geogebra.org/calculator/tyefpwwt", "aqui"). Para clarear um pouco sobre esse conceito, vamos ver a ele na aplicação de um problema
+Para uma visualização mais intuitiva, você pode acessar a lição no geogebra clicando #link("https://www.geogebra.org/calculator/tyefpwwt", "aqui"). Para clarear um pouco sobre esse conceito, vamos vê-lo na aplicação de um problema
 
 #problem[
   Um triângulo $Delta P Q R$ está inscrito num semicírculo de diâmetro $30"cm"$ conforme a figura abaixo:
@@ -1572,7 +1572,7 @@ Para uma visualização mais intuitiva, você pode acessar a lição no geogebra
     image("images/A1/circunference-example.png", width: 70%),
   )
 
-  Chamando $overline(P Q) = x$ e $overline(Q R) = y$ e sabendo que o ponto $Q$ varia sobre a circunferência e que o lado $y$ aumenta a uma taxa de $1"cm"\/s$, determine a taxa que a *área* do triângulo $Delta P Q R$ varia quando $overline(Q R) = 12"cm"$.
+  Chamando $overline(P Q) = x$ e $overline(Q R) = y$ e sabendo que o ponto $Q$ varia sobre a circunferência e que o lado $y$ aumenta a uma taxa de $1"cm"\/s$, determine a taxa com que a *área* do triângulo $Delta P Q R$ varia quando $overline(Q R) = 12"cm"$.
 ]
 
 Aqui, sabemos que o triângulo é retângulo, então sua área vai ser dada por
@@ -1654,7 +1654,7 @@ Para fixar melhor essas definições, vamos analisar o gráfico da função $f(x
 
 Perceba que no gráfico da @cubic-with-mins-maxs, temos um ponto de *máximo global* em $x=3$ com $f(3)=18$, pois nenhum outro valor da função é maior que $18$. Temos também um ponto de *mínimo global* em $x=-2.5$ com $f(-2.5)=-8.125$, pois nenhum outro valor da função é menor que $-8.125$. Já os pontos de *máximo relativo* e *mínimo relativo* são, respectivamente, $x=-1$ com $f(-1)=2$ e $x=1$ com $f(1)=-2$. Aqui, os pontos são *relativos* pois, por mais que na função existam outros valores maiores/menores que eles, dentro de uma vizinhança, eles são os maiores/menores valores.
 
-Note também que, se traçarmos uma reta tangente nos pontos de máximo e mínimos relativos, ela tem que ficar reta, *paralela ao eixo $x$*. Da uma olhada no ponto $x=-1$, por exemplo. Para os valores antes de $x=-1$, a função tá *crescendo*, ou seja, a derivada é *positiva*, só que para valores depois de $x=-1$, a função tá *decrescendo*, ou seja, a derivada é *negativa*. Logo, no ponto $x=-1$, a derivada tem que ser $0$, porque ela vai sair de valores positivos e ir para negativos. A mesma lógica vale para o ponto de mínimo relativo $x=1$, só que nesse caso, a função vai sair de valores negativos e ir para positivos, logo, a derivada também tem que ser $0$.
+Note também que, se traçarmos uma reta tangente nos pontos de máximo e mínimos relativos, ela tem que ficar reta, *paralela ao eixo $x$*. Dá uma olhada no ponto $x=-1$, por exemplo. Para os valores antes de $x=-1$, a função tá *crescendo*, ou seja, a derivada é *positiva*, só que para valores depois de $x=-1$, a função tá *decrescendo*, ou seja, a derivada é *negativa*. Logo, no ponto $x=-1$, a derivada tem que ser $0$, porque ela vai sair de valores positivos e ir para negativos. A mesma lógica vale para o ponto de mínimo relativo $x=1$, só que nesse caso, a função vai sair de valores negativos e ir para positivos, logo, a derivada também tem que ser $0$.
 
 #theorem([Teorema de Weierstrass])[
   Seja $f: D -> RR$ uma função contínua em um intervalo fechado $[a,b] subset.eq D$, então $f$ possui *máximo absoluto* e *mínimo absoluto* em $[a,b]$
@@ -1775,7 +1775,7 @@ Até esse momento, a gente tinha uma função e obtia a sua derivada, só que a 
   onde $n in NN$ e $n >= 1$
 ]
 
-Precisamos dessa definição pois, para construção de gráficos, vamos utilizar também da *segunda derivada* da função. Precisamos disso pois as raízes da segunda derivada nos dizem onde estão os *pontos de inflexão*
+Precisamos dessa definição pois, para construção de gráficos, vamos utilizar também a *segunda derivada* da função. Precisamos disso pois as raízes da segunda derivada nos dizem onde estão os *pontos de inflexão*
 
 #definition([Ponto de Inflexão])[
   Seja $f: D -> RR$ uma função derivável em $D$. Dizemos que $f(c)$ é um ponto de inflexão da função $f$ quando
@@ -1823,7 +1823,7 @@ E para os pontos de inflexão
 $
   f''(x) = 0 <=> (4x^2 - 2) e^(-x^2) = 0 <=> x = -sqrt(2)/2 quad "ou" quad x = sqrt(2)/2
 $
-E analisando o sinal da segunda derivada, temos que para os valores de $x < -sqrt(2)/2$ e $x > sqrt(2)/2$, a segunda derivada é *positiva*, então a função é côncava para cima, e para os valores de $-sqrt(2)/2 < x < sqrt(2)/2$, a segunda derivada é *negativa*, então a função é côncava para baixo. Com isso, conseguimos construir o gráfico da função $f(x) = e^(-x^2)$. Infelizmente, nesse documento, não consigo fazer um desenho ao-vivo, mas podemos ver o gráfico da função e comparar com as propriedades que encontramos
+E analisando o sinal da segunda derivada, temos que para os valores de $x < -sqrt(2)/2$ e $x > sqrt(2)/2$, a segunda derivada é *positiva*, então a função é côncava para cima, e para os valores de $-sqrt(2)/2 < x < sqrt(2)/2$, a segunda derivada é *negativa*, então a função é côncava para baixo. Com isso, conseguimos construir o gráfico da função $f(x) = e^(-x^2)$. Infelizmente, nesse documento, não consigo fazer um desenho ao vivo, mas podemos ver o gráfico da função e comparar com as propriedades que encontramos
 
 #figure(
   image("images/A1/ex2.png", width: 100%),
