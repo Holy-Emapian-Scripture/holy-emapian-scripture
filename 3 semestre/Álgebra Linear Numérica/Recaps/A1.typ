@@ -75,7 +75,7 @@
 
 #align(horizon + center)[
   #text(17pt)[
-    Algebra Linear Numérica
+    Álgebra Linear Numérica
   ]
   
   #text(14pt)[
@@ -100,8 +100,6 @@
 ]
 
 #pagebreak()
-
-*Aviso*: O capítulo sobre normas tem conceitos bastante abstratos, alguns deles não são muito *intuitivos*, então tente abstrair e aceitar que eles existem por enquanto, mais tarde mostraremos que são muito úteis.
 
 == Normas de vetores
 
@@ -129,7 +127,7 @@ Então, podemos ter vários tipos de normas, de 1 até $infinity$, e também def
   #align(center)[$||x||_(infinity) = max|x_i|$]
 ]
 
-Você provavelmente está se perguntando "por que eu precisaria de algo assim"? Mas acredite, será útil no futuro!
+Você provavelmente está se perguntando "por que eu precisaria de algo assim?", mas acredite, será útil no futuro!
 Existe um tipo de norma muito útil (de acordo com o livro), chamada *norma ponderada*.
 
 #definition("Norma ponderada")[
@@ -144,7 +142,7 @@ Existe um tipo de norma muito útil (de acordo com o livro), chamada *norma pond
 O QUÊ?? MATRIZES TÊM NORMAS???? Sim, meu jovem Padawan! O livro diz que podemos ver uma matriz como um vetor em um espaço $m times n$, e podemos usar qualquer norma $m n$ para medi-la, mas algumas normas são mais úteis do que as já discutidas.
 
 #definition("Norma induzida")[
-  Dada $A in CC^(m times n)$, a norma induzida $||A||_(m -> n)$ é o menor inteiro para o qual a desigualdade é válida:
+  Dada $A in CC^(m times n)$, a norma induzida $||A||_(m -> n)$ é a menor constante real $C in RR$ para o qual a desigualdade é válida:
 
   #align(center)[$||A x||_m <= C||x||_n$]
 
@@ -158,7 +156,7 @@ Essa definição pode parecer inútil e estúpida por enquanto, mas será muito 
 Uma norma útil que podemos mencionar é a norma $infinity$ de uma matriz.
 
 #definition("Norma infinita de uma matriz")[
-  Dada $A in CC^(m times n)$, se $a_j$ é a $j^(t h)$ linha de $A$, $||A||_(infinity)$ é definida por:
+  Dada $A in CC^(m times n)$, se $a_j$ é a $j$-ésima linha de $A$, $||A||_(infinity)$ é definida por:
 
   #align(center)[$||A||_(infinity) = max_(1 <= i <= m)||a_i||_1$]
 ]
@@ -187,7 +185,7 @@ Podemos limitar $||A B||$ como fazemos com normas de vetores.
 ]
 
 == Generalização das normas de matrizes
-Vimos que uma norma segue 3 propriedades, definimos uma norma geral de matriz da mesma forma!!
+Vimos que uma norma segue 3 propriedades. Definimos uma norma geral de matriz da mesma forma!!
 
 #definition[
   Dadas as matrizes $A$ e $B$, uma norma $||dot||: CC^(m times n) -> RR^+$ é uma função que segue estas 3 propriedades:
@@ -218,9 +216,10 @@ A mais importante é a *Norma de Frobenius*, definida como:
 
 #pagebreak()
 
+== Introdução
 *Aviso rápido:* Quando começarmos a falar sobre a fatoração em si, vamos falar sobre matrizes em $CC^(m times n)$ com $m >= n$, porque é o mais comum quando falamos de problemas reais, raramente são situações com mais variáveis do que equações.
 
-Aaaaaah, a SVD, por que ela existe? O que significa? Lembre-se que, em Álgebra Linear, quando temos uma base de um Espaço Vetorial e uma Transformação Linear, sabemos como a Transformação Linear afeta *cada* vetor naquele Espaço Vetorial? Não? Deixe-me refrescar sua memória:
+Aaaaaah, a SVD, por que ela existe? O que significa? Você se lembra de que, em Álgebra Linear, quando temos uma base de um Espaço Vetorial e uma Transformação Linear, sabemos como a Transformação Linear afeta *cada* vetor naquele Espaço Vetorial? Não? Deixe-me refrescar sua memória:
 
 #theorem[
   Dada ${a_j}$ $(1 <= j <= n)$ sendo a base de um Espaço Vetorial e $T$ uma Transformação Linear nesse espaço, se sabemos como $T$ afeta os vetores da base, sabemos como $T$ afeta *cada* vetor nesse espaço.
@@ -237,7 +236,7 @@ Aaaaaah, a SVD, por que ela existe? O que significa? Lembre-se que, em Álgebra 
   Isso implica que, se conhecemos uma base do Espaço Vetorial e como $T$ a afeta, sabemos como $T$ afeta cada vetor no espaço.
 ]
 
-CERTO! Memória refrescada, por que eu disse isso? Lembre-se que matrizes são transformações lineares? Então, se temos uma base ${s_j}$ de um Espaço Vetorial $S$, podemos saber o que acontece com cada combinação linear de ${s_j}$ se aplicarmos $A$ nela, certo? Certo!
+CERTO! Memória refrescada, por que eu disse isso? Lembra que matrizes são transformações lineares? Então, se temos uma base ${s_j}$ de um Espaço Vetorial $S$, podemos saber o que acontece com cada combinação linear de ${s_j}$ se aplicarmos $A$ nela, certo? Certo!
 
 Podemos resumir as operações que fazemos em vetores em duas: *esticar* e *rotacionar*, então, basicamente, quando aplicamos uma transformação linear em um vetor, estamos rotacionando-o e depois esticando-o.
 
@@ -490,7 +489,7 @@ Para as próximas propriedades, seja $A in CC^(m times n)$ e $r <= min(m, n)$ o 
 ]
 
 #theorem[
-  se $A = A^*$, então os valores singulares de $A$ são os valores absolutos dos autovalores de $A$
+  Se $A = A^*$, então os valores singulares de $A$ são os valores absolutos dos autovalores de $A$
 ]
 #proof[
   Pelo Teorema Espectral, sabemos que $A$ tem uma decomposição por autovalores
@@ -585,7 +584,7 @@ Se $P$ é um projetor, $I - P$ é seu projetor complementar.
 Isso significa que, se temos um projetor $P$ em $CC^(m times m)$, esse projetor separa $CC^m$ em dois espaços $S_1$ e $S_2$, de forma que $S_1 inter S_2 = {0}$ e $S_1 + S_2 = CC^m$.
 
 == Projetores ortogonais
-Finalmente! Os projetores que ouvimos falar o tempo todo! Eles projetam um vetor em um espaço fazendo a direção formar um ângulo de 90 graus com a projeção.
+Finalmente! Os projetores de que ouvimos falar o tempo todo! Eles projetam um vetor em um espaço fazendo a direção formar um ângulo de 90 graus com a projeção.
 
 #image("images/Orthogonal_Projector.jpg")
 
@@ -621,7 +620,7 @@ P v = alpha q <=> P v = (v^*q)/(q^*q)q <=> P v = (q^*v)/(q^*q)q <=> P v = q (q^*
 $
 
 == Projeção com base ortonormal
-Vimos na prova de @orthogonal-projectors que alguns valores singulares de $P$ são $0$, então poderíamos remover essas linhas de $Sigma$ e reduzi-lo a $I$, também removendo as colunas e linhas de $Q$, obtendo:
+Vimos na prova do @orthogonal-projectors que alguns valores singulares de $P$ são $0$, então poderíamos remover essas linhas de $Sigma$ e reduzi-lo a $I$, também removendo as colunas e linhas de $Q$, obtendo:
 $
   P = accent(Q, \u{0302})accent(Q, \u{0302})^*
 $
@@ -639,7 +638,7 @@ O quê? Quando vimos isso? Calma, deixe-me recapitular para você:
   Com $r$ sendo outro vetor em $C^m$ ortogonal a ${q_1, ..., q_n}$ e, $-> n = m => r = 0$ e o conjunto de vetores escolhido é uma base para $CC^m$
 ]
 #proof[
-  Você sabe que, dada uma base de $CC^m$, qualquer vetor pode ser expresso como uma combinação linear desses vetores. Imagine a base canônica (com algumas rotações, essa lógica pode ser expandida para outras bases ortonormais), você pode imaginar que, se projetar o vetor que você tem sobre qualquer vetor da base canônica, obterá um vetor que, se somar com outro vetor $r$, obterá seu vetor original novamente! E podemos continuar esse processo até fazermos isso com $n$ vetores da base canônica, obtendo o $r$ original que, se somarmos todas as nossas projeções, obtemos o vetor original novamente, ou seja:
+  Você sabe que, dada uma base de $CC^m$, qualquer vetor pode ser expresso como uma combinação linear desses vetores. Imagine a base canônica (com algumas rotações, essa lógica pode ser expandida para outras bases ortonormais). Você pode pensar que, se projetar o vetor que você tem sobre qualquer vetor da base canônica, obterá um vetor que, se somar com outro vetor $r$, obterá seu vetor original novamente! E podemos continuar esse processo até fazermos isso com $n$ vetores da base canônica, obtendo o $r$ original que, se somarmos todas as nossas projeções, obtemos o vetor original novamente, ou seja:
   $
     v = r + sum^n_(i=1)q_i q_i^*v
   $
@@ -710,7 +709,7 @@ $
 Temos um sistema equivalente, e este é um sistema *triangular*, ou seja, um sistema trivial para nós e para um computador resolverem!
 
 == A ideia da fatoração reduzida
-Seja ${a_j}$ as colunas de $A in CC^(m times n), space m >= n$. Em algumas aplicações, estamos interessados nos espaços das colunas de $A$, ou seja, os espaços sequenciais gerados pelas colunas de $A$:
+Sejam ${a_j}$ as colunas de $A in CC^(m times n), space m >= n$. Em algumas aplicações, estamos interessados nos espaços das colunas de $A$, ou seja, os espaços sequenciais gerados pelas colunas de $A$:
 
 #align(center)[
   span${a_1} subset.eq$ span${a_1, a_2} subset.eq$ span${a_1, a_2, a_3} subset.eq ...$
@@ -745,7 +744,7 @@ $
 Então temos $A = accent(Q, \u{0302})accent(R, \u{0302})$, onde $Q in CC^(m times n)$ e $R in CC^(n times n)$
 
 == Fatoração QR completa
-Vai um pouco além. Sabemos que ${q_1, ..., q_n}$ é um conjunto de vetores ortonormais de $CC^m$, isso significa que temos mais $m-n$ vetores ortonormais aos que tínhamos antes, então podemos criar uma base para $CC^m$, adicionando esses vetores como colunas de $accent(Q, \u{0302})$, temos uma matriz ortogonal $Q$. Mas o que fazemos para $A$ permanecer a mesma? Podemos simplesmente adicionar linhas de 0 abaixo de $accent(R, \u{0302})$, criando $R in CC^(m times n) space (m >= n)$, obtendo
+Vai um pouco além. Sabemos que ${q_1, ..., q_n}$ é um conjunto de vetores ortonormais de $CC^m$, isso significa que temos mais $m-n$ vetores ortonormais além dos que tínhamos antes, então podemos criar uma base para $CC^m$, adicionando esses vetores como colunas de $accent(Q, \u{0302})$, temos uma matriz ortogonal $Q$. Mas o que fazemos para $A$ permanecer a mesma? Podemos simplesmente adicionar linhas de 0 abaixo de $accent(R, \u{0302})$, criando $R in CC^(m times n) space (m >= n)$, obtendo
 
 $
 A = Q R
@@ -831,11 +830,11 @@ Escrevendo na forma de um algoritmo:
 #pagebreak()
 Podemos descrever o algoritmo de Gram-Schmidt usando projetores, mas por que quereríamos isso? Na verdade, isso é uma introdução para outro algoritmo que veremos mais tarde. Quando falamos de algoritmos, queremos que eles sejam estáveis, no sentido de que, se inserirmos uma entrada no computador, ele nos retornará uma resposta próxima da correta (computadores não resolvem problemas contínuos exatamente), e o processo de Gram-Schmidt não é estável (falaremos sobre isso nas próximas aulas).
 
-Lembre-se que eu disse que, se você tem um vetor $v$ e o decompõe como
+Lembra que eu disse que, se você tem um vetor $v$ e o decompõe como
 $
 v = r + sum^(n)_(k=1)q_k q_k^* v
 $
-A parte $sum^(n)_(k=1)q_k q_k^*$ é um projetor que projeta na matriz $accent(Q, \u{0302})accent(Q, \u{0302})^*$ ($accent(Q, \u{0302})$ tem colunas ${q_1, ..., q_n}$)? Bem, acontece que podemos expressar os passos do algoritmo de Gram-Schmidt da mesma forma! Vamos relembrar. No $j$-ésimo passo, temos:
+a parte $sum^(n)_(k=1)q_k q_k^*$ é um projetor que projeta na matriz $accent(Q, \u{0302})accent(Q, \u{0302})^*$ ($accent(Q, \u{0302})$ tem colunas ${q_1, ..., q_n}$)? Bem, acontece que podemos expressar os passos do algoritmo de Gram-Schmidt da mesma forma! Vamos relembrar. No $j$-ésimo passo, temos:
 $
 q_j = (a_j - sum^(j-1)_(i=1)q_i q_i^* a_j)/(||a_j - sum^(j-1)_(i=1)q_i q_i^* a_j||_2)
 $
@@ -1042,13 +1041,13 @@ Na verdade, podemos ter muitos refletores de Householder, por exemplo, no caso c
 Então, o que devo escolher? Qual vetor é melhor para meu algoritmo? Todos serão a mesma coisa? Na verdade, há uma melhor opção que você pode escolher! Matematicamente, todos são a mesma coisa, mas para estabilidade numérica (insensibilidade a erros de arredondamento), escolheremos o $z||v||e_1$ que não está muito próximo de $v$, para alcançar isso, projetaremos em $-"sign"(v_1)||v||e_1$ onde $v_1$ é a primeira entrada de $v$, isso significa:
 
 $
-w = -"sign"(v_1)||v||e_1 - v or w = "sign"(v_1)||v||e_1 + v
+  w = -"sign"(v_1)||v||e_1 - v "ou" w = "sign"(v_1)||v||e_1 + v
 $
 
 E podemos definir que:
 
 $
-"sign"(0) = 1
+  "sign"(0) = 1
 $
 
 Só para esclarecer por que fizemos essa escolha, imagine que o ângulo entre $v$ e $||v||e_1$ é MUITO PEQUENO, isso significa que, quando fazemos $||v||e_1 - v$, estamos subtraindo quantidades próximas, dependendo de quais quantidades, isso poderia nos levar a cálculos imprecisos, levando a grandes erros
@@ -1093,11 +1092,13 @@ Observe que fizemos o mesmo processo que fizemos com $A$, só não explicitei as
 ]
 
 #pagebreak()
-Qual é o problema que estamos tentando analisar aqui? Bem, temos um conjunto de $m$ equações com $n$ variáveis, e temos mais equações do que variáveis $(m >= n)$, e queremos encontrar uma solução para esse sistema! Mas você concorda comigo, se fizermos a fatoração $Q R$ de $A$, a maioria dessas equações não terá solução, certo? Porque as entradas abaixo da $n$-ésima linha de $R$ serão iguais a $0$, então, para o vetor $Q^*b$ ter todas as entradas iguais a zero abaixo da $n$-ésima linha, apenas algumas escolhas específicas de $b$ satisfarão isso!
+
+== Introdução
+Qual é o problema que estamos tentando analisar aqui? Temos um conjunto de $m$ equações com $n$ variáveis, e temos mais equações do que variáveis $(m >= n)$, e queremos encontrar uma solução para esse sistema! Concorda comigo que, se fizermos a fatoração $Q R$ de $A$, a maioria dessas equações não terá solução, certo? Porque as entradas abaixo da $n$-ésima linha de $R$ serão iguais a $0$, então, para o vetor $Q^*b$ ter todas as entradas iguais a zero abaixo da $n$-ésima linha, apenas algumas escolhas específicas de $b$ satisfarão isso!
 $
 A = Q R => A x = b <=> R x = Q^* b
 $
-Então, o que podemos fazer com esse sistema? Ignorá-lo? Bem, de forma alguma! Sabemos que $b$ terá uma solução apenas se estiver em $C(A)$, isso significa que, se $b in.not C(A)$, temos:
+Então, o que podemos fazer com esse sistema? Ignorá-lo? De forma alguma! Sabemos que $b$ terá uma solução apenas se estiver em $C(A)$, isso significa que, se $b in.not C(A)$, temos:
 $
   b - A x = r space (r != 0)
 $
@@ -1112,9 +1113,12 @@ Então, poderíamos encontrar uma maneira de tornar $r$ o menor possível, entã
 Então, como resolvemos isso? Existe uma maneira fixa para resolver esse problema? O que fazemos? Na verdade, existe uma maneira fixa para resolvê-lo, e ela gira em torno da *projeção ortogonal*
 
 == Projeções Ortogonais e as Equações Normais
-Faz sentido que a solução seja obtida por uma projeção de $b$ em $C(A)$, mas que tipo de projeção? Você pode imaginar um plano 3D, se visualizar $A$ como um plano, faz sentido que o $A x$ que minimiza $||b - A x||_2$, veja a imagem na próxima página:
+Faz sentido que a solução seja obtida por uma projeção de $b$ em $C(A)$, mas que tipo de projeção? Você pode imaginar um plano 3D, se visualizar $A$ como um plano, faz sentido que o $A x$ que minimiza $||b - A x||_2$ seja a projeção de $b$! Veja a @projection-min-squared:
 
-#image("images/Projection_Min_Squared.jpg", width: 14cm)
+#figure(
+  image("images/Projection_Min_Squared.jpg", width: 14cm),
+  caption: [Desenho de um plano que representa a matriz $A$, um vetor $b$ em $RR^3$ e um vetor $y in C(A)$, de forma que $y$ é a projeção ortogonal de $b$ sobre $C(A)$, e o vetor $r = b - y$ é a linha tracejada em cinza]
+)<projection-min-squared>
 
 Ok, parece correto, e podemos pensar nisso intuitivamente, mas está matematicamente correto?
 
@@ -1159,7 +1163,7 @@ Então, podemos fazer o algoritmo:
 4. Resolver o sistema triangular superior $R x = w$ para $x$
 
 === Fatoração $Q R$
-Um método "moderno" usa a fatoração $Q R$ reduzida. Usando o algoritmo de Householder, calculamos $A = accent(Q, \u{0302}) accent(R, \u{0302})$ (Lembre-se que $accent(R, \u{0302})$ é quadrada e $accent(Q, \u{0302})$ é $m times n$). Podemos então reescrever o projetor ortogonal $P = (A^*A)^(-1)A$ como $P = accent(Q, \u{0302})accent(Q, \u{0302})^*$, porque $C(A) = C(Q)$.
+Um método "moderno" usa a fatoração $Q R$ reduzida. Usando o algoritmo de Householder, calculamos $A = accent(Q, \u{0302}) accent(R, \u{0302})$ (Lembre-se que $accent(R, \u{0302})$ é quadrada e $accent(Q, \u{0302})$ é $m times n$). Podemos então reescrever o projetor ortogonal $P = A(A^*A)^(-1)A^*$ como $P = accent(Q, \u{0302})accent(Q, \u{0302})^*$, porque $C(A) = C(Q)$.
 $
   accent(Q, \u{0302}) accent(R, \u{0302}) x = accent(Q, \u{0302}) accent(Q, \u{0302})^* b <=> accent(R, \u{0302}) x = accent(Q, \u{0302})^* b
 $
@@ -1303,7 +1307,7 @@ Agora, um conceito importante para estabilidade e condicionamento é como a mult
   Se $A$ é quadrada e inversível, podemos usar o fato de que $(||x||)/(||A x||) <= ||A^(-1)||$ (prová-lo-emos depois), para expressar $kappa$ como:
 
   $
-    kappa <= ||A|| ||A^(-1)|| or kappa = alpha ||A|| ||A^(-1)||
+    kappa <= ||A|| ||A^(-1)|| "ou" kappa = alpha ||A|| ||A^(-1)||
   $
 ]
 
@@ -1327,7 +1331,7 @@ Agora, um conceito importante para estabilidade e condicionamento é como a mult
 ]
 
 === Número de Condição de uma Matriz
-O quê? Por que podemos dar um número de condição a uma matriz? Porque elas são *funções*! Por quê? Lembre-se que podemos representar toda *transformação linear* como uma *multiplicação matricial*? Isso implica que, se uma matriz $A$ está em $CC^(m times n)$, então ela pode ser representada como $A: CC^n -> CC^m$! Agora que entendemos por que elas podem ter um número de condição, vamos defini-lo
+O quê? Por que podemos dar um número de condição a uma matriz? Porque elas são *funções*! Por quê? Lembra que podemos representar toda *transformação linear* como uma *multiplicação matricial*? Isso implica que, se uma matriz $A$ está em $CC^(m times n)$, então ela pode ser representada como $A: CC^n -> CC^m$! Agora que entendemos por que elas podem ter um número de condição, vamos defini-lo
 
 #definition[
   Dado $A in CC^(m times m)$ não singular, o número de condição de $A$, denotado como $kappa(A)$, é:
@@ -1340,7 +1344,7 @@ O quê? Por que podemos dar um número de condição a uma matriz? Porque elas s
   $
   Se $A$ é retangular
   $
-    kappa(A) = ||A|| ||A^(+)||, space (A^(+) = (A^*A)^(-1)A)
+    kappa(A) = ||A|| ||A^(+)||, space (A^(+) = (A^*A)^(-1)A^*)
   $
 ]
 
@@ -1393,8 +1397,9 @@ O quê? Por que podemos dar um número de condição a uma matriz? Porque elas s
 
 #pagebreak()
 
+== Introdução
 Quando estamos analisando algoritmos e computadores, temos um problema *realmente* grande. Computadores são máquinas discretas, o que significa que, quando falamos de números reais, eles não podem representar *todos* eles, há uma quantidade finita de números que podem representar, dependendo de como esses computadores são construídos. A maioria dos computadores usa um sistema binário para representar números reais, mas eles poderiam usar outros sistemas. Existem dois grandes problemas na representação de números reais:
-1. *Underflow & Overflow*: Como eu disse, um computador pode representar um número finito de números reais, isso significa que há um máximo e um mínimo nesse conjunto. Se eu tentar representar um número maior que esse máximo, terei um erro de *overflow*, portanto, tentar representar um número menor, terei um erro de *underflow*. Hoje em dia, isso não é um grande problema, a maioria dos computadores é capaz de armazenar números muito grandes e muito pequenos, suficientes para os problemas com os quais vamos trabalhar
+1. *Underflow & Overflow*: Como eu disse, um computador pode representar um número finito de números reais, isso significa que há um máximo e um mínimo nesse conjunto. Se eu tentar representar um número maior que esse máximo, terei um erro de *overflow*. E se eu tentar representar um número menor, terei um erro de *underflow*. Hoje em dia, isso não é um grande problema, a maioria dos computadores é capaz de armazenar números muito grandes e muito pequenos, suficientes para os problemas com os quais vamos trabalhar
 2. *Gap*: Quando tentamos representar números reais, há um problema, porque entre dois números reais, existem infinitos outros números reais, o que nos leva ao problema do *gap*, porque, se o conjunto de números que o computador pode representar é finito, podemos contá-los, e se podemos contá-los, podemos obter uma infinidade de outros números reais entre eles. O problema do *gap* não é realmente um *PROBLEMA*, mas quando estamos criando algoritmos, queremos que eles sejam o mais precisos possível, porque um algoritmo instável pode nos levar a grandes erros de arredondamento
 
 == Conjunto de Ponto Flutuante
@@ -1501,7 +1506,7 @@ Agora que entendemos essa definição de conjunto de ponto flutuante, vamos ver 
   Onde $t$, $e$ e $beta$ significam a mesma coisa com as mesmas restrições da definição anterior
 ]
 
-Qual é a diferença e por que o livro define assim? Há apenas uma grande diferença aqui: Por que ele está definindo a *mantissa* como $m/(beta^t)$? Lembre-se de quando provamos que, se escrevemos $x$ na base $beta$ e multiplicamos $x$ por $beta^e$, a vírgula move $e$ dígitos para a direita? O mesmo se aplica se $e < 0$, mas a vírgula vai para a esquerda, e por que estou dizendo isso? Porque, o que o livro não nos diz, é que escrevemos $m$ *NA BASE $beta$*, e essa divisão por $beta^t$ faz com que obtenhamos apenas os primeiros $t$ dígitos do número, significando que obtemos apenas os dígitos que desejamos, SÓ ISSO (Sim, o livro explica isso mal)
+Qual é a diferença e por que o livro define assim? Há apenas uma grande diferença aqui: Por que ele está definindo a *mantissa* como $m/(beta^t)$? Lembre-se de quando provamos que, se escrevemos $x$ na base $beta$ e multiplicamos $x$ por $beta^e$, a vírgula move $e$ dígitos para a direita? O mesmo se aplica se $e < 0$, mas a vírgula vai para a esquerda, e por que estou dizendo isso? Porque o que o livro não nos diz é que escrevemos $m$ *NA BASE $beta$*, e essa divisão por $beta^t$ faz com que obtenhamos apenas os primeiros $t$ dígitos do número, significando que obtemos apenas os dígitos que desejamos, SÓ ISSO (Sim, o livro explica isso mal)
 
 == Números não em $F$
 Quando tentamos representar um número que não está em $F$, o computador pode fazer 2 coisas:
@@ -1549,7 +1554,7 @@ Isso significa que, se somarmos 1 com um número menor que $epsilon_("machine")$
   $
     alpha = x + beta^(1-t)
   $
-  Isso significa que $alpha$ (o próximo número representável), é $x + bold(beta^(1-t))$, ou seja, a distância entre eles
+  Isso significa que $alpha$ (o próximo número representável) é $x + bold(beta^(1-t))$, ou seja, a distância entre eles
 ]
 
 Agora podemos visualizá-lo como uma linha, onde temos os números representáveis e, se tentarmos representar um número que está no intervalo entre eles, o computador o arredondará com base em $epsilon_("machine")$
@@ -1579,7 +1584,7 @@ O que isso significa? Significa que, sempre que arredondamos um número real par
 Precisamos fazer operações com números, certo? Mas temos o mesmo problema, os computadores precisam arredondar porque não conseguem entender todos os números em um intervalo, então como podemos tornar as operações o mais precisas possível? Construímos um computador baseado neste princípio (alguns computadores podem ter mais princípios em seu núcleo, então algumas operações podem ser ainda mais precisas, mas vamos focar apenas neste):
 
 #definition("Axioma Fundamental da Aritmética de Ponto Flutuante")[
-  Dado que $+$, $-$, $times$ e $div$ representam operações em $RR$, considere $plus.o$, $minus.o$, $times.o$ e $div.o$ sendo operações em $F$. Seja $ast.o$ definir qualquer uma das operações anteriores em $F$, então definimos um computador que realiza a operação $x ast.o y$ como
+  Dado que $+$, $-$, $times$ e $div$ representam operações em $RR$, considere $plus.o$, $minus.o$, $times.o$ e $div.o$ sendo operações em $F$. Seja $ast.o$ qualquer uma das operações anteriores em $F$, então definimos um computador que realiza a operação $x ast.o y$ como
   $
     x ast.o y = "fl"(x ast y) = (x ast y)
   $
@@ -1608,7 +1613,8 @@ Isso implica que, para alguns computadores, $epsilon_"machine"$ pode ser ainda m
 
 #pagebreak()
 
-Quando falamos de *estabilidade*, estamos tentando verificar se um algoritmo tem fidelidade no computador! Isso significa, se os arredondamentos que o computador faz nas entradas e saídas não mudarão o resultado para algo muito diferente do original. Mas primeiro, precisamos definir matematicamente o que é um algoritmo!
+== Introdução
+Quando falamos de *estabilidade*, estamos tentando verificar se um algoritmo tem fidelidade no computador! Isso significa que queremos que os arredondamentos que o computador faz nas entradas e nas saídas não mudem o resultado para algo muito diferente do original. Mas primeiro, precisamos definir matematicamente o que é um algoritmo!
 
 #definition[
   Seja um problema $f: X -> Y$ e um computador com sistema de ponto flutuante que satisfaz @fundamental_axiom_of_floating_point_arithmetic fixado. O algoritmo de $f$, $accent(f, ~): X->F^n subset Y$, é uma função que representa uma série de passos e suas implementações no computador dado com o objetivo de resolver o problema $f$
@@ -1627,9 +1633,9 @@ Vamos fazer uma definição para um algoritmo *estável* também! Primeiro, vamo
   $
 ]
 
-O QUÊ? O QUE DIABOS $O(epsilon_"machine")$ SIGNIFICA??? Calma, calma, farei uma definição formal mais tarde, por agora, você pode entender que um algoritmo é preciso se o erro entre a saída do algoritmo e a saída original não ultrapassa $epsilon_"machine"$
+O QUÊ? O QUE DIABOS $O(epsilon_"machine")$ SIGNIFICA??? Calma, calma, farei uma definição formal mais tarde. Por agora, você pode entender que um algoritmo é preciso se o erro entre a saída do algoritmo e a saída original não ultrapassa $epsilon_"machine"$
 
-Em algoritmos mal-condicionados, a igualdade mostrada na definição é muito ambiciosa, porque erros de arredondamento são inevitáveis, nesse tipo de algoritmos, esse arredondamento pode causar grandes erros, ultrapassando os erros desejados que queríamos
+Em problemas mal-condicionados, a igualdade mostrada na definição é muito ambiciosa, porque erros de arredondamento são inevitáveis, nesse tipo de algoritmos, esse arredondamento pode causar grandes erros, ultrapassando os erros desejados que queríamos
 
 Agora podemos definir um algoritmo *estável*
 
@@ -1645,7 +1651,7 @@ Agora podemos definir um algoritmo *estável*
 
 Espere, o quê? O que essa definição significa?
 
-Significa que, todos os dados semelhantes aos meus dados originais passados para o meu algoritmo retornarão saídas muito semelhantes às soluções corretas (isso é mostrado com $epsilon_"machine"$, ou seja, a diferença entre as soluções dadas pelo algoritmo e as soluções reais não ultrapassará $epsilon_"machine"$)
+Significa que todos os dados semelhantes aos meus dados originais passados para o meu algoritmo retornarão saídas muito semelhantes às soluções corretas (isso é mostrado com $epsilon_"machine"$, ou seja, a diferença entre as soluções dadas pelo algoritmo e as soluções reais não ultrapassará um múltiplo de $epsilon_"machine"$)
 
 Existe outro tipo de *estabilidade*, muito poderoso:
 
@@ -1656,20 +1662,20 @@ Existe outro tipo de *estabilidade*, muito poderoso:
   $
 ]
 
-Isso significa que, se eu passar os dados para o algoritmo, posso encontrar uma perturbação muito pequena $accent(x, ~)$ tal que a solução do problema se eu passar essa perturbação é a *mesma* que se eu passar os dados originais para o algoritmo!
+Isso significa que, se eu passar os dados para o algoritmo, posso encontrar uma perturbação muito pequena $accent(x, ~)$ da entrada tal que a solução do problema quando eu passo essa perturbação da entrada pro algoritmo é a *mesma* que quando eu passo a entrada original.
 
 #example[
-  Dado o dado $x in CC$, verifique se o algoritmo $x plus.o x$ para calcular o problema de somar dois números iguais (solução é $2 x$) é estável retroativamente:
+  Dado o $x in CC$, verifique se o algoritmo $x plus.o x$ para resolver o problema de somar dois números iguais (solução é $2 x$) é estável retroativamente:
 
   Temos que
   $
-    f(x) = x + x e accent(f, ~)(x) = x plus.o x
+    f(x) = x + x "e" accent(f, ~)(x) = x plus.o x
   $
   Isso significa
   $
     accent(f, ~)(x) = (2 x)(1+epsilon)
   $
-  Vamos verificar se esse algoritmo é *estável*. Primeiro, defina $accent(x, ~) = x(1+epsilon)$, sabemos que $epsilon = O(epsilon_"machine")$, vamos verificar se o erro relativo entre $x$ e $accent(x, ~)$ é $O(epsilon_"machine")$:
+  Vamos verificar se esse algoritmo é *estável*. Primeiro, defina $accent(x, ~) = x(1+epsilon)$. Sabemos que $epsilon = O(epsilon_"machine")$, vamos verificar se o erro relativo entre $x$ e $accent(x, ~)$ é $O(epsilon_"machine")$:
   $
     (||accent(x, ~) - x||)/(||x||) = (||x(1+epsilon) - x||)/(||x||) = (||x(1+epsilon - 1)||)/(||x||) = |epsilon| = O(epsilon_"machine")
   $
@@ -1703,7 +1709,7 @@ Vou escrever a definição aqui e explicar o que significa logo depois
 
 O que isso significa? Significa que, se escrevemos $phi(t) = O(psi(t))$, e sabemos para onde $t$ está indo, existe $C > 0$ tal que os valores de $phi(t)$ nunca serão maiores que $C psi(t)$. Na maioria das vezes, eu nem me importo com o que é $C$, só me importo com sua existência!
 
-Falando sobre como estamos tratando $epsilon_"machine"$, o limite implícito aqui é $epsilon_"machine" -> 0$, e escrever que $phi(t) = O(epsilon_"machine")$ significa que temos uma constante que limita o erro a uma quantidade de $epsilon_"machine"$, ou seja, o erro nunca será maior que, por exemplo, $3$ vezes $epsilon_"machine"$, $2$ e meio vezes $epsilon_"machine"$.
+Falando sobre como estamos tratando $epsilon_"machine"$, o limite implícito aqui é $epsilon_"machine" -> 0$, e escrever que $phi(t) = O(epsilon_"machine")$ significa que temos uma constante que limita o erro a uma quantidade de $epsilon_"machine"$, ou seja, o erro nunca será maior que, por exemplo, $3$ vezes $epsilon_"machine"$ ou $2$ vezes e meia $epsilon_"machine"$.
 
 Podemos fazer uma definição formal mais forte (mas mais confusa) para a notação $O$
 

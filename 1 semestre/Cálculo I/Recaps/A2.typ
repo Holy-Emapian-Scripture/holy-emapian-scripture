@@ -722,7 +722,7 @@ Com essa manipulação, conseguimos o seguinte sistema de equações
 $
   cases(
     2 A + B + 2 C = 1,
-    3 A + 2 B - C = 2,
+    3 A + 2 B - C = -2,
     - 2A = -1
   )
 $

@@ -81,7 +81,7 @@
 
 #align(horizon + center)[
   #text(17pt)[
-    Algebra Linear Numérica
+    Álgebra Linear Numérica
   ]
   
   #text(14pt)[
@@ -111,10 +111,10 @@
   stroke: 1.5pt + rgb(117, 6, 21),
   radius: 5pt
 )[
-  *Nota*: Os *computadores ideais* que mencionaremos, são computadores nos quais o _axioma fundamental da aritmética de ponto flutuante_ é satisfeito. Convidamos o leitor a ler sobre isso no resumo anterior (A1), especificamente na *lecture 13*
+  *Nota*: Os *computadores ideais* que mencionaremos são computadores nos quais o _axioma fundamental da aritmética de ponto flutuante_ é satisfeito. Convidamos o leitor a ler sobre isso no resumo anterior (A1), especificamente na *lecture 13*
 ]
 
-Esse é um resumo feito por João Pedro Jerônimo (Ciência de Dados) e Arthur Rabello (Matemática Aplicada) com objetivo de traduzir os hieróglifos contidos no livro de #underline[#link("https://www.stat.uchicago.edu/~lekheng/courses/309/books/Trefethen-Bau.pdf")[Álgebra Linear Numérica do Trefthen e do Bau]]
+Esse é um resumo feito por João Pedro Jerônimo (Ciência de Dados) e Arthur Rabello (Matemática Aplicada) com o objetivo de traduzir os hieróglifos contidos no livro de #underline[#link("https://www.stat.uchicago.edu/~lekheng/courses/309/books/Trefethen-Bau.pdf")[Álgebra Linear Numérica do Trefethen e do Bau]]
 
 #pagebreak()
 
@@ -128,7 +128,7 @@ Nesse capítulo, a gente tem uma visão mais aprofundada da análise de *erro re
 
 == O Experimento
 <section_householder_stability_experiment>
-O livro nos mostra um experimento no matlab para demonstrar a estabilidade em ação e alguns conceitos importantes, irei fazer o mesmo experimento, porém, utilizarei código em python e mostrarei meus resultados aqui.
+O livro nos mostra um experimento no MATLAB para demonstrar a estabilidade em ação e alguns conceitos importantes. Irei fazer o mesmo experimento, porém, utilizarei código em Python e mostrarei meus resultados aqui.
 
 Primeiro de tudo, mostraremos na prática que o algoritmo de *Householder* é *backwards stable*. Vamos criar uma matriz $A$ com a fatoração $Q R$ conhecida, então vamos gerar as matrizes $Q$ e $R$. Aqui, temos que $epsilon_"machine" = 2.220446049250313 times 10^(-16)$:
 
@@ -145,7 +145,7 @@ Primeiro de tudo, mostraremos na prática que o algoritmo de *Householder* é *b
   Q_2, R_2 = householder_qr(A)
 ```<hh-comparison>
 
-Sabemos que, por conta de erros de aproximação, a matriz $A$ que temos no código não é *exatamente* igual a que obteríamos se tivéssemos fazendo $Q_1 R_1$ na mão, mas é preciso o suficiente. Podemos ver aqui que elas são diferentes:
+Sabemos que, por conta de erros de aproximação, a matriz $A$ que temos no código não é *exatamente* igual à que obteríamos se estivéssemos fazendo $Q_1 R_1$ na mão, mas é precisa o suficiente. Podemos ver aqui que elas são diferentes:
 
 #grid(
   columns: (60%, 40%),
@@ -175,7 +175,7 @@ Sabemos que, por conta de erros de aproximação, a matriz $A$ que temos no cód
   ]
 )
 
-Perceba que é um erro muito grande, não é tão próximo de $0$ quanto eu gostaria, se eu printasse as matrizes $Q_2$ e $R_2$ eu veria que, as entradas que deveriam ser $0$, tem erro de magnitude $approx 10^(17)$. Bem, se ambas tem um erro tão grande, então o resultado da multiplicação delas em comparação com $A$ também vai ser grande, correto? 
+Perceba que é um erro muito grande, não é tão próximo de $0$ quanto eu gostaria. Se eu printasse as matrizes $Q_2$ e $R_2$ eu veria que as entradas que deveriam ser $0$ têm erro de magnitude $approx 10^(17)$. Bem, se ambas têm um erro tão grande, então o resultado da multiplicação delas em comparação com $A$ também vai ser grande, correto? 
 
 #grid(
   columns: (60%, 40%),
@@ -203,7 +203,7 @@ Perceba que é um erro muito grande, não é tão próximo de $0$ quanto eu gost
   ]
 )
 
-Veja que, mesmo minhas matrizes $Q_2$ e $R_2$ tendo erros bem grandes com relação às matrizes $Q_1$ e $R_2$, conseguimos uma aproximação de $A$ bem precisa com ambas. Vamos agora dar um destaque nessa acurácia de $Q_2 R_2$:
+Veja que, mesmo minhas matrizes $Q_2$ e $R_2$ tendo erros bem grandes com relação às matrizes $Q_1$ e $R_2$, conseguimos uma aproximação de $A$ bem precisa com ambas. Vamos agora dar destaque a essa acurácia de $Q_2 R_2$:
 
 #grid(
   columns: (60%, 40%),
@@ -234,7 +234,7 @@ Veja que, mesmo minhas matrizes $Q_2$ e $R_2$ tendo erros bem grandes com relaç
   ]
 )
 
-Perceba o quão grande é esse erro, é *enorme*, então: $Q_2$ não é melhor que $Q_3$, $R_2$ não é melhor que $R_3$, mas $Q_2R_2$ é muito mais preciso do que $Q_3R_3$
+Perceba o quão grande é esse erro, é *enorme*. Então: $Q_2$ não é melhor que $Q_3$, $R_2$ não é melhor que $R_3$, mas $Q_2R_2$ é muito mais preciso do que $Q_3R_3$
 
 == Teorema
 <section_householder_stability_theorem>
@@ -244,20 +244,20 @@ $
 $
 com $||delta A|| \/ ||A|| = O(epsilon_"machine")$. Ou seja, calcular a $Q R$ de $A$ pelo algoritmo é o mesmo que calcular a $Q R$ de $A + delta A$ da forma matemática. Mas aqui temos uns adendos.
 
-A matriz $accent(R, ~)$ é como imaginamos, a matriz triangular superior obtida pelo algoritmo, onde as entradas abaixo de 0 podem não ser exatamente 0, mas *muito próximas*.
+A matriz $accent(R, ~)$ é como imaginamos, a matriz triangular superior obtida pelo algoritmo, onde as entradas abaixo da diagonal podem não ser exatamente $0$, mas *muito próximas*.
 
 Porém, $accent(Q, ~)$ *não é aproximadamente* ortogonal, ela é *perfeitamente* ortogonal, mas por quê? Pois no algoritmo de Householder, não calculamos essa matriz diretamente, ela fica "_implícita_" nos cálculos, logo, podemos assumir que ela é perfeitamente ortogonal, já que o computador não a calcula, ou seja, não há erros de arredondamento. Vale lembrar também que $accent(Q, ~)$ é definido por:
 $
   accent(Q, ~) = accent(Q, ~)_1accent(Q, ~)_2...accent(Q, ~)_n
 $
-De forma que $accent(Q, ~)$ é perfeitamente unitária e cada matriz $accent(Q, ~)_j$ é definida como o refletor de householder no vetor de floating point $accent(v_k, ~)$ (Olha a página 73 do livro pra você relembrar direitinho o que é esse vetor $accent(v_k, ~)$ no algoritmo). Lembrando que $accent(Q, ~)$ é perfeitamente ortogonal, já que eu não calculo ela no computador diretamente, se eu o fizesse, então ela não seria perfeitamente ortogonal, teriam pequenos erros.
+De forma que $accent(Q, ~)$ é perfeitamente unitária e cada matriz $accent(Q, ~)_j$ é definida como o refletor de Householder no vetor de floating point $accent(v_k, ~)$ (Olha a página 73 do livro pra você relembrar direitinho o que é esse vetor $accent(v_k, ~)$ no algoritmo). Lembrando que $accent(Q, ~)$ é perfeitamente ortogonal, já que eu não calculo ela no computador diretamente, se eu o fizesse, então ela não seria perfeitamente ortogonal, haveria pequenos erros.
 
 #theorem("Householder's Backwards Stability")[
-  Deixe que a fatoração QR de $A in CC^(m times n)$ seja dada por $A = Q R$ e seja computada pelo algoritmo de *Householder*, o resultado dessa computação são as matrizes $accent(Q, ~)$ e $accent(R, ~)$ definidas anterioremente. Então temos:
+  Deixe que a fatoração QR de $A in CC^(m times n)$ seja dada por $A = Q R$ e seja computada pelo algoritmo de *Householder*, o resultado dessa computação são as matrizes $accent(Q, ~)$ e $accent(R, ~)$ definidas anteriormente. Então temos:
   $
     accent(Q, ~) accent(R, ~) = A + delta A
   $
-  Tal que:
+  tal que:
   $
     (||delta A||)/(||A||) = O(epsilon_"machine")
   $
@@ -266,7 +266,7 @@ De forma que $accent(Q, ~)$ é perfeitamente unitária e cada matriz $accent(Q, 
 
 == Algoritmo para resolver $A x = b$
 <section_householder_stability_solve>
-Vimos que o algoritmo de householder é backwards stable, show! Porém, sabemos que não costumamos fazer essas fatorações só por fazer né, a gente faz pra resolver um sistema $A x = b$, ou outros tipos de problemas. Certo, mas, se fizermos um algoritmo que resolve $A x = b$ usando a fatoração QR obtida com householder, a gente precisa que $Q$ e $R$ sejam precisos? Ou só precisamos que $Q R$ seja preciso? O bom é que precisamos apenas que $Q R$ seja precisa! Vamos mostrar isso para a resolução de sistemas $m times m$ não singulares.
+Vimos que o algoritmo de Householder é backwards stable, show! Porém, sabemos que não costumamos fazer essas fatorações só por fazer né, a gente faz pra resolver um sistema $A x = b$, ou outros tipos de problemas. Certo, mas, se fizermos um algoritmo que resolve $A x = b$ usando a fatoração QR obtida com Householder, a gente precisa que $Q$ e $R$ sejam precisas? Ou só precisamos que $Q R$ seja precisa? O bom é que precisamos apenas que $Q R$ seja precisa! Vamos mostrar isso para a resolução de sistemas $m times m$ não singulares.
 
 #figure(
   kind: "algorithm",
@@ -282,7 +282,7 @@ Vimos que o algoritmo de householder é backwards stable, show! Porém, sabemos 
   ]
 )<solve-Axb-hh>
 
-Esse algoritmo é *backwards stable*, e é bem passo-a-passo já que cada passo dentro do algoritmo é *backwards stable*.
+Esse algoritmo é *backwards stable*, e é bem passo a passo já que cada passo dentro do algoritmo é *backwards stable*.
 
 #theorem[
   O @solve-Axb-hh para solucionar $A x = b$ é *backwards stable*, satisfazendo
@@ -310,7 +310,7 @@ Esse algoritmo é *backwards stable*, e é bem passo-a-passo já que cada passo 
    $
    satisfazendo $(||delta R||)/(||accent(R, ~)||) = O(epsilon_"machine")$
 
-   Agora podemos ir pro algoritmo em si, temos um problema $f(A): "Resolver" A x = b$, daí usamos $accent(f, ~)(A): "Usando householder, resolve" A x = b$. Então, se o algoritmo nos dá as matrizes perturbadas que citei anteriormente ($Q + delta Q$ e $R + delta R$), ao substituir isso por $A$, eu tenho que ter um resultado $A + Delta A$ com $(||Delta A||)/(||A||) = O(epsilon_"machine")$, vamos ver:
+   Agora podemos ir pro algoritmo em si, temos um problema $f(A): "Resolver" A x = b$, daí usamos $accent(f, ~)(A): "Usando Householder, resolve" A x = b$. Então, se o algoritmo nos dá as matrizes perturbadas que citei anteriormente ($Q + delta Q$ e $R + delta R$), ao substituir isso por $A$, eu tenho que ter um resultado $A + Delta A$ com $(||Delta A||)/(||A||) = O(epsilon_"machine")$, vamos ver:
    $
     b = (accent(Q, ~) + delta Q)(accent(R, ~) + delta R)accent(x, ~)
    $
@@ -323,7 +323,7 @@ Esse algoritmo é *backwards stable*, e é bem passo-a-passo já que cada passo 
 
    Como $Delta A$ é a soma de 4 termos, temos que mostrar que cada um desses termos é pequeno com relação a $A$ (Ou seja, mostrar que $(||X||)/(||A||) = O(epsilon_"machine")$ onde $X$ é um dos 4 termos de $Delta A$).
 
-   - $delta A$: Pela própria definição que o algoritmo de householder é backwards stable nós sabemos que $delta A$ satisfaz a condição de $O(epsilon_"machine")$
+   - $delta A$: Pela própria definição de que o algoritmo de Householder é backwards stable, nós sabemos que $delta A$ satisfaz a condição de $O(epsilon_"machine")$
    - $(delta Q) accent(R, ~)$:
    $
     (||(delta Q) accent(R, ~)||)/(||A||) <= ||(delta Q)|| (||accent(R, ~)||)/(||A||)
@@ -348,7 +348,7 @@ Esse algoritmo é *backwards stable*, e é bem passo-a-passo já que cada passo 
    $
     (||(delta Q) (delta R)||)/(||A||) <= ||delta Q|| (||delta R||) / (||A||) = O(epsilon_"machine"^2)
    $
-   Ou seja, todos os termos de $Delta A$ são da ordem $O(epsilon_"machine")$, ou seja, provamos que resolver $A x = b$ usando householder é um algoritmo *backwards stable*. Se a gente junta alguns teoremas e temos que:
+   Ou seja, todos os termos de $Delta A$ são da ordem $O(epsilon_"machine")$, ou seja, provamos que resolver $A x = b$ usando Householder é um algoritmo *backwards stable*. Se a gente junta alguns teoremas temos que:
    
    #theorem[
      A solução $accent(x, ~)$ computada pelo algoritmo satisfaz:
@@ -393,7 +393,7 @@ E é aquele esquema, a gente vai resolvendo de baixo para cima, o que resulta ne
 == Teorema da Estabilidade Retroativa (Backward Stability)
 A gente viu no último tópico (Estabilidade de Householder) que a *back substitution* era um dos passos para chegar no resultado final, porém, nós apenas assumimos que ela era *backward stable*, mas a gente *não* provou isso! Porém, antes de provarmos isso, vamos estabelecer que as subtrações serão feitas da esquerda para a direita (Sim, isso pode influenciar). Mas, como o livro não explica muito bem o porquê de isso influenciar, vou dar uma breve explicação e exemplificação:
 
-Quando realizamos uma sequência de subtrações pela *direita*, caso os números sejam muito próximos, pode ocorrer o chamado *cancelamento catastrófico*, que é a perca de muitos dígitos significativos, veja um exemplo:
+Quando realizamos uma sequência de subtrações pela *direita*, caso os números sejam muito próximos, pode ocorrer o chamado *cancelamento catastrófico*, que é a perda de muitos dígitos significativos, veja um exemplo:
 
 #grid(
   columns: (50%, 45%),
@@ -484,7 +484,7 @@ Voltando ao algoritmo de *back substitution*, temos o seguinte teorema:
       accent(x_1, ~) = b_1 / (r_11 (1+epsilon_1^')) <=> accent(x_1, ~) = b_1 / (r_11 (1 - epsilon_1/(1+epsilon_1))) <=> accent(x_1, ~) = b_1 / (r_11 (1 + epsilon_1 - epsilon_1)/(1+epsilon_1)) \
       <=> accent(x_1, ~) = b_1 / (r_11 1/(1+epsilon_1)) <=> accent(x_1, ~) = b_1 / r_11 (1+epsilon_1)
     $
-    Se fizermos a expansão de taylor de $epsilon_1^'$, conseguimos ver:
+    Se fizermos a expansão de Taylor de $epsilon_1^'$, conseguimos ver:
     $
       -epsilon_1/(1+epsilon_1) = -epsilon_1 + epsilon_1^2 - epsilon_1^3 + epsilon_1^4 - ...
     $
@@ -492,7 +492,7 @@ Voltando ao algoritmo de *back substitution*, temos o seguinte teorema:
     $
       (r_11 + delta r_11)accent(x_1, ~)=b_1
     $
-    Com
+    com
     $
       (||delta r_11||)/(||r_11||) <= epsilon_"machine" + O(epsilon_"machine"^2)
     $
@@ -505,13 +505,13 @@ Voltando ao algoritmo de *back substitution*, temos o seguinte teorema:
     $
       accent(x_1, ~) = ((b_1 - accent(x_2, ~) r_12 (1+epsilon_2))(1+epsilon_3)) / r_22 (1+epsilon_4)
     $
-    Aqui eu não iniciei os epsilons em $epsilon_1$ porque eu estou tomando intrínseco que esse $epsilon_1$ ta no $accent(x_2, ~)$ que a gente computa antes de computar o $accent(x_1, ~)$ (A gente computa igual o caso $1 times 1$)
+    Aqui eu não iniciei os epsilons em $epsilon_1$ porque eu estou tomando intrínseco que esse $epsilon_1$ ta no $accent(x_2, ~)$ que a gente computa antes de computar o $accent(x_1, ~)$ (A gente computa igual ao caso $1 times 1$)
 
     Podemos definir $epsilon_3^' = -epsilon_3/(1+epsilon_3)$ e $epsilon_4^' = - epsilon_4/(1+epsilon_4)$, assim, podemos reescrever:
     $
       accent(x_1, ~) = (b_1 - accent(x_2, ~) r_12 (1+epsilon_2))/(r_22 (1+epsilon_3^')(1+epsilon_4^'))
     $
-    (Mesmo racicocínio que usamos no caso $1 times 1$). A gente viu em alguns exercícios da lista que $(1+O(epsilon_"machine"))(1+O(epsilon_"machine")) = 1 + O(epsilon_"machine")$, com isso em mente, podemos reescrever a equação como
+    (Mesmo raciocínio que usamos no caso $1 times 1$). A gente viu em alguns exercícios da lista que $(1+O(epsilon_"machine"))(1+O(epsilon_"machine")) = 1 + O(epsilon_"machine")$, com isso em mente, podemos reescrever a equação como
     $
       accent(x_1, ~) = (b_1 - accent(x_2, ~) r_12 (1+epsilon_2))/(r_22 (1+2epsilon_5^'))
     $
@@ -530,12 +530,12 @@ Voltando ao algoritmo de *back substitution*, temos o seguinte teorema:
     $
       (R + delta R)accent(x_1, ~) = b_1
     $
-    De forma que
+    de forma que
     $
       delta R = mat(2|epsilon_5|, |epsilon_2|; ,|epsilon_1|)
     $
 
-  - *A Indução*: Suponha que, no ($j-1$)-ésimo passo do algoritmo, eu sei que o $accent(x, ~)_(j-1)$ é gerado com um algoritmo backward stable. Nós já mostramos, pelos casos bases, que os primeiros dois passos são backward stable.
+  - *A Indução*: Suponha que, no ($j-1$)-ésimo passo do algoritmo, eu saiba que o $accent(x, ~)_(j-1)$ é gerado com um algoritmo backward stable. Nós já mostramos, pelos casos-base, que os primeiros dois passos são backward stable.
     Vamos relembrar o @back-substitution para $m$ colunas:
     $
     accent(x, ~)_j = (b_j minus.o sum^m_(k=j+1)x_k times.o r_(j k)) div.o r_(j j)
@@ -570,7 +570,7 @@ Voltando ao algoritmo de *back substitution*, temos o seguinte teorema:
   stroke: 1.5pt + rgb(202, 53, 0),
   radius: 5pt
 )[
-  *Nota*: Nessa lecture, quando escrevemos $||dot||$, estamos nos referindo a norma 2, *não a qualquer norma*, logo, $||dot|| = ||dot||_2$
+  *Nota*: Nessa lecture, quando escrevemos $||dot||$, estamos nos referindo à norma 2, *não a qualquer norma*, logo, $||dot|| = ||dot||_2$
 ]
 
 
@@ -592,21 +592,21 @@ Antes de estabelecer de fato o teorema, vamos relembrar alguns fatores-chave aqu
 
 #image("images/Projection_Min_Squared.jpg")
 
-Vamos relembrar algumas coisas que já vimos antes e algumas novas. Primeiro é lembrar que, como $A$ não é quadrada, definimos seu número de condicionamento como
+Vamos relembrar algumas coisas que já vimos antes e algumas novas. Primeiro é lembrar que, como $A$ não é quadrada, definimos seu número de condição como
 $
   kappa(A) = ||A|| ||A^+|| = ||A|| ||(herm(A)A)^(-1)herm(A)||
 $
-Não está explicito na imagem, mas podemos, também, definir o ângulo $theta$ entre $b$ e $y$
+Não está explícito na imagem, mas podemos, também, definir o ângulo $theta$ entre $b$ e $y$
 $
   theta = arccos((||y||)/(||b||))
 $
-(A gente define assim pois $b$ é a hipotenusa do triangulo retângulo formado por $b$ e $y - b$)
+(A gente define assim pois $b$ é a hipotenusa do triângulo retângulo formado por $b$ e $y - b$)
 
 E a segunda medida é $eta$, que representa por quanto $y$ não atinge seu valor máximo
 $
   eta = (||A|| ||x||)/(||y||) = (||A|| ||x||)/(||A x||)
 $
-Show! E esses parâmetros tem esses domínios:
+Show! E esses parâmetros têm esses domínios:
 $
   kappa(A) in [1, infinity]"        "theta in [0, pi/2]"      "eta in [1, kappa(A)]
 $
@@ -627,10 +627,10 @@ $
     ),
     caption: [Sensibilidade de $x$ e $y$ com relação a perturbações em $A$ e $b$]
   )
-  Vale dizer também que a primeira linha são igualdades exatas, enquanto a linha de baixo são arredondamentos para cima
+  Vale dizer também que a primeira linha traz igualdades exatas, enquanto a de baixo traz valores arredondados para cima
 ]<conditioning-min-squared-problems>
 #proof[
-  Antes de provar para cada tipo de perturbação, temos em mente que estamos trabalhando com a norma-2, correto? Então nós vamos reescrever $A$ para ter uma análise mais fácil. Seja $A = U Sigma herm(V)$ a decomposição S.V.D de $A$, sabemos que $||A||_2 = ||Sigma||_2$ (As matrizes unitárias não afetam a norma), então podemos, sem perca da generalidade, lidar diretamente com $Sigma$, então podemos assumir que $A = Sigma$ (Não literalmente, mas como vamos ficar analisando as normas, isso vai nos facilitar bastante)
+  Antes de provar para cada tipo de perturbação, temos em mente que estamos trabalhando com a norma-2, correto? Então nós vamos reescrever $A$ para ter uma análise mais fácil. Seja $A = U Sigma herm(V)$ a decomposição S.V.D de $A$, sabemos que $||A||_2 = ||Sigma||_2$ (As matrizes unitárias não afetam a norma), então podemos, sem perda de generalidade, lidar diretamente com $Sigma$, então podemos assumir que $A = Sigma$ (Não literalmente, mas como vamos ficar analisando as normas, isso vai nos facilitar bastante)
   $
     A = mat(sigma_1;,sigma_2;,,dots.down;,,,sigma_n;,;,) = mat(A_1;0)
   $
@@ -647,13 +647,13 @@ $
     $
       (||P||)/(||y||\/||b||) = 1/(cos theta)
     $
-    O que até que faz sentido na intuição. Se fazemos com que $b$ fique muito próximo a um ângulo de $90 degree$ com $C(A)$, na hora que formos projetar, a projeção será minúscula, o que pode acarretar erros numéricos dependendo da precisão usada pelo computador
+    O que até que faz sentido na intuição. Se fazemos com que $b$ fique muito próximo a um ângulo de $90 degree$ com $C(A)$, na hora em que formos projetar, a projeção será minúscula, o que pode acarretar erros numéricos dependendo da precisão usada pelo computador
   - *Sensibilidade de x com perturbações em $b$*: Também tem uma relação bem direta pela equação @min-squares-equations: $x = A^+b$. Assim, temos o mesmo de antes:
     $
       (||A^+||)/(||x||\/||b||) = ||A^+||(||b||)/(||y||) (||y||)/(||x||) = ||A^+|| (1)/(cos theta) (||A||)/eta = kappa(A)/(eta cos theta)
     $
 
-  Antes de continuar o resto da demonstração, temos que entender um pouco como as perturbações em $A$ podem afetar $C(A)$, porém, isso é um problema não-linear. Até daria pra fazer um monte de jacobiano algébrico, mas é melhor se manter numa pegada não muito formal e ter uma visão geométrica.
+  Antes de continuar com o resto da demonstração, temos que entender um pouco como as perturbações em $A$ podem afetar $C(A)$, porém, isso é um problema não-linear. Até daria pra fazer um monte de jacobiano algébrico, mas é melhor se manter numa pegada não muito formal e ter uma visão geométrica.
 
   Primeiro, quando perturbamos $A$, isso afeta o problema de mínimos quadrados de dois modos: 1 - As perturbações afetam como vetores em $CC^n$ ($A in CC^(m times n)$) são mapeados em $C(A)$. 2 - Elas alteram $C(A)$ em si. A gente pode imaginar as perturbações em $C(A)$ como pequenas inclinações que a gente faz, coisa bem pouquinha mesmo. Então fazemos a pergunta: Qual é o maior ângulo de inclinação $delta alpha$ (O quão inclinado eu deixei em comparação a como tava antes) que pode ser causado por uma pequena perturbação $delta A$? Aí a gente pode seguir do seguinte modo:
 
@@ -667,32 +667,32 @@ $
     caption: [Perturbação em $C(A)$. $v_1$ é o vetor que está na divisão entre o plano azul e o vermelho, $v_2$ é o vetor mais destacado no plano azul e $v_3$ é o vetor pontilhado],
   )<CA-perturbation>
   
-  Na @CA-perturbation, a gente consegue ver isso um pouco melhor. Nosso plano original é o *azul*, formado por $v_1$ e $v_2$, enquanto o plano *vermelho* é formado por $v_1$ e $v_3$, onde $v_3$ é o $v_2 + delta v_2$. Percebam que os planos tem uma abertura entre si, medimos aquela abertura por meio de $delta alpha$ que mostra a diferença de inclinação entre os dois planos. A segunda mostra mais explicitamente esse ângulo aplicado a outros dois planos diferentes, eu aumentei a diferença entre um e outro apenas para ilustrar melhor a visualização do ângulo, mas normalmente queremos trabalhar com ângulos minúsculos.
+  Na @CA-perturbation, a gente consegue ver isso um pouco melhor. Nosso plano original é o *azul*, formado por $v_1$ e $v_2$, enquanto o plano *vermelho* é formado por $v_1$ e $v_3$, onde $v_3$ é o $v_2 + delta v_2$. Percebam que os planos têm uma abertura entre si, medimos aquela abertura por meio de $delta alpha$ que mostra a diferença de inclinação entre os dois planos. A segunda mostra mais explicitamente esse ângulo aplicado a outros dois planos diferentes, eu aumentei a diferença entre um e outro apenas para ilustrar melhor a visualização do ângulo, mas normalmente queremos trabalhar com ângulos minúsculos.
 
   Quando a gente projeta uma n-esfera unitária em $C(A)$, temos uma hiperelipse. Pra mudar $C(A)$ da forma mais eficiente possível, pegamos um ponto $p = A v$ que está na hiperelipse ($||v|| = 1$) e cutucamos ela em uma direção $delta p$ ortogonal a $C(A)$. A perturbação que melhor faz isso é $delta A = (delta p)v^*$, que resulta em $(delta A)v = delta p => ||delta A|| = ||delta p||$. Essa perturbação é a melhor por conta da norma 2 de um produto externo:
   $
     A = u v^* => ||A x|| = ||u v^* x|| <= ||u||||v|||| x||
   $
-  Daí *para ter a igualdade*, basta pegar $x = v$. Agora a gente pode perceber que, se a gente quer a maior inclinação possível dado uma perturbação $||delta p||$ a gente tem q fazer com que $p$ fique perto da origem o máximo possível. Ou seja, queremos o menor $p$ possível com base na definição, que seria $p = sigma_n u_n$ onde $sigma_n$ é o menor valor valor singular de $A$ e $u_n$ a $n$-ésima coluna de $U$. Se tomarmos $A = Sigma$, $p$ é a última coluna de $A$, $v^* = e_n^* = (0, 0, ..., 1)$ e $delta A$ são perturbações na entrada de A. Essa perturbação inclina $C(A)$ pelo ângulo $delta A$ dado por $tan(delta alpha) = ||delta p||\/||sigma_n||$, temos então:
+  Daí *para ter a igualdade*, basta pegar $x = v$. Agora a gente pode perceber que, se a gente quer a maior inclinação possível dada uma perturbação $||delta p||$ a gente tem q fazer com que $p$ fique perto da origem o máximo possível. Ou seja, queremos o menor $p$ possível com base na definição, que seria $p = sigma_n u_n$ onde $sigma_n$ é o menor valor singular de $A$ e $u_n$ a $n$-ésima coluna de $U$. Se tomarmos $A = Sigma$, $p$ é a última coluna de $A$, $v^* = e_n^* = (0, 0, ..., 1)$ e $delta A$ são perturbações na entrada de A. Essa perturbação inclina $C(A)$ pelo ângulo $delta A$ dado por $tan(delta alpha) = ||delta p||\/||sigma_n||$, temos então:
   $
     delta alpha <= (||delta A||)/(sigma_n) = (||delta A||)/(||A||) kappa(A)
   $<tilting-angle-maximum>
   Agora sim podemos continuar a demonstração
-  - *Sensibilidade de $y$ com perturbações em $A$*: Podemos ver uma propriedades geométricas interessantes quando fixamos $b$ e mexemos $A$. Lembra que $y$ é a projeção *ortogonal* de $b$ em $C(A)$, ou seja, $y$ sempre é *ortogonal* a $y - b$.
+  - *Sensibilidade de $y$ com perturbações em $A$*: Podemos ver algumas propriedades geométricas interessantes quando fixamos $b$ e mexemos $A$. Lembra que $y$ é a projeção *ortogonal* de $b$ em $C(A)$, ou seja, $y$ sempre é *ortogonal* a $y - b$.
 
     #figure(
       image("images/Projection_Circle.png"),
       caption: [Círculo de projeção de $y$. O círculo maior representa a inclinação de $C(A)$ no plano $0 y b$ e o círculo menor é quando inclinamos $C(A)$ em uma direção ortogonal a ele]
     )<projection-circle>
 
-    Como eu posso rotacionar $C(A)$ em $360 degree$, eu posso visualizar todos os possíveis locais de $y$ estando nessa esfera. Quando eu inclino $C(A)$ por um ângulo $delta alpha$ no círculo maior, o meu ângulo $2theta$ vai ser alterado. Mais especificamente, vai ser alterado em $2 delta alpha$. Ou seja, a perturbação $delta y$ que eu vou obter ao inclinar $C(A)$ será a base de um triângulo isóceles.
+    Como eu posso rotacionar $C(A)$ em $360 degree$, eu posso visualizar todos os possíveis locais de $y$ estando nessa esfera. Quando eu inclino $C(A)$ por um ângulo $delta alpha$ no círculo maior, o meu ângulo $2theta$ vai ser alterado. Mais especificamente, vai ser alterado em $2 delta alpha$. Ou seja, a perturbação $delta y$ que eu vou obter ao inclinar $C(A)$ será a base de um triângulo isósceles.
 
     #figure(
       image("images/DeltaAlpha-Inclination.png"),
       caption: [$C(A)$ após rotação de $delta alpha$]
     )
 
-    Podemos ver que o raio da esfera é $||b||\/2$, ou seja, podemos chegar que:
+    Podemos ver que o raio da esfera é $||b||\/2$, ou seja, podemos concluir que:
     $
       ||delta y|| <= ||b|| sin(delta alpha) <= ||b||(delta alpha) <= ||b||(||delta A||)/(||A||) kappa(A)\
       
@@ -743,10 +743,10 @@ $
 
 #pagebreak()
 
-A gente viu quem tem um monte de jeito de se resolver os problemas de mínimos quadrados (Resumo 1). Com isso, a gente pode calcular e estimar a estabilidade dos algoritmos que já vimos.
+A gente viu que tem um monte de jeitos de se resolver os problemas de mínimos quadrados (Resumo 1). Com isso, a gente pode calcular e estimar a estabilidade dos algoritmos que já vimos.
 
 == Primeira Etapa
-Vamos fazer isso na prática. Vamos montar um cenário para a aplicação de cada um dos algoritmos. Vamos pegar $m$ pontos igualmente espaçados entre $0$ e $1$, montamos a #underline[#link("https://en.wikipedia.org/wiki/Vandermonde_matrix")[matriz de vandermonde]] desses pontos e aplicamos uma função que tentaremos prever com polinômios:
+Vamos fazer isso na prática. Vamos montar um cenário para a aplicação de cada um dos algoritmos. Vamos pegar $m$ pontos igualmente espaçados entre $0$ e $1$, montamos a #underline[#link("https://en.wikipedia.org/wiki/Vandermonde_matrix")[matriz de Vandermonde]] desses pontos e aplicamos uma função que tentaremos prever com polinômios:
 
 #codly(
   header: [*CÓDIGO*],
@@ -828,7 +828,7 @@ Temos um erro de grandeza $10^(9)$, porém, no Python, trabalhamos com precisão
   ]
 )
 
-Deu pra ver que da quase a mesma coisa do resultado anterior, ou seja, os erros da fatoração de $A$ são maiores que os de $Q$. Pode ser provado que essas duas variações são *backward stable*. O mesmo vale para uma terceira variação que utiliza do *pivotamento* de colunas (Não é discutido nem no livro, tampouco nesse resumo)
+Deu pra ver que dá quase a mesma coisa do resultado anterior, ou seja, os erros da fatoração de $A$ são maiores que os de $Q$. Pode ser provado que essas duas variações são *backward stable*. O mesmo vale para uma terceira variação que utiliza o *pivotamento* de colunas (Não é discutido nem no livro nem neste resumo)
 
 #theorem[
   Deixe um problema de mínimos quadrados em uma matriz de posto completo $A$ ser resolvida por fatoração *Householder* em um computador ideal. O algoritmo é *backward stable* tal que:
@@ -869,7 +869,7 @@ A gente também pode tentar resolver pelo método de Gram-Schmidt modificado, va
   ]
 )
 
-Meu amigo, esse erro é *terrível*. O resultado obtido é tenebroso de ruim. O livro comenta também de outro método que envolve fazer umas manipulações em $Q$, mas como o próprio diz que envolve trabalho extra, desnecessário e não deveria ser usado na prática, nem vou comentar sobre aqui.
+Meu amigo, esse erro é *terrível*. O resultado obtido é tenebroso de ruim. O livro comenta também sobre outro método que envolve fazer umas manipulações em $Q$, mas como o próprio livro diz que envolve trabalho extra, desnecessário e não deveria ser usado na prática, nem vou comentar sobre isso aqui.
 
 Mas a gente pode usar um método parecido com o que fizemos antes em unir $A$ e $b$ numa única matriz:
 
@@ -906,7 +906,7 @@ Mas a gente pode usar um método parecido com o que fizemos antes em unir $A$ e 
 Olha só! Já deu uma melhorada no algoritmo!
 
 #theorem[
-  Solucionar o problema de mínimos quadrados de uma matriz $A$ com posto completo utilizando o algoritmo de Gram-Schmidt (Fazendo de acordo como o código anterior mostra em que $Q^* b$ é implícito) é *backward stable*
+  Solucionar o problema de mínimos quadrados de uma matriz $A$ com posto completo utilizando o algoritmo de Gram-Schmidt (Fazendo de acordo com o que o código anterior mostra em que $Q^* b$ é implícito) é *backward stable*
 ]
 
 == Equações Normais
@@ -941,19 +941,19 @@ A gente pode resolver por equações normais, que é o passo inicial para todos 
 
 Meu amigo, esse erro é *TENEBROSO*, não chegou nem *PERTO* do resultado. Claramente as equações normais são um método *instável* de calcular mínimos quadrados. Vamos dar uma visualizada no porquê isso ocorre:
 
-Suponha que nós temos um algoritmo *backward stable* para o problema de mínimos quadrados com uma matriz $A$ de posto-completo que retorna uma solução $accent(x, ~)$ satisfazendo $||(A+delta A)accent(x, ~) - b|| = min$ para algum $delta A$ com $||delta A||\/||A|| = O(epsilon_"machine")$. Pelo teorema da acurácia de algoritmos backward stable (Resumo 1) e o @conditioning-min-squared-problems temos:
+Suponha que nós tenhamos um algoritmo *backward stable* para o problema de mínimos quadrados com uma matriz $A$ de posto completo que retorna uma solução $accent(x, ~)$ satisfazendo $||(A+delta A)accent(x, ~) - b|| = min$ para algum $delta A$ com $||delta A||\/||A|| = O(epsilon_"machine")$. Pelo teorema da acurácia de algoritmos backward stable (Resumo 1) e o @conditioning-min-squared-problems temos:
 $
   (||accent(x,~) - x||)/(||x||) = O((kappa + (kappa^2tan(theta))/eta)epsilon_"machine")
 $<normal-equation-algorithm-x-partialerence>
 
-Suponha que $A$ é mal-condicionada. Dependendo dos valores dos híperparâmetros, podem acontecer duas situações diferentes. Se $tan(theta)$ for de ordem $1$, então o lado direito da equação @normal-equation-algorithm-x-partialerence troca e fica $O(kappa^2 epsilon_"machine")$. Porém, se $tan(theta)$ é próximo de 0, ou $eta$ é próximo de $kappa$, então então a equação muda para $O(kappa epsilon_"machine")$ (Usa um teorema mais la pra frente, mas é engraçado ver como tudo tá muito interconectado). Porém, a matriz $A^*A$ tem número de condicionamento $kappa(A)^2$, então o máximo que podemos esperar do problema é $O(kappa^2 epsilon_"machine")$
+Suponha que $A$ seja mal-condicionada. Dependendo dos valores dos hiperparâmetros, podem acontecer duas situações diferentes. Se $tan(theta)$ for de ordem $1$, então o lado direito da equação @normal-equation-algorithm-x-partialerence troca e fica $O(kappa^2 epsilon_"machine")$. Porém, se $tan(theta)$ é próximo de 0, ou $eta$ é próximo de $kappa$, então a equação muda para $O(kappa epsilon_"machine")$ (Usa um teorema mais lá pra frente, mas é engraçado ver como tudo tá muito interconectado). Porém, a matriz $A^*A$ tem número de condição $kappa(A)^2$, então o máximo que podemos esperar do problema é $O(kappa^2 epsilon_"machine")$
 
 #theorem[
-  A solução de um problema de mínimos quadrados com uma matriz $A$ de posto-completo utilizando de equações normais é *instável*. Porém a estabilidade pode ser alcançada ao restringir para uma classe de problemas onde $kappa(A)$ é pequeno ou $tan(theta)/eta$ é pequeno.
+  A solução de um problema de mínimos quadrados com uma matriz $A$ de posto completo utilizando equações normais é *instável*. Porém a estabilidade pode ser alcançada ao restringir-se a uma classe de problemas em que $kappa(A)$ é pequeno ou $tan(theta)/eta$ é pequeno.
 ]
 
 == SVD
-O último algoritmo a ser mencionado foi utilizando a SVD de $A$, que nós vimos (no resumo 1) que parecia ser um algoritmo interessante:
+O último algoritmo a ser mencionado utiliza a SVD de $A$ e, como vimos (no resumo 1), parecia ser um algoritmo interessante:
 
 #grid(
   columns: (60%, 35%),
@@ -987,11 +987,11 @@ O último algoritmo a ser mencionado foi utilizando a SVD de $A$, que nós vimos
 Olha só! Temos uma precisão ótima! (O algoritmo da SVD é o mais confiável e estável, mesmo que o erro mostrado seja maior do que alguns que obtivemos anteriormente)
 
 #theorem[
-  A solução do problema de mínimos quadrados com uma matriz $A$ de posto-completo utilizando o algoritmo de SVD é *backward stable*.
+  A solução do problema de mínimos quadrados com uma matriz $A$ de posto completo utilizando o algoritmo de SVD é *backward stable*.
 ]
 
 == Problemas de Mínimos Quadrados com Posto-Incompleto
-A gente viu a aplicação de algoritmos em problemas de mínimos quadrados utilizando matrizes de posto-completo, mas pode ter outros casos de matrizes com $"posto" < n$, ou até $m < n$. Para essa classe de problemas, é necessário definirmos outro tipo de solução, já que nem todos tem o mesmo comportamento. As vezes precisamos restringir a solução com uma condição. Por conta disso, nem todo algoritmo que vimos ser estável até agora vai ser estável nesse tipo de problema, na verdade, apenas o de SVD será e o de Gram-Schmidt com pivotamento nas colunas.
+A gente viu a aplicação de algoritmos em problemas de mínimos quadrados utilizando matrizes de posto completo, mas pode ter outros casos de matrizes com $"posto" < n$, ou até $m < n$. Para essa classe de problemas, é necessário definirmos outro tipo de solução, já que nem todos têm o mesmo comportamento. Às vezes precisamos restringir a solução com uma condição. Por conta disso, nem todo algoritmo que vimos ser estável até agora vai ser estável nesse tipo de problema, na verdade, apenas o de SVD será e o de Gram-Schmidt com pivotamento nas colunas.
 
 
 
@@ -1015,7 +1015,7 @@ A gente viu a aplicação de algoritmos em problemas de mínimos quadrados utili
 
 == Definições
 
-Dada uma matriz $A in CC^(m times n)$, pela decomposição SVD $A = U Sigma V^*$ sabemos que $A$ é uma transformação que *estica* e *rotaciona* vetores. Por isso, estamos interessados em subespaços de $CC^m$ nos quais a matriz age como uma multiplicação escalar, ou seja, estamos interessados nos $x in CC^n$ que são somente esticados pela matriz. Como $A x in CC^m$ e $lambda x in CC^n$, concluimos que $m = n$: A matriz *deve ser quadrada*. Afinal, não faz sentido se $lambda x$ e $A x$ estiverem em conjuntos distintos. Com isso, prosseguimos com a definição:
+Dada uma matriz $A in CC^(m times n)$, pela decomposição SVD $A = U Sigma V^*$ sabemos que $A$ é uma transformação que *estica* e *rotaciona* vetores. Por isso, estamos interessados em subespaços de $CC^m$ nos quais a matriz age como uma multiplicação escalar, ou seja, estamos interessados nos $x in CC^n$ que são somente esticados pela matriz. Como $A x in CC^m$ e $lambda x in CC^n$, concluímos que $m = n$: A matriz *deve ser quadrada*. Afinal, não faz sentido se $lambda x$ e $A x$ estiverem em conjuntos distintos. Com isso, prosseguimos com a definição:
 
 #definition("Autovalores e Autovetores")[
   Dada $A in CC^(m times m)$, um *autovetor* de $A$ é $x in CC^m without {0}$ que satisfaz:
@@ -1100,7 +1100,7 @@ $ <eq_polinimio_caracteristico>
   $
     p(lambda) = (lambda - lambda_1)(lambda - lambda_2)...(lambda - lambda_n)
   $<characteristical-polynomial>
-  (Nota: $lambda$ é uma variável, enquanto $lambda_j$ é uma raíz do polinômio, fique atento)
+  (Nota: $lambda$ é uma variável, enquanto $lambda_j$ é uma raiz do polinômio, fique atento)
 ]
 
 Com isso, prosseguimos com:
@@ -1122,13 +1122,13 @@ Isso mostra que *toda matriz* possui *pelo menos* 1 autovalor
   Se $X in CC^(m times m)$ é inversível, então o mapeamento $A |-> X^(-1) A X$ é chamado de *transformação similar* de A.
 ]
 
-Dizemos que duas matrizes $A$ e $B$ são *similares* se existe uma matriz inversível $X$ que relacione as transformações similares entre $A$ e $B$, i.e:
+Dizemos que duas matrizes $A$ e $B$ são *similares* se existe uma matriz inversível $X$ que relacione as transformações similares entre $A$ e $B$, isto é:
 $
   A = X^(-1) B X
 $
 
 #theorem[
-  Se $A in CC^(m times m)$ é inversível, então $A$ e $X^(-1) A X$ o mesmo polinômio característico, os mesmos autovalores e multiplicidades geométrica e algébrica.
+  Se $A in CC^(m times m)$ é inversível, então $A$ e $X^(-1) A X$ têm o mesmo polinômio característico, os mesmos autovalores e multiplicidades geométrica e algébrica.
 ]<similarity-theorem>
 #proof[
   $
@@ -1136,16 +1136,16 @@ $
     = det(X^(-1))det(z I - A)det(X) = det(z I - A) = p_A(z))
   $
 
-  Suponha que $E_lambda$ é o autoespaço de $A$, então $X^(-1)E_lambda$ é autoespaço de $X^(-1)A X$, ou seja, ambos tem mesma multiplicidade geométrica
+  Suponha que $E_lambda$ seja o autoespaço de $A$, então $X^(-1)E_lambda$ é autoespaço de $X^(-1)A X$, ou seja, ambos têm a mesma multiplicidade geométrica
 ]
 
 Agora podemos correlacionar a multiplicidade geométrica e a algébrica
 
 #theorem[
-  A multiplicidade algébrica de um autovalor $lambda$ é sempre maior ou igual a sua multiplicidade geométrica
+  A multiplicidade algébrica de um autovalor $lambda$ é sempre maior ou igual à sua multiplicidade geométrica
 ]
 #proof[
-  Deixe $n$ ser a multiplicidade gemétrica de $lambda$ para a matriz $A$. Forme uma matriz $accent(V, \^) in CC^(m times n)$ de tal forma que as suas $n$ colunas formam uma base ortonormal do autoespaço ${x: A x = lambda x}$. Se extendermos $accent(V, ~)$ para uma matriz ortogonal quadrada, temos:
+  Deixe $n$ ser a multiplicidade geométrica de $lambda$ para a matriz $A$. Forme uma matriz $accent(V, \^) in CC^(m times n)$ de tal forma que as suas $n$ colunas formem uma base ortonormal do autoespaço ${x: A x = lambda x}$. Se estendermos $accent(V, ~)$ para uma matriz ortogonal quadrada, temos:
   $
     B = V^* A V = mat(lambda I, C;0, D)
   $
@@ -1153,25 +1153,25 @@ Agora podemos correlacionar a multiplicidade geométrica e a algébrica
   $
     det(mu I - B) = det(mu I - lambda I)det(mu I - D) = (mu - lambda)^n det(mu I - D)
   $
-  Ou seja, a multiplicidade algébrica de $lambda$ como um autovalor de $B$ é, no mínimo, $B$. Como transformações similares mantém a multiplicidade, o mesmo vale para $A$
+  Ou seja, a multiplicidade algébrica de $lambda$ como um autovalor de $B$ é, no mínimo, $B$. Como transformações similares mantêm a multiplicidade, o mesmo vale para $A$
 ]
 
 == Autovalores e Matrizes Deficientes
-Um autovalor é deficiente quando sua MA é maior que sua MG. Se uma matriz $A$ tem autovalor deficiente, ela é uma matriz deficiente. Matrizes deficientes não podem ser diagonalizáveis (Próximo tópico)
+Um autovalor é deficiente quando sua multiplicidade algébrica (MA) é maior que sua multiplicidade geométrica (MG). Se uma matriz $A$ tem autovalor deficiente, ela é uma matriz deficiente. Matrizes deficientes não são diagonalizáveis (Próximo tópico)
 
 == Diagonalizabilidade
 #theorem("Diagonalizabilidade")[
   Uma matriz $A in CC^(m times m)$ é não-deficiente $<=>$ ela tem uma decomposição $A = X Lambda X^(-1)$
 ]
 #proof[
-  $arrow.l.double$\) Dada uma decomposição $A = X Lambda X^(-1)$, sabemos, pelo @similarity-theorem, que $Lambda$ sendo similar a $A$, logo, $A$ tem os mesmos autovalores, MA e MG de $Lambda$. Como $Lambda$ é diagonal, eu tenho que $Lambda$ é não-deficiente, logo, o mesmo vale para $A$
+  $arrow.l.double$\) Dada uma decomposição $A = X Lambda X^(-1)$, sabemos, pelo @similarity-theorem, que, como $Lambda$ é similar a $A$, $A$ tem os mesmos autovalores, MA e MG de $Lambda$. Como $Lambda$ é diagonal, eu tenho que $Lambda$ é não-deficiente, logo, o mesmo vale para $A$
 
   $=>$\) Uma matriz não-deficiente deve ter $m$ autovetores linearmente independentes, pois autovetores com diferentes autovalores precisam ser L.I, e cada autovalor pode se associar com autovetores a quantidade de vezes que sua MA permitir. Se esses $m$ autovetores independentes formam as colunas de uma matriz $X$, então X é inversível e $A = X Lambda X^(-1)$
 ]
 
 == Determinante e Traço
 #theorem[
-  Seja $lambda_j$ um autovalor de $A in CC^(m times m)$:
+  Sejam $lambda_j$ os autovalores de $A in CC^(m times m)$:
   $
     det(A) = product_(j=1)^m lambda_j\
     tr(A) = sum_(j=1)^m lambda_j
@@ -1185,7 +1185,7 @@ Um autovalor é deficiente quando sua MA é maior que sua MG. Se uma matriz $A$ 
 ]
 
 == Diagonalização Unitária
-Acontece as vezes que, ao fazer a diagonalização de uma matriz, nós podemos cair com um conjunto de autovetores ortogonais entre si.
+Acontece às vezes que, ao fazer a diagonalização de uma matriz, nós podemos cair com um conjunto de autovetores ortogonais entre si.
 
 #definition[
   $A$ é diagonalizável unitariamente quando $A = Q Lambda Q^*$ com $Q$ ortogonal e $Lambda$ diagonal (Pode ter entradas complexas)
@@ -1194,7 +1194,7 @@ Acontece as vezes que, ao fazer a diagonalização de uma matriz, nós podemos c
 #theorem("Teorema Espectral")[
   Uma matriz hermitiana é diagonalizável unitariamente e seus autovalores são reais.
 ]
-Não cabe aqui a prova desse teorema, porém um resumo de Álebra Linear do 2º período será feito e essa demonstração estará lá.
+Não cabe aqui a prova desse teorema, porém um resumo de Álgebra Linear do 2º período será feito e essa demonstração estará lá.
 
 #definition("Matrizes Normais")[
   Uma matriz $A$ é normal se $A^*A = A A^*$
@@ -1208,7 +1208,7 @@ Não cabe aqui a prova desse teorema, porém um resumo de Álebra Linear do 2º 
 Essa forma é *muito útil* em análise numérica tendo em vista que *toda matriz quadrada* pode ser fatorada assim
 
 #definition("Fatoração de Schur")[
-  Dada uma matriz $A in CC^(m times m)$, sua fatoração de schur é tal que:
+  Dada uma matriz $A in CC^(m times m)$, sua fatoração de Schur é tal que:
   $
     A = Q T Q^*
   $
@@ -1220,7 +1220,7 @@ Essa forma é *muito útil* em análise numérica tendo em vista que *toda matri
 ]
 #proof[
   Vamos fazer indução em $m$.
-  - *Casos base*: $m=1$ é trivial, então suponha que $m >= 2$.
+  - *Caso base*: $m=1$ é trivial, então suponha que $m >= 2$.
   - *Passo Indutivo*: Deixe $x$ ser um autovetor de $A$ com autovalor $lambda$. Normalize $x$ e faça com que seja a primeira coluna de uma matriz ortogonal $U$. Então podemos fazer as contas e conferir que o produto $U^* A U$ é tal que:
     $
       U^* A U = mat(lambda, B; 0, C)
@@ -1238,7 +1238,7 @@ Essa forma é *muito útil* em análise numérica tendo em vista que *toda matri
 
 == Fatoração de Cholesky
 
-Ainda na vibe da forma de Schur, temos também a fatoração de Cholesky. A ideia é que, dado uma matriz $A$ simétrica e definida positiva, podemos escrever:
+Ainda na vibe da forma de Schur, temos também a fatoração de Cholesky. A ideia é que, dada uma matriz $A$ simétrica e definida positiva, podemos escrever:
 
 $
   A = L herm(L)
@@ -1264,35 +1264,35 @@ Ela também foca em explicar as vantagens desses métodos
 == Algoritmos óbvios (Ou nem tanto)
 Por mais que os autovetores e autovalores tenham propriedades bonitas e simples, calcular eles de uma maneira numericamente estável não é algo tão simples e os algoritmos não são os mais óbvios. O mais óbvio que pensamos é calcular o polinômio característico da matriz e achar suas raízes, acontece que isso é uma péssima ideia, já que achar as raízes de um polinômio é um problema mal-condicionado.
 
-Agora a gente pode tirar vantagem do fato que a sequência
+Agora a gente pode tirar vantagem do fato de que a sequência
 $
   (x)/(||x||), (A x)/(||A x||), (A^2 x)/(||A^2 x||),...,(A^n x)/(||A^n x||)
 $
-converge, sobre certas condições, para o maior autovalor (Em valor absoluto) de $A$. Esse método é chamado de *Iteração sob Potências*, mas não é um método muito eficiente e não é utilizado em situações muito usuais.
+converge, sob certas condições, para o maior autovalor (Em valor absoluto) de $A$. Esse método é chamado de *Iteração por Potências*, mas não é um método muito eficiente e não é utilizado em situações muito usuais.
 
-Ao invés dessas ideias, é mais comum, para propósitos gerais, os algoritmos seguirem um princípio diferente: A computação de uma fatoração explícita de autovalores de $A$, onde um dos fatores da fatoração tem os autovalores de $A$ como entradas. A gente viu 3 desses métodos na última lecture (Diagonalização, Diagonalização Unitária e Fatoração de Schur). Na prática, os algoritmos vão aplicando transformações em $A$ de forma que eles inserem 0 nas colunas e entradas corretas (Tipo o que a gente viu no método de Householder)
+Em vez dessas ideias, é mais comum, para propósitos gerais, os algoritmos seguirem um princípio diferente: A computação de uma fatoração explícita de autovalores de $A$, onde um dos fatores da fatoração tem os autovalores de $A$ como entradas. A gente viu 3 desses métodos na última lecture (Diagonalização, Diagonalização Unitária e Fatoração de Schur). Na prática, os algoritmos vão aplicando transformações em $A$ de forma que eles inserem 0 nas colunas e entradas corretas (Tipo o que a gente viu no método de Householder)
 
 == Uma dificuldade fundamental
 Acontece que *todo algoritmo para calcular autovalores deve ser iterativo*. Ué, por quê? Lembra que problemas de autovalores podem ser reduzidos a problemas de achar as raízes de um polinômio? Pois é, o inverso também é válido. O livro mostra isso criando um polinômio e expressando ele como o determinante de uma matriz e que as raízes do polinômio são os *autovalores* dessa matriz, mas isso não é o foco aqui. O foco é fazer a associação.
 
 É bem conhecido o fato de que, para polinômios com grau maior ou igual a 5, não existe uma sequência de fórmulas com somas, subtrações, etc. (Fórmula fechada) que encontre suas raízes. O que isso quer dizer? Quer dizer que, se o problema de raízes de polinômios pode ser reduzido para um problema de autovalores, matrizes com dimensão maior ou igual a 5 não podem ter seus autovalores expressos em uma sequência finita de passos.
 
-Por issos que os algoritmos de autovalores devem ser algoritmos iterativos que *convergem* para a solução
+Por isso é que os algoritmos de autovalores devem ser algoritmos iterativos que *convergem* para a solução
 
 == Fatoração  e Diagonalização de Schur
 A maioria dos algoritmos de fatoração atuais envolvem o uso da fatoração de Schur de uma matriz. A gente pega a matriz $A$ e vai aplicando transformações nela com matrizes unitárias $Q_j$ (Transformação $X |-> Q_j^* X Q_j$) de forma que o produto:
 $
   Q_j^*...Q_2^*Q_1^* A Q_1 Q_2 ... Q_j
 $<upper-triangular-transformation>
-Converja para uma matriz triangular superior $T$ conforme $j -> infinity$
+converja para uma matriz triangular superior $T$ conforme $j -> infinity$
 
-O livro fala também que é possível utilizar de alguns truques para computar os autovalores complexos e que os algoritmos que veremos também podem ser usados, em matrizes Hermitianas, para obter sua diagonalização unitária.
+O livro fala também que é possível utilizar alguns truques para computar os autovalores complexos e que os algoritmos que veremos também podem ser usados, em matrizes hermitianas, para obter sua diagonalização unitária.
 
 == Duas fases da computação de Autovalores
-A sendo Hermitiana ou não, a gente separa a sequência @upper-triangular-transformation em duas partes.
+A sendo hermitiana ou não, a gente separa a sequência @upper-triangular-transformation em duas partes.
 
-1. A primeira fase consiste em produzir diretamente uma matriz *upper-Hessenberg*, isto é, uma matriz com zeros em baixo da primeira subdiagonal
-2. Uma iteração é aplicada para que uma sequência formal de matrizes de Hessenberg converjam para uma matriz triangular superior. O processo se parece com isso:
+1. A primeira fase consiste em produzir diretamente uma matriz *upper-Hessenberg*, isto é, uma matriz com zeros abaixo da primeira subdiagonal
+2. Uma iteração é aplicada para que uma sequência formal de matrizes de Hessenberg convirja para uma matriz triangular superior. O processo se parece com isso:
 $
   underbrace(mat(
     times, times, times, times, times;
@@ -1323,7 +1323,7 @@ $
   ), T)
 $
 
-Se $A$ é hermitiana, isso fica ainda mais rápido já que vamos ter uma matriz tri-diagonal e, logo depois, uma diagonal
+Se $A$ é hermitiana, isso fica ainda mais rápido já que vamos ter uma matriz tridiagonal e, logo depois, uma diagonal
 
 $
   underbrace(mat(
@@ -1370,10 +1370,10 @@ A gente pode começar pensando "Macho, essa fatoração é mamão com açúcar, 
 $
   Q_1^* A Q_1
 $
-Isso faz com que os zeros que a gente colocou antes se percam, e a gente obtem uma matriz que a gente não queria :\(.
+Isso faz com que os zeros que a gente colocou antes se percam, e a gente obtém uma matriz que a gente não queria :\(.
 
 == Uma boa ideia
-A gente vai fazer o seguinte: Vamos multiplicar $A$ por um refletor de householder $Q_1^*$ que mantém as duas primeiras linhas inalteradas, ou seja, vamos fazer combinações lineares das duas primeiras linhas de forma que todas as outras fiquem com 0 na primeira entrada, depois, ao multiplicar $Q_1^*A$ por $Q_1$, a primeira coluna se mantém *inalterada*:
+A gente vai fazer o seguinte: Vamos multiplicar $A$ por um refletor de Householder $Q_1^*$ que mantém as duas primeiras linhas inalteradas, ou seja, vamos fazer combinações lineares das duas primeiras linhas de forma que todas as outras fiquem com 0 na primeira entrada, depois, ao multiplicar $Q_1^*A$ por $Q_1$, a primeira coluna se mantém *inalterada*:
 $
   undershell(mat(
     x, x, x, x, x;
@@ -1423,7 +1423,7 @@ Essa ideia continua a ser repetida para colunas subsequentes. Temos um algoritmo
 )<householder-reduction-to-hessenberg-form>
 
 == Hermitiana
-É bem tranquilo de ver que o @householder-reduction-to-hessenberg-form gera uma matriz tri-diagonal no caso em que $A$ é hermitiana, já que $Q A Q^*$ é hermitiana. Inclusive, essa propriedade pose gerar uma redução de custo, tendo em vista que podemos realizar as operações apenas da diagonal para cima, ignorando a parte de baixo das operações.
+É bem tranquilo de ver que o @householder-reduction-to-hessenberg-form gera uma matriz tridiagonal no caso em que $A$ é hermitiana, já que $Q A Q^*$ é hermitiana. Inclusive, essa propriedade pode gerar uma redução de custo, tendo em vista que podemos realizar as operações apenas da diagonal para cima, ignorando a parte de baixo das operações.
 
 == Estabilidade
 Assim como o algoritmo de Householder, para a fatoração QR, esse algoritmo é *backward stable*. Seja $accent(H, ~)$ a matriz de Hessenberg computada pelo computador ideal, $accent(Q, ~)$ seja a matriz exatamente unitária que reflete os vetores $v_k$, então o resultado a seguir pode ser demonstrado:
@@ -1446,10 +1446,10 @@ Assim como o algoritmo de Householder, para a fatoração QR, esse algoritmo é 
 #pagebreak()
 
 == Restrição à matrizes reais e simétricas
-Aqui nós iremos fazer essa restrição por questões que, ao compararmos os casos gerais e hermitianos, eles tem diferenças consideráveis, então por simplificação, falaremos apenas sobre o caso onde $A$ é real e simétrica, ou seja:
+Aqui nós iremos fazer essa restrição por questões que, ao compararmos os casos gerais e hermitianos, eles têm diferenças consideráveis, então por simplificação, falaremos apenas sobre o caso em que $A$ é real e simétrica, ou seja:
 - Autovalores reais
 - Autovetores ortonormais
-Isso vai continuar pelas próximas lectures até que se especifique que não vai mais continuar. Também vale ressaltar que a maioria das ideias descritas nas próximas lectures se referem a parte 2 das duas fases mencionadas na lecture 25. Ou seja, quando vamos aplicar as ideias que veremos aqui, $A$ já terá sido transformada em uma tri-diagonal. Vale citar que também utilizaremos $||dot|| = ||dot||_2$
+Isso vai continuar pelas próximas lectures até que se especifique que não vai mais continuar. Também vale ressaltar que a maioria das ideias descritas nas próximas lectures se referem à parte 2 das duas fases mencionadas na lecture 25. Ou seja, quando vamos aplicar as ideias que veremos aqui, $A$ já terá sido transformada em uma tridiagonal. Vale citar que também utilizaremos $||dot|| = ||dot||_2$
 
 == Quociente de Rayleigh
 #definition("Quociente de Rayleigh")[
@@ -1491,23 +1491,23 @@ $
 
   r(alpha x) = ((alpha x)^T A (alpha x))/((alpha x)^T (alpha x)) = (alpha^2 x^T A x)/(alpha^2 x^T A x) = (lambda x^T x)/(x^T x) = lambda
 $
-Mas podemos contornar isso *limitando* o domínio de $r(x)$. Podemos fazer isso fazendo com $r(x): RR^m -> RR "tal que" ||x|| = 1$, dessa forma, limitamos a $m$-esfera unitária em $RR^m$ (No exemplo da @rayleigh-coefficient-example, seria uma circunferência em $RR^2$). Dessa forma, em vez de serem retas com infinitos valores possíveis para zerar $nabla r(x)$, temos pontos isolados *na* esfera.
+Mas podemos contornar isso *limitando* o domínio de $r(x)$. Podemos fazer isso fazendo com $r(x): RR^m -> RR "tal que" ||x|| = 1$, dessa forma, limitamos à $m$-esfera unitária em $RR^m$ (No exemplo da @rayleigh-coefficient-example, seria uma circunferência em $RR^2$). Dessa forma, em vez de serem retas com infinitos valores possíveis para zerar $nabla r(x)$, temos pontos isolados *na* esfera.
 
 #figure(
   image(width:40%, "images/r(x)-unit-sphere.png"),
-  caption: [Mesma função da @rayleigh-coefficient-example limitada dentro do cilíndro $x^2+y^2<=1$. Só não coloquei $=1$ pois o Geogebra não conseguia fazer a plotagem]
+  caption: [Mesma função da @rayleigh-coefficient-example limitada dentro do cilindro $x^2+y^2<=1$. Só não coloquei $=1$ pois o GeoGebra não conseguia fazer a plotagem]
 )
 
-Seja $q_j$ um autovetor de $A$, do fato que $nabla r(q_j) = 0$ nós chegamos que:
+Seja $q_j$ um autovetor de $A$, do fato de que $nabla r(q_j) = 0$ nós concluímos que:
 $
   r(x) - r(q_j) = O(||x-q_j||^2), x->q_j
 $
-Não precisamos entender o passo-a-passo até chegar nesse resultado, o importante dele é que o quociente de Rayleigh é uma *ótima* aproximação dos autovalores de $A$.
+Não precisamos entender o passo a passo até chegar nesse resultado, o importante dele é que o quociente de Rayleigh é uma *ótima* aproximação dos autovalores de $A$.
 
 Um jeito mais explícito de vermos isso é expressar $x$ como uma combinação linear dos autovetores de $A$ (A gente pode fazer isso já que todos os autovetores de uma matriz são L.I), ou seja: $x = sum_(j=1)^m a_j q_j$, o que significa que $r(x) = sum_(j=1)^m a_j^2 lambda_j \/ sum_(j=1)^m a_j^2$, que é uma média ponderada dos autovalores de $A$.
 
 == Iteração por Potências
-Agora nós invertemo as bola. Suponha que $v^((0))$ é um vetor com $||v^((0))|| = 1$. O processo de iteração por potência, citado antes como não muito bom, é esperado para convergir para o maior autovalor de $A$
+Agora nós invertemo as bola. Suponha que $v^((0))$ seja um vetor com $||v^((0))|| = 1$. O processo de iteração por potência, citado antes como não muito bom, é esperado para convergir para o maior autovalor de $A$
 
 #figure(
   kind: "algorithm",
@@ -1528,17 +1528,17 @@ Agora nós invertemo as bola. Suponha que $v^((0))$ é um vetor com $||v^((0))||
   $
     ||v^(k) - (plus.minus q_1)|| = O(|lambda_2/lambda_1|^k), |lambda^((k)) - lambda_1| = O(|lambda_2/lambda_1|^(2k))
   $
-  Conforme $k -> infinity$. O sinal $plus.minus$ significa que, a cada passo $k$, um dos dois sinais será escolhido para melhor estabilidade numérica
+  conforme $k -> infinity$. O sinal $plus.minus$ significa que, a cada passo $k$, um dos dois sinais será escolhido para melhor estabilidade numérica
 ]<power-iteration-stability>
 #proof[
-  Escreva $v^((0)) = a_1 q_1 + ... + a_m q_m$. Como $v^((k))$ é múltiplo de $A^(k)v^((0))$ temos que, para algumas contantes $c_k$
+  Escreva $v^((0)) = a_1 q_1 + ... + a_m q_m$. Como $v^((k))$ é múltiplo de $A^(k)v^((0))$ temos que, para algumas constantes $c_k$
   $
     v^((k)) = c_k A^k v^((0))\
     = c_k (a_1lambda_1^k q_1 + ... + a_m lambda_m^k q_m)\
     = c_k lambda_1^k (a_1q_1 + ... + a_m (lambda_1\/lambda_m)^k q_m)\
   $
 
-  A primeira equação se da ao fato de que, quando $lim_(k->infinity)(lambda_j/lambda_1)^k=0$, porém, como $lambda_2$ é o maior entre $lambda_j$, acaba que $(lambda_2/lambda_1)^k$ domina o fator de erro $v^((k))-(plus.minus q_1)$.
+  A primeira equação se deve ao fato de que, quando $lim_(k->infinity)(lambda_j/lambda_1)^k=0$, porém, como $lambda_2$ é o maior entre $lambda_j$, acaba que $(lambda_2/lambda_1)^k$ domina o fator de erro $v^((k))-(plus.minus q_1)$.
 
   A segunda envolve uma análise complicada que não há necessidade prática de visualizarmos
 ]
@@ -1546,7 +1546,7 @@ Agora nós invertemo as bola. Suponha que $v^((0))$ é um vetor com $||v^((0))||
 O método de iteração por potências é bem ruim pois depende de alguns fatores específicos.
 1. Só pode encontrar o maior autovalor de uma matriz
 2. Se os dois maiores autovalores são próximos, a convergência demora muito
-3. Se os dois maiores autovalores possuem mesmo valor, então o algoritmo não converge
+3. Se os dois maiores autovalores possuem o mesmo valor, então o algoritmo não converge
 
 == Iteração Inversa
 Antes de entendermos o que a iteração inversa faz, vamos conferir um teorema:
@@ -1582,7 +1582,7 @@ E isso nos dá uma ideia! Se aplicarmos a iteração de potências em $(A - mu I
   ]
 )<inverse-power-iteration>
 
-Você pode estar se perguntando: "Mas e se $mu$ for um autovalor de $A$? Isso vai fazer com que $A - mu I$ não seja inversível! Ou de $mu$ for muito próximo de um autovalor de $A$, se isso acontecer, $A - mu I$ vai ser *muito* mal-condicionada e vai ser quase impossível uma inversa precisa! Isso não vai quebrar o algoritmo?". São perguntas válidas, mas não, isso não quebra o algoritmo! Há um exercício no livro que aborda isso (Se eu conseguir resolver antes da A2, eu coloco aqui).
+Você pode estar se perguntando: "Mas e se $mu$ for um autovalor de $A$? Isso vai fazer com que $A - mu I$ não seja inversível! Ou se $mu$ for muito próximo de um autovalor de $A$, se isso acontecer, $A - mu I$ vai ser *muito* mal-condicionada e vai ser quase impossível uma inversa precisa! Isso não vai quebrar o algoritmo?". São perguntas válidas, mas não, isso não quebra o algoritmo! Há um exercício no livro que aborda isso (Se eu conseguir resolver antes da A2, eu coloco aqui).
 
 Aqui o algoritmo também é um pouco mais interessante pois, dependendo do $mu$ que escolhermos, podemos encontrar um autovalor diferente, ou seja, podemos escolher qual autovalor encontrar se fizermos a escolha certa de $mu$
 
@@ -1593,20 +1593,20 @@ Aqui o algoritmo também é um pouco mais interessante pois, dependendo do $mu$ 
 
     |lambda^((k)) - lambda_J| = O(| (mu - lambda_J)/(mu - lambda_K) |^(2k))
   $
-  Conforme $k -> infinity$ e $plus.minus$ tem o mesmo significado que @power-iteration-stability
+  conforme $k -> infinity$ e $plus.minus$ tem o mesmo significado que @power-iteration-stability
 ]
 
 Esse algoritmo, como mencionado, é muito útil se os autovalores são conhecidos ou se tem uma noção de quanto eles valem aproximadamente ($mu$ converge para o mais próximo)
 
 == Iteração do Quociente de Rayleigh
-Beleza, a gente ja bisoiou 2 métodos, um que a gente tem uma estimativa inicial de autovetor, e vai aproximando o autovalor, depois uma que a gente tem uma aproximação de um autovalor e vamos aproximando um autovetor, combinar as duas ideias me parece uma *boa ideia*.
+Beleza, a gente já bisoiou 2 métodos, um que a gente tem uma estimativa inicial de autovetor, e vai aproximando o autovalor, depois uma que a gente tem uma aproximação de um autovalor e vamos aproximando um autovetor, combinar as duas ideias me parece uma *boa ideia*.
 
 #figure(
   image(width: 70%, "images/rayleigh-iteration.png"),
   caption: [Iteração do Quociente de Rayleigh]
 )
 
-A ideia é a gente ficar melhorando a estimativa de autovalores que temos pra que o algoritmo de *iteração reversa* tenha uma convergência muito mais rápida
+A ideia é a gente ficar melhorando a estimativa de autovalores que temos pra que o algoritmo de *iteração inversa* tenha uma convergência muito mais rápida
 
 #figure(
   kind: "algorithm",
@@ -1627,7 +1627,7 @@ A ideia é a gente ficar melhorando a estimativa de autovalores que temos pra qu
 A convergência do algoritmo é ótima, a cada iteração o valor de precisão triplica.
 
 #theorem[
-  Quando o algoritmo de iteração do quociente de rayleigh converge para um autovalor $lambda_J$ e um autovetor $q_J$ de $A$ de forma que:
+  Se o algoritmo de iteração do quociente de Rayleigh converge para um autovalor $lambda_J$ e um autovetor $q_J$ de $A$, então:
   $
     ||v^((k+1))-(plus.minus q_J)|| = O(||v^((k)) - (plus.minus q_J)||^3) \
 
@@ -1635,7 +1635,7 @@ A convergência do algoritmo é ótima, a cada iteração o valor de precisão t
   $
 ]
 
-Não há necessidade de uma demonstração formal, apenas a ideia de que há uma *ótima* conversão do algoritmo
+Não há necessidade de uma demonstração formal, apenas a ideia de que há uma *ótima* convergência do algoritmo
 
 #pagebreak()
 
@@ -1664,9 +1664,9 @@ A versão mais simplificada parece coisa de doido.
   ]
 )<iteration-qr>
 
-É um algoritmo estupidamente simples, mas sobre certas circunstâncias, esse algoritmo converge para a forma de Schur de uma matriz (Triangular superior se for arbitrária e diagonal se for simétrica). Por questão de simplicidade, vamos continuar assumindo que $A$ é simétrica
+É um algoritmo estupidamente simples, mas sob certas circunstâncias, esse algoritmo converge para a forma de Schur de uma matriz (Triangular superior se for arbitrária e diagonal se for simétrica). Por questão de simplicidade, vamos continuar assumindo que $A$ é simétrica
 
-Pra que a redução a forma diagonal seja útil pra achar autovalor, a gente precisa que transformações similares estejam envolvidas. "Oxe, daonde?". Quando a gente faz $A^((k)) = R^((k)) Q^((k))$, a gente pode substituir $R^((k))$ por $(Q^((k)))^T A^((k-1))$, ou seja: $A^((k)) = (Q^((k)))^T A^((k-1)) Q^((k))$ (Mesmo que $M^(-1)A M$). O @iteration-qr converge cubicamente assim como o do @rayleigh-quotient-iteration, porém, para o algoritmo ser prático, precisamos introduzir *shifts*. Introdução de *shifts* é 1 de 3 modificações que fazemos nesse algoritmo para que ele fique prático.
+Pra que a redução à forma diagonal seja útil pra achar autovalor, a gente precisa que transformações similares estejam envolvidas. "Oxe, daonde?". Quando a gente faz $A^((k)) = R^((k)) Q^((k))$, a gente pode substituir $R^((k))$ por $(Q^((k)))^T A^((k-1))$, ou seja: $A^((k)) = (Q^((k)))^T A^((k-1)) Q^((k))$ (Mesmo que $M^(-1)A M$). O @iteration-qr converge cubicamente assim como o do @rayleigh-quotient-iteration, porém, para o algoritmo ser prático, precisamos introduzir *shifts*. Introdução de *shifts* é 1 de 3 modificações que fazemos nesse algoritmo para que ele fique prático.
 
 1. Antes de iniciar a iteração, $A$ é reduzida a forma tridiagonal
 2. Em vez de $A^((k))$, usamos uma matriz trocada $A^((k)) - mu^((k))I$ que é fatorada a cada iteração e $mu^((k))$ é uma estimativa de autovalor
@@ -1691,7 +1691,7 @@ Pra que a redução a forma diagonal seja útil pra achar autovalor, a gente pre
   ]
 )<shifted-qr-with-well-known-shifts>
 
-Esse é um algoritmo muito usado desde 1960. Mas perceba que precisamos ter uma noção prévia de quanto vale os autovalores da matriz, pois necessitamos ter aproximações particularmente boas de $mu^((k))$ para que o algoritmo tenha uma boa convergência.Porém, nos anos 1990 um competidor surgiu (Vai ser discutido na lecture 30 e a gente detalha o algoritmo com shifts na próxima lecture).
+Esse é um algoritmo muito usado desde 1960. Mas perceba que precisamos ter uma noção prévia de quanto valem os autovalores da matriz, pois necessitamos ter aproximações particularmente boas de $mu^((k))$ para que o algoritmo tenha uma boa convergência. Porém, nos anos 1990 um competidor surgiu (Vai ser discutido na lecture 30 e a gente detalha o algoritmo com shifts na próxima lecture).
 
 == Iterações Simultâneas Não-normalizadas
 A gente vai tentar relacionar (Eu vou tentar traduzir o que o livro fala né) o @iteration-qr com um algoritmo chamado *iterações simultâneas* que tem um comportamento mais simples de visualizar (De acordo com o livro, pq tudo pra ele é fácil né)
@@ -1716,7 +1716,7 @@ $
   )
 $
 
-Vamos tentar entender a pergunta que fiz antes. Quando a gente aplica o algoritmo a um único vetor, ele vai se alinhando ao vetor dominante, porém, se a gente faz o mesmo com vários vetores *ao mesmo tempo*,ou seja, eu aplico na matriz, não faz muito sentido isso ocorrer. Pensa que se isso acontecesse, eu ia ter como resultado uma matriz que todas as colunas fossem iguais (Meio esquisito isso). O que acontece é que o espaço das colunas de $V^((0))$ vai "girando" e se alinhando ao espaço que falei dos autovetores de $A$
+Vamos tentar entender a pergunta que fiz antes. Quando a gente aplica o algoritmo a um único vetor, ele vai se alinhando ao vetor dominante, porém, se a gente faz o mesmo com vários vetores *ao mesmo tempo*, ou seja, eu aplico na matriz, não faz muito sentido isso ocorrer. Pensa que se isso acontecesse, eu ia ter como resultado uma matriz que todas as colunas fossem iguais (Meio esquisito isso). O que acontece é que o espaço das colunas de $V^((0))$ vai "girando" e se alinhando ao espaço que falei dos autovetores de $A$
 
 Imagine 3 agulhas em 3 direções diferentes (De forma que as agulhas representem vetores LI, e to falando apenas 3 pra representar $RR^3$, mas se aplica pra outros espaços). Aplicar o método de potência em um único vetor é como se aplicássemos um campo magnético que direciona todas as agulhas pra direção norte (Que seria a direção do autovetor associado ao maior autovalor). Aplicar na matriz $V^((0))$ seria aplicar um campo magnético complexo, em que cada vetor $v^((0))_j$ fica virado pra direção que ele "sente mais"
 
@@ -1731,26 +1731,26 @@ $
   
   v_j^((k)) = lambda_1^k a_(1j)q_1+...+ lambda_m^k a_(m j)q_m
 $<v_j-decomposition>
-Mas não precisamos entrer em detalhes mais aprofundados. Assim como na lecture anterior, resultados vão convergir quando satisfazemos duas condições.
-1. A primeira é que, ao calcularmos $n$ autovalores, todos tenham valor absoluto distintos
+Mas não precisamos entrar em detalhes mais aprofundados. Assim como na lecture anterior, resultados vão convergir quando satisfizermos duas condições.
+1. A primeira é que, ao calcularmos $n$ autovalores, todos tenham valores absolutos distintos
   $
     |lambda_1| > |lambda_2| > ... > |lambda_n| > |lambda_(n+1)| >= |lambda_(n+2)| >= ... >= |lambda_m|
   $<simultanious-iterations-assumption-1>
-2. A segunda condição é que os valores $a_(i j)$ na decomposição dos $v^((i))_j$ que comentei antes sejam, de certa forma, não-singulares. O que isso quer dizer? Significa que eu preciso formar uma boa mistura dos meus autovetores originais. Tipo, se eu formar $v^((i))_j$ ortogonal a algum autovetor, ele não vai ser muito bem aproximado pelo meu algoritmo. Vou formarlizar essa condição um pouco. Vamos definir $accent(Q, \^)$ como a matriz $m times n$ que as colunas são os autovetores $q_1, ..., q_n$ de $A$. Então podemos formalizar isso escrevendo:
+2. A segunda condição é que os valores $a_(i j)$ na decomposição dos $v^((i))_j$ que comentei antes sejam, de certa forma, não-singulares. O que isso quer dizer? Significa que eu preciso formar uma boa mistura dos meus autovetores originais. Tipo, se eu formar $v^((i))_j$ ortogonal a algum autovetor, ele não vai ser muito bem aproximado pelo meu algoritmo. Vou formalizar essa condição um pouco. Vamos definir $accent(Q, \^)$ como a matriz $m times n$ cujas colunas são os autovetores $q_1, ..., q_n$ de $A$. Então podemos formalizar isso escrevendo:
   $
     "Todas as submatrizes consequentes de" accent(Q, \^)^T V^((0)) "são inversíveis"
   $<simultanious-iterations-assumption-2>
   Eu posso definir como essa multiplicação pois eu vou ter que o elemento $i j$ dessa matriz vai ser $q_i^T v^((0))_j$, que ao olharmos para a Equação @v_j-decomposition, é igual a $a_(i j)$
 
 #theorem[
-  Suponha que a iteração @simultanious-iterations-step-1 e @simultanious-iterations-step-2 é realizada e as condições @simultanious-iterations-assumption-1 e @simultanious-iterations-assumption-2 são satisfeitas. Conforme $k -> infinity$, as colunas da matriz $Q^((k))$ vão convergindo linearmente para os autovetores de $A$:
+  Suponha que a iteração @simultanious-iterations-step-1 e @simultanious-iterations-step-2 seja realizada e as condições @simultanious-iterations-assumption-1 e @simultanious-iterations-assumption-2 sejam satisfeitas. Conforme $k -> infinity$, as colunas da matriz $Q^((k))$ vão convergindo linearmente para os autovetores de $A$:
   $
     ||q^((k))_j - plus.minus q_j|| = O(C^k)
   $
   para cada $j$ com $1 <= j <= n$ e $C < 1$ é a constante $max_(1 <= k <= n)(|lambda_(k+1)|\/|lambda_k|)$
 ]<simultanious-iteration-convergence>
 #proof[
-  Vamos transformar $accent(Q, \^) in RR^(m times n)$ em $Q in RR^(m times m)$, de forma que $Q$ tenha como colunas todos os autovetores de $A$. Definimos também $Lambda$ como a matriz de autovalores de $A$ de tal forma que $A = Q Lambda Q^T$. Defina também $accent(Lambda, \^)$ como sendo o bloco $n times n$ de $Lambda$ com os autovalores associados a matriz $accent(Q, \^)$.
+  Vamos transformar $accent(Q, \^) in RR^(m times n)$ em $Q in RR^(m times m)$, de forma que $Q$ tenha como colunas todos os autovetores de $A$. Definimos também $Lambda$ como a matriz de autovalores de $A$ de tal forma que $A = Q Lambda Q^T$. Defina também $accent(Lambda, \^)$ como sendo o bloco $n times n$ de $Lambda$ com os autovalores associados à matriz $accent(Q, \^)$.
   $
     V^((k)) = A^k V^((0)) = Q Lambda^k Q^T V^((0)) = accent(Q, \^) Lambda^k accent(Q, \^)^T V^((0)) + O(|lambda_(k+1)|)
   $
@@ -1762,7 +1762,7 @@ Mas não precisamos entrer em detalhes mais aprofundados. Assim como na lecture 
 ]
 
 == Iteração Simultânea
-Conforme $k -> infinity$, os vetores $v_j^((k))$ vão convergindo para múltiplos do autovetor dominante (Associado ao autovalor). Quando eu digo múltiplos, eu quero dizer muito próximos. Por mais que o span deles converja para algo útil, eles em si formam uma base muito mal condicionada.
+Conforme $k -> infinity$, os vetores $v_j^((k))$ vão convergindo para múltiplos do autovetor dominante (Associado ao autovalor). Quando eu digo múltiplos, eu quero dizer muito próximos. Por mais que o span deles converja para algo útil, eles em si formam uma base muito mal-condicionada.
 
 Vamos fazer uma alteração então, vamos construir uma sequência de matrizes $Z^((k))$ tal que $C(Z^((k))) = C(V^((k)))$
 
@@ -1780,7 +1780,7 @@ Vamos fazer uma alteração então, vamos construir uma sequência de matrizes $
   ]
 )<simultanious-iteration>
 
-Assim é mais tranquilo de ver que $C(Z^((k))) = C(accent(Q, \^)^((k))) = C(A^k accent(Q, \^)^((0)))$. Matematicamente falando, esse novo método converge igual o método anterior (Sob as mesmas circunstâncias)
+Assim é mais tranquilo de ver que $C(Z^((k))) = C(accent(Q, \^)^((k))) = C(A^k accent(Q, \^)^((0)))$. Matematicamente falando, esse novo método converge igual ao método anterior (Sob as mesmas circunstâncias)
 
 #theorem[
   O @simultanious-iteration gera as mesmas matrizes $accent(Q, \^)^((k))$ que os passos de iteração @simultanious-iterations-step-1 \~ @simultanious-iterations-step-2 considerados no @simultanious-iteration-convergence e sob as mesmas condições @simultanious-iterations-assumption-1 e @simultanious-iterations-assumption-2
@@ -1789,7 +1789,7 @@ Assim é mais tranquilo de ver que $C(Z^((k))) = C(accent(Q, \^)^((k))) = C(A^k 
 == Iteração Simultânea $<=>$ Algoritmo QR
 Beleza, agora a gente pode tentar entender o algoritmo QR (Não é um algoritmo pra calcular a fatoração QR, mas usa ela para calcular os autovalores e autovetores de A). A gente vai aplicar a iteração simultânea na identidade, assim, a gente até remove os acentos de $accent(Q,\^)^((k))$ e $accent(R,\^)^((k))$. A gente vai fazer umas substituições que eu vou explicar direitinho depois.
 
-Primeiro de tudos, temos um algoritmo de iteração simultânea com uma leve adaptação, mostraremos que ele e o algoritmo qr são equivalentes
+Primeiro de tudo, temos um algoritmo de iteração simultânea com uma leve adaptação, mostraremos que ele e o algoritmo QR são equivalentes
 
 #figure(
   kind: "algorithm",
@@ -1855,10 +1855,10 @@ Agora podemos visualizar a convergência de ambos os algoritmos.
 ]
 
 == Convergência do algoritmo QR
-Show, agora a gente pode entender melhor como que esse algoritmo acha os autovalores e autovetores. A parte dos autovetores a gente consegue visualizara pela equação @unshifted-qr-eigenvectors-estimative, e pelo @unshifted-qr-and-sumultanious-iteration-equivalence, já que, se o método de iteração simultânea converge para autovetores e tanto ele quanto o algoritmo QR geram as mesmas matrizes, obviamente ambos vão ter as matrizes $Q$ convergindo para a matriz de colunas sendo os autovetores. Como $Q$ converge pra matriz de autovetores, por consequência, se eu faço $Q^T A Q$, isso vai convergir pra matriz com os autovalores de $A$ na diagonal (Diagonalização)
+Show, agora a gente pode entender melhor como que esse algoritmo acha os autovalores e autovetores. A parte dos autovetores a gente consegue visualizar pela equação @unshifted-qr-eigenvectors-estimative, e pelo @unshifted-qr-and-sumultanious-iteration-equivalence, já que, se o método de iteração simultânea converge para autovetores e tanto ele quanto o algoritmo QR geram as mesmas matrizes, obviamente ambos vão ter as matrizes $Q$ convergindo para a matriz de colunas sendo os autovetores. Como $Q$ converge pra matriz de autovetores, por consequência, se eu faço $Q^T A Q$, isso vai convergir pra matriz com os autovalores de $A$ na diagonal (Diagonalização)
 
 #theorem[
-  Deixe que o @unshifted-qr-algorithm seja aplicado em uma matriz real simétrica $A$ que os autovalores satisfazem $|lambda_1| > |lambda_2| > ... > |lambda_m|$ e que a matriz de autovetores correspondente $Q$ não tem blocos singulares (Todos os blocos da matriz formam matrizes inversíveis). Então, conforme $k -> infinity$, $A^((k))$ converge linearmente com constante $max_j(|lambda_(j+1)|\/|lambda_j|)$ para a matriz com os autovalores na diagonal e $Q^((k))$ converge na mesma velocidade para $Q$
+  Deixe que o @unshifted-qr-algorithm seja aplicado em uma matriz real simétrica $A$ cujos autovalores satisfazem $|lambda_1| > |lambda_2| > ... > |lambda_m|$ e que a matriz de autovetores correspondente $Q$ não tem blocos singulares (Todos os blocos da matriz formam matrizes inversíveis). Então, conforme $k -> infinity$, $A^((k))$ converge linearmente com constante $max_j(|lambda_(j+1)|\/|lambda_j|)$ para a matriz com os autovalores na diagonal e $Q^((k))$ converge na mesma velocidade para $Q$
 ]
 
 
@@ -1870,10 +1870,10 @@ Show, agora a gente pode entender melhor como que esse algoritmo acha os autoval
 
 #pagebreak()
 
-A ideia aqui é a inserção dos shifts $A -> A - mu I$ e discutir por que que essa ideia nada intuitiva funciona e leva a uma convergência cúbica.
+A ideia aqui é inserir os shifts $A -> A - mu I$ e discutir por que que essa ideia nada intuitiva funciona e leva a uma convergência cúbica.
 
-== Conexao com a Iteração Reversa
-A gente tinha visto que o algoritmo QR unshifted (@unshifted-qr-algorithm) era a mesma coisa que aplicar a iteração reversa na matriz identidade. Tem um porém, o @unshifted-qr-algorithm também é equivalente a aplicar a iteração inversa simultânea numa matriz identidade "invertida" P. Vamo tentar desenvolver melhor essa ideia:
+== Conexão com a Iteração Inversa
+A gente tinha visto que o algoritmo QR unshifted (@unshifted-qr-algorithm) era a mesma coisa que aplicar a iteração inversa na matriz identidade. Tem um porém, o @unshifted-qr-algorithm também é equivalente a aplicar a iteração inversa simultânea numa matriz identidade "invertida" P. Vamo tentar desenvolver melhor essa ideia:
 
 Seja $Q^((k))$, assim como na última lecture, o fator ortogonal no $k$-ésimo passo da iteração do algoritmo QR. Mostramos antes que o produto acumulado dessas matrizes forma:
 $
@@ -1895,15 +1895,15 @@ $
   P = mat(,,,1;,,dots.up;,1;1)
 $
 
-Bem, como $P^2 = I$, a gente pode reescrever a equação que tinhamos anteriormente como:
+Bem, como $P^2 = I$, a gente pode reescrever a equação que tínhamos anteriormente como:
 $
   A^(-k)P = (underline(Q)^((k))P)(P(underline(R)^((k)))^(-T)P)
 $
 
-Perceba que $underline(Q)^((k))P$ é ortogonal ($underline(Q)^((k))$ é ortogonal e $P$ também) e $P(underline(R)^((k)))^(-T)P$ é triangular superior ($(underline(R)^((k)))^(-T)$ é triangular inferior, daí eu inverto a ordem das colunas, e depois a ordem das linhas, aí fica triangular superior), ou seja, a equação anterior pode ser interpretada como uma fatoração QR de $A^(-k)P$. Isso que fizemos é a mesma coisa que aplicar o agloritmo QR na matriz $A^(-1)$ usando a matriz $P$ como ponto de partida do algoritmo.
+Perceba que $underline(Q)^((k))P$ é ortogonal ($underline(Q)^((k))$ é ortogonal e $P$ também) e $P(underline(R)^((k)))^(-T)P$ é triangular superior ($(underline(R)^((k)))^(-T)$ é triangular inferior, daí eu inverto a ordem das colunas, e depois a ordem das linhas, aí fica triangular superior), ou seja, a equação anterior pode ser interpretada como uma fatoração QR de $A^(-k)P$. Isso que fizemos é a mesma coisa que aplicar o algoritmo QR na matriz $A^(-1)$ usando a matriz $P$ como ponto de partida do algoritmo.
 
-== Conexão com o Algoritmo de Iteração Reversa com Shifts
-Ok, a gente viu então que o algoritmo QR é tipo uma mistureba da iteração reversa e da iteração simultânea reversa. O negócio é que a gente viu em umas lectures anteriores que o último que mencionei pode ser melhorado com o uso de shifts (@shifted-qr-with-well-known-shifts). Isso é como inserir shifts nos dois algoritmos que comentei anterioremente. Vou escrever o algoritmo aqui novamente (Omiti a parte final de obter as submatrizes):
+== Conexão com o Algoritmo de Iteração Inversa com Shifts
+Ok, a gente viu então que o algoritmo QR é tipo uma mistureba da iteração inversa e da iteração simultânea inversa. O negócio é que a gente viu em umas lectures anteriores que o último que mencionei pode ser melhorado com o uso de shifts (@shifted-qr-with-well-known-shifts). Isso é como inserir shifts nos dois algoritmos que comentei anteriormente. Vou escrever o algoritmo aqui novamente (Omiti a parte final de obter as submatrizes):
 
 #figure(
   kind: "algorithm",
@@ -1936,37 +1936,37 @@ $
   A^((k)) = (underline(Q)^((k)))^T  A  underline(Q)^((k))
 $
 
-Se você para pra olhar, é a mesma coisa que a gente definiu no @unshifted-qr-and-sumultanious-iteration-equivalence (Segunda equação). O problema é que a primeira equação não vale mais, ela vai ser substituida por:
+Se você para pra olhar, é a mesma coisa que a gente definiu no @unshifted-qr-and-sumultanious-iteration-equivalence (Segunda equação). O problema é que a primeira equação não vale mais, ela vai ser substituída por:
 $
   product_(j=k)^1 (A - mu^((j))I) = underline(Q)^((k)) underline(R)^((k))
 $
 
-Aí a gente não precisa entrar em detalhes da prova dessa equivalência. Isso acarreta que as colunas de $underline(Q)^((k))$ aos poucos vão convergindo para autovetores de A. O livro da uma ênfase na primeira e na última coluna, onde cada uma é equivalente a apliar o algoritmo da iteração reversa com shifts nos vetores canônicos $e_1$ e $e_m$ respectivamente.
+Aí a gente não precisa entrar em detalhes da prova dessa equivalência. Isso acarreta que as colunas de $underline(Q)^((k))$ aos poucos vão convergindo para autovetores de A. O livro dá uma ênfase na primeira e na última coluna, onde cada uma é equivalente a aplicar o algoritmo da iteração inversa com shifts nos vetores canônicos $e_1$ e $e_m$ respectivamente.
 
 == Conexão com a Iteração do Quociente de Rayleigh
-Beleza, vimos que os shifts são bem poderosos para o cálculo das matrizes, mas aí tu pode tá se perguntando: "Q djabo eu faço pra escolher meus shift? Eu tenho q ser Mãe de Ná?". E você está corretíssimo, precisamos de um método para escolher shifts interessantes para o algoritmo.
+Beleza, vimos que os shifts são bem poderosos para o cálculo das matrizes, mas aí você pode tá se perguntando: "Q djabo eu faço pra escolher meus shift? Eu tenho q ser Mãe de Ná?". E você está corretíssimo, precisamos de um método para escolher shifts interessantes para o algoritmo.
 
 Faz sentido a gente tentar usar o quociente de Rayleigh pra isso. A gente quer tentar fazer com que a última coluna de $underline(Q)^((k))$ converja. Então faz sentido a gente usar o Quociente de Rayleigh com essa última coluna né?
 $
   mu^((k)) = ((q_m^((k)))^T A q_m^((k)))/(q_m^((k))^T q_m^((k))) = (q_m^((k)))^T A q_m^((k)))
 $
 
-Se escolhermos esse valor, as estimativas $mu^((k))$ (Estimativa de autovalor) e $q_m^((k))$ estimativa de autovetor são identicos àqueles computados pela iteração do quociente de rayleigh com o vetor inicial sendo $e_m$
+Se escolhermos esse valor, as estimativas $mu^((k))$ (Estimativa de autovalor) e $q_m^((k))$ estimativa de autovetor são idênticos àqueles computados pela iteração do quociente de Rayleigh com o vetor inicial sendo $e_m$
 
-Tem um negócio bem massa que a gente pode ver com isso. Que o valor $A^((k))_(m m)$ é igual a $r(q_m^((k)))$ ($r$ sendo a função do quociente de rayleigh), a gente pode visualizar assim:
+Tem um negócio bem massa que a gente pode ver com isso. Que o valor $A^((k))_(m m)$ é igual a $r(q_m^((k)))$ ($r$ sendo a função do quociente de Rayleigh), a gente pode visualizar assim:
 $
   A^((k))_(m m) = e_m^T A^((k)) e_m = e_m^T (underline(Q)^((k)))^T A underline(Q)^((k)) e_m = q_m^((k))^T A q_m^((k))
 $
 
-Ou seja, escolher $mu^((k))$ como sendo o coeficiente de rayleigh de $q_m^((k))$ é a mesma coisa que escolher ele como sendo a última entrada de $A^((k))$. A gente chama isso de *Shift do Quociente de Rayleigh*.
+Ou seja, escolher $mu^((k))$ como sendo o quociente de Rayleigh de $q_m^((k))$ é a mesma coisa que escolher ele como sendo a última entrada de $A^((k))$. A gente chama isso de *Shift do Quociente de Rayleigh*.
 
 == Wilkinson Shift
-A gente tem um problema com o método anterior. Nem sempre escolhermos $A^((k))_(m m)$ ou $r(q_m^((k)))$ como os shifts para convergência funciona. Um exemplo disso é a matriz:
+A gente tem um problema com o método anterior. Nem sempre escolher $A^((k))_(m m)$ ou $r(q_m^((k)))$ como os shifts para convergência funciona. Um exemplo disso é a matriz:
 $
   mat(0, 1;1, 0)
 $
 
-Isso ocorre porque temos uma simetria nos autovalores ($1$ e $-1$) e $A^((k))_(m m) = 0$, o que acarreta que ao escolhermos esse valor como shift, o algoritmo tende a beneficiar ambos os autovalores igualmente (Ou seja, eu não tá mais próximo de nenhum, vou ta igualmente distante dos dois). A gente precisa de uma estimativa que quebre a simetria, vamo fazer o seguinte então:
+Isso ocorre porque temos uma simetria nos autovalores ($1$ e $-1$) e $A^((k))_(m m) = 0$, o que acarreta que ao escolhermos esse valor como shift, o algoritmo tende a beneficiar ambos os autovalores igualmente (Ou seja, eu não estou mais próximo de nenhum, vou ta igualmente distante dos dois). A gente precisa de uma estimativa que quebre a simetria, vamo fazer o seguinte então:
 
 Deixe $B$ ser definida pelo bloco $2 times 2$ inferior direito da matriz $A^((k))$
 $
@@ -1978,13 +1978,13 @@ $
   mu = a_m - ("sign"(delta)b_(m-1)^2)/(|delta| + sqrt(delta^2 + b_(m-1)^2))
 $
 
-onde $delta = (a_(m-1) - a_m)/2$. Se $delta = 0$, eu posso definir $"sign"(delta)$ como sendo $1$ ou $-1$ arbitrariamente. O *Shift de Wilkinson* também atinge convergência cúbica e, nos piores casos, pelo menos quadrática (Pode ser mostrado). Em partiular, o algoritmo QR com shift de Wilkinson sempre converge.
+onde $delta = (a_(m-1) - a_m)/2$. Se $delta = 0$, eu posso definir $"sign"(delta)$ como sendo $1$ ou $-1$ arbitrariamente. O *Shift de Wilkinson* também atinge convergência cúbica e, nos piores casos, pelo menos quadrática (Pode ser mostrado). Em particular, o algoritmo QR com shift de Wilkinson sempre converge.
 
 == Estabilidade e Precisão
 Como esperado, os algoritmos vistos anteriormente são *backward stable*, ou seja, calcular os autovalores de uma matriz $A$ com os algoritmos é o mesmo que calcular os autovalores de uma matriz levemente perturbada $accent(A, \~)$ do modo puramente matemático. O teorema a seguir pode ser provado, mas não é o intuito:
 
 #theorem[
-  Deixe uma matriz real, simétrica e tridiagonal $A in RR^(m times m)$ ser diagonalizada pelo algoritmo QR (@shifted-qr-with-well-known-shifts) em um computador ideal. Deixe $accent(Lambda, \~)$ ser a matriz de autovalores de $A$ computada por aritmética de ponto flutuante e $accent(Q, \~)$ a matriz exatamente ortogonal associada ao produto dos refletores de householder e rotações utilizadas nos algoritmos, temos que:
+  Deixe uma matriz real, simétrica e tridiagonal $A in RR^(m times m)$ ser diagonalizada pelo algoritmo QR (@shifted-qr-with-well-known-shifts) em um computador ideal. Deixe $accent(Lambda, \~)$ ser a matriz de autovalores de $A$ computada por aritmética de ponto flutuante e $accent(Q, \~)$ a matriz exatamente ortogonal associada ao produto dos refletores de Householder e rotações utilizadas nos algoritmos, temos que:
   $
     accent(Q, \~) accent(Lambda, \~) accent(Q, \~) = A + delta A
   $
@@ -1992,10 +1992,10 @@ Como esperado, os algoritmos vistos anteriormente são *backward stable*, ou sej
   $
     (||delta A||)/(||A||) = O(epsilon_"machine")
   $
-  para algua $delta A in CC^(m times m)$
+  para alguma $delta A in CC^(m times m)$
 ]<qr-algorithm-stability-and-precision>
 
-Isso mostra que temos resultados muito bom! Inclusive, juntando com alguns outros teoremas que vimos (@qr-algorithm-stability-and-precision e @householder-stability-and-precision), temos que, para todo autovalor $lambda_j$, o autovalor computado $accent(lambda_j, \~)$ satisfaz:
+Isso mostra que temos resultados muito bons! Inclusive, juntando com alguns outros teoremas que vimos (@qr-algorithm-stability-and-precision e @householder-stability-and-precision), temos que, para todo autovalor $lambda_j$, o autovalor computado $accent(lambda_j, \~)$ satisfaz:
 $
   (|accent(lambda_j, \~) - lambda_j|)/(||A||) = O(epsilon_"machine")
 $
@@ -2007,7 +2007,7 @@ $
 ]
 
 #pagebreak()
-Os Discos de Gershgorin é um método de estimar *onde* estão os autovalores de uma matriz complexa no plano de *Argand-Gauss* (Aquele plano que representa os complexos). Como assim? Vamos pegar uma matriz aleatória $A in CC^(3 times 3)$, eu sei que ela tem, no máximo, 3 autovalores. Aplicando o teorema dos discos (Vou explicar posteriormente como aplicar, vamos só entender a ideia) eu obtive o seguinte resultado:
+O método dos discos de Gershgorin é uma forma de estimar *onde* estão os autovalores de uma matriz complexa no plano de *Argand-Gauss* (Aquele plano que representa os complexos). Como assim? Vamos pegar uma matriz aleatória $A in CC^(3 times 3)$, eu sei que ela tem, no máximo, 3 autovalores. Aplicando o teorema dos discos (Vou explicar posteriormente como aplicar, vamos só entender a ideia) eu obtive o seguinte resultado:
 
 #figure(
   image("images/Gershgorin-Circles.jpg"),
@@ -2065,9 +2065,9 @@ Isso significa que os autovalores da minha matriz $A$ estão em *algum lugar* de
 #pagebreak()
 
 == Algoritmo de Jacobi
-A gente pode imaginar uma matriz $A$ como uma representação de um elipsóide num plano. Tente imaginar no plano $3$D. Se a gente conseguir rotacionar essa matriz $A$ (Rotacionar a elipe) até o ponto de que os eixos da elipse se alinhem com os eixos do plano, então $A$ seria diagonal (Ou seja, a gente obteria uma diagonalização de $A$).
+A gente pode imaginar uma matriz $A$ como uma representação de um elipsoide num plano. Tente imaginar no plano $3$D. Se a gente conseguir rotacionar essa matriz $A$ (Rotacionar a elipse) até o ponto de que os eixos da elipse se alinhem com os eixos do plano, então $A$ seria diagonal (Ou seja, a gente obteria uma diagonalização de $A$).
 
-Para uma melhor vizualisação desse conceito, veja #underline[#link("https://youtu.be/dQQ2PXo2maM?si=zsqU_lXXAm8mig0O")[esse vídeo]]
+Para uma melhor visualização desse conceito, veja #underline[#link("https://youtu.be/dQQ2PXo2maM?si=zsqU_lXXAm8mig0O")[esse vídeo]]
 
 Ok, então o que podemos fazer pra ir fazendo isso? Vamos aplicando pequenas rotações $2 times 2$ até obter o resultado designado, as rotações são do tipo:
 $
@@ -2082,21 +2082,21 @@ $
   J^T A J = "Diagonal"
 $
 
-== Bisection
-Antes de tudo, vou explicar o que é o algoritmo de Bisection. Ele é um algoritmo pra estimar as raízes de uma função.
+== Bissecção
+Antes de tudo, vou explicar o que é o algoritmo de bissecção. Ele é um algoritmo pra estimar as raízes de uma função.
 
-Temos uma função $f(x)$ e queremos estimar suas raízes. Então pegamos uma região $[a, b]$ de forma que $f(a)<0$ e $f(b)>0$ (Ou o contrário). Pelo TVI, isso significa que uma raíz $f(delta)=0$ é tal que $delta in [a, b]$. Pegamos então o ponto médio do intervalo $c = (a+b)/2$ e calculamos $f(c)$. Daí, fazemos a seguinte análise:
+Temos uma função $f(x)$ e queremos estimar suas raízes. Então pegamos uma região $[a, b]$ de forma que $f(a)<0$ e $f(b)>0$ (Ou o contrário). Pelo TVI, isso significa que uma raiz $f(delta)=0$ é tal que $delta in [a, b]$. Pegamos então o ponto médio do intervalo $c = (a+b)/2$ e calculamos $f(c)$. Daí, fazemos a seguinte análise:
 
-- Se $f(a)f(c)<0$, então a raíz $delta$ está a esquerda de $c$, então eu vou fazer o processo novamente no intervalo $[a, c]$. Se não, então a raíz não está no intervalo $[a, c]$
-- Se $f(b)f(c)<0$, então a raíz $delta$ está a direita de $c$, então eu vou fazer o processo novamente no intervalo $[c, b]$. Se não, então a raíz não está no intervalo $[c, b]$
+- Se $f(a)f(c)<0$, então a raiz $delta$ está à esquerda de $c$, então eu vou fazer o processo novamente no intervalo $[a, c]$. Se não, então a raiz não está no intervalo $[a, c]$
+- Se $f(b)f(c)<0$, então a raiz $delta$ está à direita de $c$, então eu vou fazer o processo novamente no intervalo $[c, b]$. Se não, então a raiz não está no intervalo $[c, b]$
 
 #image("images/function-example.png")
 
-Essa é a ideia para achar os autovalores, aplicamos isso no polinômio característico. Ué, mas usar o polinômio não era uma ideia ruim de autovalor? Na real que a ideia ruim é achar a raíz do polinômio pelos seus *coeficientes*, isso sim é instável. No método de bisection a gente não precisa calcular isso.
+Essa é a ideia para achar os autovalores, aplicamos isso no polinômio característico. Ué, mas usar o polinômio não era uma ideia ruim para autovalores? Na real, a ideia ruim é achar a raiz do polinômio pelos seus *coeficientes*, isso sim é instável. No método de bissecção a gente não precisa calcular isso.
 
 Vamos definir algumas coisas antes de continuar com o algoritmo.
 
-Chame de $A^((j))$ a submatriz principal de $A$ com tamanho $j times j$ e tenha que $A in RR^(m times m)$ é tridiagonal, simétrica e não-redutível (0 fora da diagonal, com exceção das diagonais superior e inferior)
+Chame de $A^((j))$ a submatriz principal de $A$ com tamanho $j times j$ e suponha que $A in RR^(m times m)$ seja tridiagonal, simétrica e irredutível (0 fora da diagonal, com exceção das diagonais superior e inferior)
 $
   A = mat(
     a_1, b_1;
@@ -2107,7 +2107,7 @@ $
   )
 $
 
-Tenha também o seguinte teorema (É um exercício do livro)
+Considere também o seguinte teorema (É um exercício do livro)
 
 #theorem[
   Se $A in CC^(m times m)$ é tridiagonal, hermitiana e as entradas acima e abaixo da diagonal são diferentes de 0, então os autovalores de $A$ são todos distintos
@@ -2133,7 +2133,7 @@ $
   )
 $
 
-E vamos analisar a seguinte sequência (Lembre-se que $det(A) = product_(i=1)^m lambda_i$):
+E vamos analisar a seguinte sequência (Lembre-se de que $det(A) = product_(i=1)^m lambda_i$):
 - $det(A^((1))) = 1 =>$ 0 autovalores negativos
 - $det(A^((2))) = -1 =>$ 1 autovalor negativo
 - $det(A^((3))) = -3 =>$ 1 autovalor negativo
@@ -2146,11 +2146,11 @@ E vamos analisar a seguinte sequência (Lembre-se que $det(A) = product_(i=1)^m 
   $
 ]
 
-É fácil notar que a quantidade de autovalores negativos de $A$ está ligado a quantas vezes o sinal do determinante muda na sequência de Sturm (de 0 e + para - ou de - para 0 ou +). Mas por que isso é interessante? Eu falei e falei mas não estou vendo muito a utilidade disso.
+É fácil notar que a quantidade de autovalores negativos de $A$ está ligada a quantas vezes o sinal do determinante muda na sequência de Sturm (de 0 e + para - ou de - para 0 ou +). Mas por que isso é interessante? Eu falei e falei mas não estou vendo muito a utilidade disso.
 
 Por conta dessas estimações, conseguimos, por exemplo, saber quantos autovalores estão dentro de um intervalo $[a,b]$. Vamos fazer a inserção de um shift $x I$. Vamos calcular os autovalores de $A - x I$, mas por quê? Acontece que os autovalores de $A - x I$ são $lambda - x$, ou seja, se eu pegar todos os valores de $lambda - x < 0 <=> lambda < x$, logo, eu consigo estimar a quantidade de autovalores de $A$ no intervalo $[-infinity, x]$
 
-Também podemos fazer uma pequena troca e fazer um passo-a-passo mais conciso. Se vermos como $A$ é formada, temos que:
+Também podemos fazer uma pequena troca e fazer um passo a passo mais conciso. Se vermos como $A$ é formada, temos que:
 $
   det(A^((k))) = a_k det(A^((k-1))) - b^2_(k-1) det(A^((k-2)))
 $
@@ -2160,18 +2160,18 @@ $
   p^((k))(x) = (a_k - x)p^((k-1))(x) - b_(k-1)^2 p^((k-2))(x)
 $
 
-E se definirmos $p^((-1))(x)=0$ e $p^((0))(x)=1$, conseguimos, uma fórmula de recorrência para $k = 1, 2, ..., m$
+E se definirmos $p^((-1))(x)=0$ e $p^((0))(x)=1$, conseguimos uma fórmula de recorrência para $k = 1, 2, ..., m$
 
 == Dividir para Conquistar
-Esse método consiste em pegar a matriz tridiagonal e subdividi-la em matrizes menores que são mais fáceis de se trabalhar. A ideia principal é a seguinte. Temos $T in RR^(m times m)$ com $m >= 2$ simétrica, tridiagonal e irredutível (No sentido que os valores fora da diagonal são diferentes de 0). Então podemos dividir a matriz $T$ da seguinte forma:
+Esse método consiste em pegar a matriz tridiagonal e subdividi-la em matrizes menores que são mais fáceis de se trabalhar. A ideia principal é a seguinte. Temos $T in RR^(m times m)$ com $m >= 2$ simétrica, tridiagonal e irredutível (No sentido de que os valores fora da diagonal são diferentes de 0). Então podemos dividir a matriz $T$ da seguinte forma:
 
 #image("images/tridiagonal-sum-factorization.png")
 
-Fazemos essa divisão em que $T_1$ é $n times n$ e $T_2$ é $m-n times m-n$. A diferença de $T_1$ para $accent(T, \^)_1$ é que o elemento $t_(n n)$ foi substituido por $t_(n n) - beta$ e a diferença de $T_2$ para $accent(T, \^)_2$ é que o elemento $t_(n+1 n+1)$ foi trocado por $t_(n+1 n+1) - beta$. Após fazer essa divisão, a gente vai subdividindo $accent(T, \^)_j$ da mesma forma que fizemos com $T$, de forma que no final vamos ter uma matriz $1 times 1$ (A qual sabemos com certeza quem é o autovalor).
+Fazemos essa divisão em que $T_1$ é $n times n$ e $T_2$ é $m-n times m-n$. A diferença de $T_1$ para $accent(T, \^)_1$ é que o elemento $t_(n n)$ foi substituído por $t_(n n) - beta$ e a diferença de $T_2$ para $accent(T, \^)_2$ é que o elemento $t_(n+1 n+1)$ foi trocado por $t_(n+1 n+1) - beta$. Após fazer essa divisão, a gente vai subdividindo $accent(T, \^)_j$ da mesma forma que fizemos com $T$, de forma que no final vamos ter uma matriz $1 times 1$ (da qual sabemos com certeza qual é o autovalor).
 
 Beleza, mas como que isso vai me ajudar? É possível mostrar que, sabendo os autovalores de $accent(T, \^)_j$, conseguimos achar os autovalores de $T$. Mostrando isso, acaba que isso vira um caso de recursão, já que, ao acharmos o autovalor da matriz $1 times 1$ (Trivial), vamos subindo até o caso $m times m$ ($T$).
 
-Vamos supor que conhecemos os autovalores de $accent(T, \^)_j$. Vamos então supor a seguinte diagonalização: $accent(T, \^) = Q_j D_j Q_j^T$. Podemos então fazer a seguinte transformação de similaridade:
+Vamos supor que conheçamos os autovalores de $accent(T, \^)_j$. Vamos então supor a seguinte diagonalização: $accent(T, \^) = Q_j D_j Q_j^T$. Podemos então fazer a seguinte transformação de similaridade:
 $
   T = mat(
     Q_1;
@@ -2191,7 +2191,7 @@ $
   )
 $
 
-Onde $z^T = mat(q_1^T, q_2^T)$, onde $q_1^T$ é a última linha de $Q_1$ e $q_2^T$ é a última linha de $Q_2$. O segundo termo do interior da matriz pode ser dificil de visualizar. O primeiro é bem intuitivo de que vai se transformar em $mat(accent(T, \^)_1;,accent(T, \^)_2)$, mas o segundo não é tão intuitivo. Vou tentar explicar melhor.
+onde $z^T = mat(q_1^T, q_2^T)$, onde $q_1^T$ é a última linha de $Q_1$ e $q_2^T$ é a última linha de $Q_2$. O segundo termo do interior da matriz pode ser difícil de visualizar. É bem intuitivo que o primeiro vai se transformar em $mat(accent(T, \^)_1;,accent(T, \^)_2)$, mas o segundo não é tão intuitivo. Vou tentar explicar melhor.
 
 Pelo que definimos antes, podemos visualizar $Q_1$ e $Q_2$ como
 $
@@ -2260,18 +2260,18 @@ $
   )
 $
 
-Que é justamente a matriz que tinhamos antes, então a fatoração está correta! Beleza, então eu só preciso achar os autovalores de
+Que é justamente a matriz que tínhamos antes, então a fatoração está correta! Beleza, então eu só preciso achar os autovalores de
 $
   mat(D_1;,D_2) + beta z z^T
 $
-já que ela é similar a $T$ ($mat(Q_1^T;,Q_2^T)mat(Q_1;,Q_2)=I$). Mas como que eu faço isso? Em vez de trabalhar com o caso especifico de $z$, vamos generalizar para qualquer vetor $w$.
+já que ela é similar a $T$ ($mat(Q_1^T;,Q_2^T)mat(Q_1;,Q_2)=I$). Mas como que eu faço isso? Em vez de trabalhar com o caso específico de $z$, vamos generalizar para qualquer vetor $w$.
 
 #theorem("Equação Secular")[
   Queremos achar os autovalores de $D + w w^T$ onde $D$ é uma matriz diagonal com entradas distintas (@tridiagonal-distinct-eigenvalues), então esses autovalores são as raízes da função
   $
     f(lambda) = 1 + sum_(j=1)^m (w_j^2)/(d_j - lambda)
   $
-  Onde $d_j$ são as entradas de $D$ e $w_j$ as entradas de $w$
+  onde $d_j$ são as entradas de $D$ e $w_j$ as entradas de $w$
 ]
 #proof[
   Vamos supor que $q$ é um autovetor de $D + w w^T$, então temos:
@@ -2302,13 +2302,13 @@ Calcular a SVD de $A$ usando que $herm(A) A = V herm(Sigma) Sigma V$ igual a um 
 
 1. Calcule $A^* A$
 2. Calcular $A^* A = V Lambda V$
-3. Defina $Sigma$ como a matriz $m times n$ não-negativa que é a raíz de $Lambda$
+3. Defina $Sigma$ como a matriz $m times n$ não-negativa que é a raiz de $Lambda$
 4. Resolva $U Sigma = A V$ para uma $U$ unitária
 
-Só que a gente pode mostrar que esse algoritmo não é ideal é instável. Pelo Exercício 26.3 (b) do livro, temos o seguinte:
+Só que a gente pode mostrar que esse algoritmo não é ideal: é instável. Pelo Exercício 26.3 (b) do livro, temos o seguinte:
 
 #theorem[
-  Suponha que $A$ é normal. Para cada autovalor $accent(lambda, ~)_j$ de $A + delta A$, existe um autovalor $lambda_j$ de $A$ tal que
+  Suponha que $A$ seja normal. Para cada autovalor $accent(lambda, ~)_j$ de $A + delta A$, existe um autovalor $lambda_j$ de $A$ tal que
   $
     |accent(lambda, ~)_j - lambda_j| < ||delta A||_2
   $
@@ -2334,17 +2334,17 @@ $
   |accent(lambda, ~)_k - lambda_k| = O(epsilon_"machine" dot ||A^*A||) = O(epsilon_"machine" dot ||A||^2)
 $
 
-Então a gente pode tirar a raíz desses valores computados, correto?
+Então a gente pode tirar a raiz desses valores computados, correto?
 $
   |accent(sigma_k, ~) - sigma_k| = O(|accent(lambda, ~)_k - lambda_k|\/sqrt(lambda_k)) = O(epsilon_"machine" ||A||^2 \/ sigma_k)
 $
 
-E isso é pior do que antes, ou seja, mesmo que utilizemos algoritmos estáveis para calcular os autovalores de $A^*A$ e tirar sua raíz quadrada, ainda teríamos erros maiores do que algoritmos diretos para calcular os valores singulares.
+E isso é pior do que antes, ou seja, mesmo que utilizemos algoritmos estáveis para calcular os autovalores de $A^*A$ e tirar sua raiz quadrada, ainda teríamos erros maiores do que algoritmos diretos para calcular os valores singulares.
 
 == Redução para um problema de Autovalores
-Por conta disso, reduzimos o problema de SVD a um problema de autovalores, que é sensível à perturbações.
+Por conta disso, reduzimos o problema de SVD a um problema de autovalores, que é sensível a perturbações.
 
-Um algoritmo estável para calcular a SVD de $A$, usa a matriz
+Um algoritmo estável para calcular a SVD de $A$ usa a matriz
 
 $
   H = mat(
@@ -2370,7 +2370,7 @@ $
   )
 $
 
-Ou:
+ou:
 
 $
   H = mat(
@@ -2390,7 +2390,7 @@ $
 
 É uma decomposição em autovalores de $H$, e fica claro que os autovalores de $H$ são os valores singulares de $A$, em módulo.
 
-Agora note que ao calcular os autovalores de $H$, pagamos $kappa(A)$, e não $kappa^2(A)$, Pois
+Agora note que ao calcular os autovalores de $H$, pagamos $kappa(A)$, e não $kappa^2(A)$, pois
 
 $
   kappa(H) = norm(H)_2 dot norm(inv(H))_2 = (sigma_1 (H)) / (sigma_m (H)) = (sigma_1 (A)) / (sigma_m (A)) = kappa(A).
@@ -2404,16 +2404,16 @@ Porém, nós vimos algoritmos de autovalores para matrizes tridiagonais, e $H$ n
   image("images/svd-algorithm-phases.png")
 )
 
-== Bidiagonalização de Galub-Kahan
-A ideia é aplicar matrizes unitárias distintas na esquerda de $A$ e na sua direita, e advinha que tipo de matrizes usamo? Exatamente: *Refletores de Householder*. A ideia é aplicar refletores a esquerda de $A$ para colocar zeros abaixo da diagonal principal e a direita para aplicar zeros após a diagonal superior de $A$:
+== Bidiagonalização de Golub-Kahan
+A ideia é aplicar matrizes unitárias distintas na esquerda de $A$ e na sua direita, e adivinha que tipo de matrizes usamo? Exatamente: *Refletores de Householder*. A ideia é aplicar refletores à esquerda de $A$ para colocar zeros abaixo da diagonal principal e à direita para aplicar zeros após a diagonal superior de $A$:
 
 #figure(
   image(width: 70%, "images/galub-kahan-diagonalization.png"),
-  caption: [Bidiagonalização de Galub-Kahan exemplificada]
+  caption: [Bidiagonalização de Golub-Kahan exemplificada]
 )
 
 == Métodos de Bidiagonalização mais eficientes
-Um método mais rápido que podemos aplicar quando $m > n$ é a _Bidiagonalização de Lawson-Hanson-Chan_, que consiste em aplicar a bidiagonalização de Galub-Kahan em $R$ da fatoração QR de $A$. Pois assim reduzimos o problema para uma bidiagonalização numa matriz triangular, veja:
+Um método mais rápido que podemos aplicar quando $m > n$ é a _Bidiagonalização de Lawson-Hanson-Chan_, que consiste em aplicar a bidiagonalização de Golub-Kahan em $R$ da fatoração QR de $A$. Pois assim reduzimos o problema para uma bidiagonalização numa matriz triangular, veja:
 
 #figure(
   image("images/lhc-bidiagonalization.png"),
@@ -2422,7 +2422,7 @@ Um método mais rápido que podemos aplicar quando $m > n$ é a _Bidiagonalizaç
 
 Isso gera uma redução na quantidade de operações gastas para fazer o algoritmo. O problema é que, de acordo com o livro, isso só vale a pena quando $m > 5/3 n$. O interessante seria generalizar isso para o caso $m > n$. E isso é possível!
 
-A ideia para essa generalização é não fazer a fatoração QR no inicio do algoritmo, mas em pontos adequados do algoritmo. Mas que pontos são esses? Conforme vamos fazendo a bidiagonalização, a proporção de $m$ e $n$ vai alterando a cada passo do algoritmo, como assim? Imagine que estamos aplicando o algoritmo numa matriz $10000 times 30$, no segundo passo do algoritmo, perceba que vamos aplicar na matriz $9999 times 29$, se fizermos a proporção de ambos:
+A ideia para essa generalização é não fazer a fatoração QR no início do algoritmo, mas em pontos adequados do algoritmo. Mas que pontos são esses? Conforme vamos fazendo a bidiagonalização, a proporção de $m$ e $n$ vai alterando a cada passo do algoritmo, como assim? Imagine que estamos aplicando o algoritmo numa matriz $10000 times 30$, no segundo passo do algoritmo, perceba que vamos aplicar na matriz $9999 times 29$, se fizermos a proporção de ambos:
 $
   10000/30 approx 333,33 \
   9999/29 approx 344,79 \
@@ -2440,4 +2440,4 @@ Veja a ilustração do processo:
 )
 
 == Fase 2
-A fase 2 é aplicar algum algoritmo de autovalores na matriz que encontramos. Os dois principais algoritmos que são utilizados é uma versão modificada do algoritmo QR e o dividir e conquistar
+A fase 2 é aplicar algum algoritmo de autovalores na matriz que encontramos. Os dois principais algoritmos que são utilizados são uma versão modificada do algoritmo QR e o de dividir e conquistar
