@@ -115,11 +115,11 @@ Imagina que eu tenho um carinha chamado Luciano andando de bicicleta e ele ta se
 $
   v(t) = v_0 + a t
 $
-onde $v_0$ é a velocidade inicial da bicicleta. Da pra perceber que essa função é uma *reta*. Vamos supor que Luciano começou seu trajeto com velocidade $v_0 = 0$ e que ele está acelerando a $a = 1"m"\/"s"^2$. Então a função da velocidade dele é
+onde $v_0$ é a velocidade inicial da bicicleta. Dá pra perceber que essa função é uma *reta*. Vamos supor que Luciano começou seu trajeto com velocidade $v_0 = 0$ e que ele está acelerando a $a = 1"m"\/"s"^2$. Então a função da velocidade dele é
 $
   v(t) = t
 $
-Vamos supor também que, até agora, se passaram $t=2$ segundos. Dado essas informações, será que tem como eu saber qual a distância percorrida pelo Luciano? Dado que a velocidade dele no instante $t=2$ é $v(2) = 2$ e a distância percorrida é dada por
+Vamos supor também que, até agora, se passaram $t=2$ segundos. Dadas essas informações, será que tem como eu saber qual a distância percorrida pelo Luciano? Dado que a velocidade dele no instante $t=2$ é $v(2) = 2$ e a distância percorrida é dada por
 $
   s(t) = 1/2 a t^2 + v_0 t
 $
@@ -139,7 +139,7 @@ Se pegarmos o triângulo formado pelos pontos $(0, 0)$, $(2, 0)$ e $(2, 2)$, a �
 $
   A = 1/2 * "base" * "altura" = 1/2 * 2 * 2 = 2
 $
-que é exatamente a distância percorrida pelo Luciano. Ué, mas o que isso tem a ver com o cálculo da distância percorrida? Isso daí é só coinciência ué. Na verdade não, perceba que a base do triângulo é $t$, enquanto a altura vai ser $a dot t$, e se multiplicarmos e dividirmos por $2$, teremos
+que é exatamente a distância percorrida pelo Luciano. Ué, mas o que isso tem a ver com o cálculo da distância percorrida? Isso daí é só coincidência ué. Na verdade não, perceba que a base do triângulo é $t$, enquanto a altura vai ser $a dot t$, e se multiplicarmos e dividirmos por $2$, teremos
 $
   A = 1/2 a t^2
 $
@@ -167,10 +167,10 @@ Se a gente soma as áreas desses retângulos, a gente consegue uma aproximação
   caption: [Gráfico da função $v(t) = 3 + 2 dot sin(t) + cos(3 t)$ com $100$ retângulos para aproximação da área]
 )
 
-Da pra ver que a aproximação vai ser *bem melhor*. Essa ideia de aproximar a área com base em pequenos retângulos e somar eles é o que chamamos de *soma de riemann*, só que quanto mais retângulos adicionamos, melhor é a aproximação. Aplicando então um limite com o número de retângulos indo para infinito, conseguimos o número *exato* da área em baixo do gráfico.
+Dá pra ver que a aproximação vai ser *bem melhor*. Essa ideia de aproximar a área com base em pequenos retângulos e somar eles é o que chamamos de *soma de Riemann*, só que quanto mais retângulos adicionamos, melhor é a aproximação. Aplicando então um limite com o número de retângulos indo para infinito, conseguimos o número *exato* da área em baixo do gráfico.
 
 #definition("Soma de Riemann")[
-  Dado uma função $f(x)$ definida em um intervalo $[a,b]$, a área em baixo do gráfico da função é dada por
+  Dada uma função $f(x)$ definida em um intervalo $[a,b]$, a área em baixo do gráfico da função é dada por
   $
     A = lim_(n->infinity) sum_(i=0)^n f(x_i) Delta x_i = integral_a^b f(x) dif x
   $
@@ -189,7 +189,7 @@ Para fixar bem o conceito, que tal resolvermos um problema?
   Calcule a área em baixo da função $f(x) = x^2$ no intervalo $[0,1]$
 ]
 
-Primeiro encontramos a base dos retângulos. Aqui vamos assumir que eles tem base igual, então temos
+Primeiro encontramos a base dos retângulos. Aqui vamos assumir que eles têm base igual, então temos
 $
   Delta x = (1 - 0) / n = 1/n
 $
@@ -225,12 +225,12 @@ $
 $
 
 == Comportamento e Propriedades
-Rapaz, calcular em baixo do gráfico da certo pra função em cima do eixo $x$, mas e pra função com valor negativo? Como é que fica? Para funções com valores negativos, ele calcula a área *sobre* a curva até o eixo $x$ e retorna um valor negativo. Pegue por exemplo a @negative-function. As áreas em azul representam a área sobre os trechos $x in [-1,1]$ e $x in [3,3.5]$ e a área em verde o trecho $x in [1,3]$. Nomeando cada área como $A_1$, $A_2$ e $A_3$, respectivamente, a soma de riemann (integral) que vimos na @riemann-sum nos retornaria:
+Rapaz, calcular em baixo do gráfico dá certo pra função em cima do eixo $x$, mas e pra função com valor negativo? Como é que fica? Para funções com valores negativos, ele calcula a área *sobre* a curva até o eixo $x$ e retorna um valor negativo. Pegue por exemplo a @negative-function. As áreas em azul representam a área sobre os trechos $x in [-1,1]$ e $x in [3,3.5]$ e a área em verde o trecho $x in [1,3]$. Nomeando cada área como $A_1$, $A_2$ e $A_3$, respectivamente, a soma de riemann (integral) que vimos na @riemann-sum nos retornaria:
 $
   integral_a^b f(x) dif x = lim_(n->infinity) sum_(i=0)^n f(x_i) Delta x_i = A_1 + A_3 - A_2
 $
 
-Ou seja, ele considera como se área fosse _"negativa"_ e subtrai seu valor do total. Outra dúvida que pode surgir é: _"Quando que eu posso ou não posso integrar uma função?"_, e existe um teorema próprio para responder essa pergunta.
+Ou seja, ele considera como se a área fosse _"negativa"_ e subtrai seu valor do total. Outra dúvida que pode surgir é: _"Quando que eu posso ou não posso integrar uma função?"_, e existe um teorema próprio para responder essa pergunta.
 
 #figure(
   image("images/A2/negative-function.png", width: 40%),
@@ -241,7 +241,7 @@ Ou seja, ele considera como se área fosse _"negativa"_ e subtrai seu valor do t
   Seja $f: [a, b] -> RR$ limitada. Se o conjunto dos pontos de descontinuidade de $f$ é finito ou enumerável, então $f$ é integrável em $[a, b]$.
 ]
 
-Pegue por exemplo a função $f(x) = 1\/x$ no intervalo $[-1,1]$. Ela *não é limitada*, pois $lim_(x->0^+) f(x) = +infinity$ e $lim_(x->0^-) f(x) = -infinity$. Por tanto, ela não é integrável nesse intervalo. A ideia é que, se você tentar fazer a soma dos retângulos, você vai ter que fazer retângulos com altura infinita, o que não faz sentido. Por outro lado, a função $f(x) = 1\/x$ no intervalo $[1,2]$ é limitada e contínua, então ela é integrável nesse intervalo.
+Pegue por exemplo a função $f(x) = 1\/x$ no intervalo $[-1,1]$. Ela *não é limitada*, pois $lim_(x->0^+) f(x) = +infinity$ e $lim_(x->0^-) f(x) = -infinity$. Portanto, ela não é integrável nesse intervalo. A ideia é que, se você tentar fazer a soma dos retângulos, você vai ter que fazer retângulos com altura infinita, o que não faz sentido. Por outro lado, a função $f(x) = 1\/x$ no intervalo $[1,2]$ é limitada e contínua, então ela é integrável nesse intervalo.
 
 Agora vamos ver a função
 $
@@ -252,7 +252,7 @@ $
 $
 essa função possui um conjunto *não enumerável* de descontinuidades (não vamos entrar em detalhes de como mostrar isso, mas é verdade), então ela não é integrável no intervalo $[0,1]$. A intuição é que, em qualquer intervalo que você escolher, vai existir infinitos pontos racionais e irracionais, e por conta das descontinuidades, você não consegue fazer retângulos com um tamanho fixo, porque a descontinuidade vai te _"impedir"_ de fazer isso.
 
-As integrais também tem propriedades que podemos usar pra simplificar nossas vidas na hora de calcular elas.
+As integrais também têm propriedades que podemos usar pra simplificar nossas vidas na hora de calcular elas.
 
 #proposition[
   $
@@ -291,7 +291,7 @@ As integrais também tem propriedades que podemos usar pra simplificar nossas vi
 ]
 
 #proposition[
-  Dada uma função $f: [a, b] -> RR$, e $m$ é o valor mínimo de $f$ em $[a, b]$ e $M$ é o valor máximo de $f$ em $[a, b]$, então
+  Dada uma função $f: [a, b] -> RR$ e sendo $m$ o valor mínimo de $f$ em $[a, b]$ e $M$ o valor máximo de $f$ em $[a, b]$, então
   $
     m(b-a) <= integral_a^b f(x) dif x <= M(b-a)
   $
@@ -306,14 +306,14 @@ As integrais também tem propriedades que podemos usar pra simplificar nossas vi
 #pagebreak()
 
 == Introdução
-Quando a gente tava analisando a função de aceleração do Luciano, a gente viu que a área em baixo do gráfico da velocidade nos dava a distância percorrida. Mas perai, a gente tinha visto que a derivada da função da distância percorrida dava a velocidade, e a integral da velocidade da a distância percorrida... Isso parece ter alguma relação, e de fato tem! É essa relação que o *teorema fundamental do cálculo* nos mostra. Mas antes de falar sobre o teorema, precisamos enunciar outro que será utilizado em sua demonstração.
+Quando a gente tava analisando a função de aceleração do Luciano, a gente viu que a área em baixo do gráfico da velocidade nos dava a distância percorrida. Mas peraí, a gente tinha visto que a derivada da função da distância percorrida dava a velocidade, e a integral da velocidade dá a distância percorrida... Isso parece ter alguma relação, e de fato tem! É essa relação que o *teorema fundamental do cálculo* nos mostra. Mas antes de falar sobre o teorema, precisamos enunciar outro que será utilizado em sua demonstração.
 
 == Teorema do Valor Médio para Integrais
 O que esse teorema diz, intuitivamente, é que, dentro do intervalo $[a,b]$, tem um valor $c$ que faz com que o retângulo formado pela base $b-a$ e altura $f(c)$ tenha a mesma área que a área em baixo do gráfico da função.
 
 #figure(
   image("images/A2/mean-value-theorem-for-integrals.png", width: 30%),
-  caption: [Gráfico da função $f(x)=x^2$ com $x in [0,3]$. O retângulo formado pela base $[0,3]$ e altura $f(sqrt(3))=3$ tem mesma área que a área em baixo do gráfico da função.]
+  caption: [Gráfico da função $f(x)=x^2$ com $x in [0,3]$. O retângulo formado pela base $[0,3]$ e altura $f(sqrt(3))=3$ tem a mesma área que a área em baixo do gráfico da função.]
 )
 
 #theorem([Teorema do Valor Médio para Integrais])[
@@ -323,7 +323,7 @@ O que esse teorema diz, intuitivamente, é que, dentro do intervalo $[a,b]$, tem
   $
 ]<mean-value-theorem-for-integrals>
 #proof[
-  Como $f$ é contínua em $[a,b]$, o Teorema de Weierstrass garante que $f$ possui máximo e mínimo global em $[a,b]$ (vimos isso na A1). Seja $m$ o valor mínimo e $M$ o valor máximo de $f$ em $[a,b]$, pela @min-max-integral-comparison, temos
+  Como $f$ é contínua em $[a,b]$, o Teorema de Weierstrass garante que $f$ possui máximo e mínimo globais em $[a,b]$ (vimos isso na A1). Seja $m$ o valor mínimo e $M$ o valor máximo de $f$ em $[a,b]$, pela @min-max-integral-comparison, temos
   $
     m(b-a) <= integral_a^b f(x) dif x <= M(b-a)
   $
@@ -379,7 +379,7 @@ O que esse teorema diz, intuitivamente, é que, dentro do intervalo $[a,b]$, tem
   $
 ]
 
-Nós também utilizamosa seguinte notação
+Nós também utilizamos a seguinte notação
 $
   integral_a^b f(x) dif x = lr([G(x)]_a^b) = G(b) - G(a)
 $
@@ -407,7 +407,7 @@ $
   x^2 + 5   \
   x^2 + 100
 $
-todas tem a *mesma* derivada. Por conta disso, a integral não é considerada como a inversa da derivada, mas sim como uma antiderivada, pois ela "desfaz" a operação da derivada, mas não é única. Por conta disso, quando você calcula uma integral indefinida, você precisa adicionar uma constante $C$ no final do resultado.
+todas têm a *mesma* derivada. Por conta disso, a integral não é considerada como a inversa da derivada, mas sim como uma antiderivada, pois ela "desfaz" a operação da derivada, mas não é única. Por conta disso, quando você calcula uma integral indefinida, você precisa adicionar uma constante $C$ no final do resultado.
 
 Por conta disso, também definimos a integral como uma operação que recebe uma função e retorna sua *primitiva*
 
@@ -418,7 +418,7 @@ Por conta disso, também definimos a integral como uma operação que recebe uma
   $
 ]<indefinite-integral>
 
-Anteriormente, quando falavamos de uma área em baixo de um gráfico (com limites $a$ e $b$), estávamos falando de *integrais definidas*, denotadas por
+Anteriormente, quando falávamos de uma área em baixo de um gráfico (com limites $a$ e $b$), estávamos falando de *integrais definidas*, denotadas por
 $
   integral_a^b f(x) dif x
 $
@@ -436,7 +436,7 @@ Até agora, tudo está muito legal, mas e se eu te pedisse pra achar a integral 
 $
   f(x) = x e^x
 $
-tu consegue resolver de cabeça? Achar a derivada de $x^2$ é sunshine and rainbows, mas achar a integral de $x e^x$ não é tão simples assim. Por conta disso, existem algumas técnicas que podemos usar para facilitar o cálculo de integrais.
+você consegue resolver de cabeça? Achar a derivada de $x^2$ é sunshine and rainbows, mas achar a integral de $x e^x$ não é tão simples assim. Por conta disso, existem algumas técnicas que podemos usar para facilitar o cálculo de integrais.
 
 Vale ressaltar que, assim como na seção sobre métodos de derivação, para fixar todos esses métodos, você necessita de *prática* e muitas *tentativas e erros*. Então utilize esse resumo para estudar, mas sente a bunda na cadeira e pratique até suas mãos ficarem doloridas.
 
@@ -488,7 +488,7 @@ Mas tem algo cheirando estranho. Na A1, comentamos que $(dif f)/(dif x)$ é uma 
   $
 ]
 
-Certo, o teorema mostra o porquê a substituição funciona, mas ainda não justifica o porquê de manipularmos a notação $(dif f)/(dif x)$ como se fosse uma fração. Inclusive, durante a demonstração, nem existe resquício desse tipo de manipulação. Para entender melhor isso, vamos utilizar de um exemplo. Vamos supor que temos
+Certo, o teorema mostra o porquê de a substituição funcionar, mas ainda não justifica o porquê de manipularmos a notação $(dif f)/(dif x)$ como se fosse uma fração. Inclusive, durante a demonstração, nem existe resquício desse tipo de manipulação. Para entender melhor isso, vamos utilizar de um exemplo. Vamos supor que temos
 $
   (dif y)/(dif x) = f(x) g(y)
 $
@@ -496,7 +496,7 @@ E queremos resolver essa equação diferencial. Podemos manipular a notação da
 $
   1 / g(y) (dif y)/(dif x) = f(x)
 $
-Só que aqui, não podemos manipular como fração. Que tal aplicarmos a derivada com relação a $x$ em ambos os lados da equação? Temos então
+Só que aqui, não podemos manipular como fração. Que tal aplicarmos a integral com relação a $x$ em ambos os lados da equação? Temos então
 $
   integral 1 / g(y) (dif y)/(dif x) dif x = integral f(x) dif x
 $
@@ -504,7 +504,7 @@ $
 $
   integral h(y) (dif y)/(dif x) dif x = integral h(y) dif y
 $
-então essa "manipulação" meio que seria válida. Seria mais uma ferramenta mnemônica do que uma manipulação verdadeira. Vamos então pegar o lado direiot da igualdade e tirar a derivada
+então essa "manipulação" meio que seria válida. Seria mais uma ferramenta mnemônica do que uma manipulação verdadeira. Vamos então pegar o lado direito da igualdade e tirar a derivada
 $
   dif / (dif x) (integral h(y) dif y)
 $
@@ -541,7 +541,7 @@ Que é exatamente o que queríamos mostrar. Ou seja, a manipulação da notaçã
 #proof[
   Pela regra do produto, temos que
   $
-    (u v)' = u' v = u v'
+    (u v)' = u' v + u v'
   $
   que é contínua. Pelo @fundamental-theorem-of-calculus[!], temos que
   $
@@ -576,7 +576,7 @@ A ideia da integração por partes é que nós identificamos um fator que parece
 Esse método é um *caso especial* do método da substituição. Para entender ele melhor, vamos partir do seguinte problema
 
 #problem([Área da Circunferência])[
-  Dado uma circunferência de raio $r in RR$, *qual é a sua área*?
+  Dada uma circunferência de raio $r in RR$, *qual é a sua área*?
 
   #figure(
     image("images/A2/circle-area.png", width: 50%),
@@ -595,7 +595,7 @@ que não é bem uma função, mas duas, uma para a parte superior da circunferê
 $
   A/2 = integral_(-r)^r sqrt(r^2 - x^2) dif x
 $
-Só que isso ainda é uma integral bem complicada, que tipo de substituição a gente faz aqui? Na verdade a gente utiliza de um truque bem interessante. Analisando a @circle-with-angle, especificamente o ponto $A$, vamos dizer que ele tem valor $(x,y)$ genérico satisfazendo a equação da circunferência. Perceba que ele faz um ângulo $theta$ com o eixo $x$. Utilizando desse ângulo $theta$, coseguimos escrever $x$ e $y$ como
+Só que isso ainda é uma integral bem complicada, que tipo de substituição a gente faz aqui? Na verdade a gente utiliza de um truque bem interessante. Analisando a @circle-with-angle, especificamente o ponto $A$, vamos dizer que ele tem valor $(x,y)$ genérico satisfazendo a equação da circunferência. Perceba que ele faz um ângulo $theta$ com o eixo $x$. Utilizando esse ângulo $theta$, conseguimos escrever $x$ e $y$ como
 $
   x = r cos(theta)    \
 
@@ -606,11 +606,11 @@ $
   image("images/A2/circle-area-with-angle.png", width: 50%)
 )<circle-with-angle>
 
-Com essa nova forma de escrever $x$, será que conseguimos aplicar a @integration-by-substitution[!] para o resultado da integral que tinhamos antes?
+Com essa nova forma de escrever $x$, será que conseguimos aplicar a @integration-by-substitution[!] para o resultado da integral que tínhamos antes?
 $
   integral_(x=-r)^(x=r) sqrt(r^2 - r^2 cos^2(theta)) dif x
 $
-Só que como estamos olhando para $theta$, não podemos integrar em função de $x$. Usando da mesma artimanha que vimos na @integration-by-substitution-section, temos que:
+Só que como estamos olhando para $theta$, não podemos integrar em função de $x$. Usando a mesma artimanha que vimos na @integration-by-substitution-section, temos que:
 $
   dif/(dif theta) x &= dif/(dif theta) (r cos(theta))    \
 
@@ -626,7 +626,7 @@ $
 
   &= -integral_(theta=pi)^(theta=0) r^2 sin^2(theta) dif theta
 $
-Utilizando do fato que $sin^2 (theta) = (1-cos(2 theta))/2$, vamos ter que
+Utilizando o fato de que $sin^2 (theta) = (1-cos(2 theta))/2$, vamos ter que
 $
   integral_0^pi r^2 sin^2(theta) dif theta &= r^2 lr([theta/2 - (sin(2theta))/4]|)_0^pi     \
 
@@ -639,7 +639,7 @@ $
   => A &= pi r^2
 $
 
-Resumindo, a substituição trigonométrica faz com que nós utilizamos uma função de um ângulo $theta$ para substituir uma função de $x$. Existe uma tabela que utilizamos para facilitar nossa vida nesses casos
+Resumindo, a substituição trigonométrica faz com que nós utilizemos uma função de um ângulo $theta$ para substituir uma função de $x$. Existe uma tabela que utilizamos para facilitar nossa vida nesses casos
 
 #figure(
   table(
@@ -660,7 +660,7 @@ Para melhorar o entendimento, vamos analisar uma outra integral mais genérica. 
 $
   integral 1/(1+x^2)^2 dif x
 $
-Percebemos que aqui, mesmo não tendo a raíz, temos $1 + x^2$ (que se encaixa em $a^2+x^2$). Tomando então $x = tan(theta)$ com $theta in (-pi/2, pi/2)$, então $dif x = sec^2(theta) dif theta$ e $(1+x^2)^2 = sec^2(theta)$, vamos ter então:
+Percebemos que aqui, mesmo não tendo a raiz, temos $1 + x^2$ (que se encaixa em $a^2+x^2$). Tomando então $x = tan(theta)$ com $theta in (-pi/2, pi/2)$, então $dif x = sec^2(theta) dif theta$ e $(1+x^2)^2 = sec^4(theta)$, vamos ter então:
 $
   integral (sec^2(theta))/(sec^4(theta)) dif theta &= integral cos^2 (theta) dif theta    \
 
@@ -678,7 +678,7 @@ $
 $
 
 == Integral por Frações Parciais
-A integração por partes consiste de integrar uma função polinomial a partir da soma de pequenas frações. Considere a seguinte função
+A integração por Frações Parciais consiste em integrar uma função polinomial a partir da soma de pequenas frações. Considere a seguinte função
 $
   f(x) = (P(x))/(Q(x))
 $
@@ -692,7 +692,7 @@ $
 
   &= x^3 / 3 + x^2 / 2 + 2x + 2 ln(|x-1|) + C
 $
-Mas o que fazemos quando $Q(x)$ tem grau maior? Nessas situações, utilizamos do Teorema Fundamental da Álgebra para fatorar $Q(x)$ como
+Mas o que fazemos quando $Q(x)$ tem grau maior? Nessas situações, utilizamos o Teorema Fundamental da Álgebra para fatorar $Q(x)$ como
 $
   Q(x) = a product_(i=1)^n (x - x_i)
 $
@@ -715,7 +715,7 @@ Multiplicando o numerador de ambos os lados por $Q(x)$ fatorado, temos
 $
   x^2 - 2x + 1 &= A(2x-1)(x+2) + B x (x+2) + C x (2x - 1)    \
 
-  <=> x^2 + 2x + 1 &= (2A + B + 2C)x^2 + (3 A + 2 B - C)x - 2A
+  <=> x^2 - 2x + 1 &= (2A + B + 2C)x^2 + (3 A + 2 B - C)x - 2A
 $
 
 Com essa manipulação, conseguimos o seguinte sistema de equações
@@ -745,14 +745,14 @@ Multiplicando por $x^2 (x+1)$:
 $
   1 = A x (x+1) + B(x+1) + C x^2
 $
-Substituindo por algums valores covenientes, para $x=0$ obtemos que $B = 1$, $x=-1$ obtemos que $C = 1$ e o coeficiente de $x^2$ é $A+C = 0$, logo, $A = -1$. Substituindo na fração original, temos
+Substituindo por algums valores convenientes, para $x=0$ obtemos que $B = 1$, $x=-1$ obtemos que $C = 1$ e o coeficiente de $x^2$ é $A+C = 0$, logo, $A = -1$. Substituindo na fração original, temos
 $
   integral 1/(x^2 (x+1)) dif x &= integral (-1/x + 1/x^2 + 1/(x+1)) dif x     \
 
   &= -ln|x| - 1/x + ln|x+1| + C
 $
 
-*Quando $Q(x)$ possui termos do tipo $(A x + B)/(a x^2 + b x + c)$, ou seja, tem raízes complexas conjugadas*:
+*Quando $Q(x)$ possui fatores quadráticos irredutíveis*:
 $
   integral (2x^2 - x + 4)/(x^3 + 4x) dif x
 $
@@ -902,15 +902,15 @@ Aqui vamos dar uma lista de integrais importantes para facilitar a vida de você
 #pagebreak()
 
 == Introdução
-Voltando ao problema do Luciano, imagine que ele está em movimento, mas sem pedalar. O atrito nas rodas da bicicleta vai freiar ela, mas teoricamente, ela *nunca* vai ter velocidade igual a $0$, só que teoricamente, a distância que ele vai percorrer até teoricamente parar vai convergir, não? É com essa motivação que entramos em *integrais impróprias*
+Voltando ao problema do Luciano, imagine que ele está em movimento, mas sem pedalar. O atrito nas rodas da bicicleta vai freá-la, mas, teoricamente, ela *nunca* vai ter velocidade igual a $0$, só que a distância que ele vai percorrer até parar vai convergir, não? É com essa motivação que entramos em *integrais impróprias*
 
 == Definição
-Uma integral imprópria é quando um dos limites de integração é $infinity$ ou $-infinity$, seja $f$ uma função contínua e $F$ sua primitiva, a integral imprópria é definida como
+Uma integral imprópria é aquela que um dos limites de integração é $infinity$ ou $-infinity$. Seja $f$ uma função contínua e $F$ sua primitiva, a integral imprópria é definida como
 $
   integral_(-infinity)^infinity f(x) dif x = lim_(n->infinity) (F(n) - F(-n))
 $
 
-Voltando ao exemplo de Luciano, vamos aplicar a definição que acabamos de ver. Definindo que a velocidade de Luciano, a partir do momento de medida $t=0$ é dada por
+Voltando ao exemplo de Luciano, vamos aplicar a definição que acabamos de ver. Assumindo que a velocidade de Luciano, a partir do momento de medida $t=0$, é dada por
 $
   v(t) = 4 e^(-t) quad t >= 0
 $
@@ -924,7 +924,7 @@ $
   &= 0 + 4 = 4 "metros"
 $
 
-Então mesmo que Luciano nunca chege na velocidade $0$, a distância que ele percorre após parar converge para exatos $4$ metros.
+Então mesmo que Luciano nunca chegue à velocidade $0$, a distância que ele percorre até parar converge para exatos $4$ metros.
 
 #pagebreak()
 
@@ -940,14 +940,14 @@ Nos capítulos passados, vimos algumas utilidades de integrais, mas mascaradas c
 == Áreas entre Curvas
 
 #problem[
-  Vamos supor que nosso ciclista Luciano foi participar de uma corrida contra sua amiga Ana. Considere $v_L$ a velocidade de Luciano em função do tempo e $v_A$ a velocidade de Ana. Luciano partiu do repousto ($v_L (0) = 0$) e está acelerando com aceleração constante $1"m"\/"s"^2$ e ana ta pedalando a uma velocidade constante de $v_S (t) = 4 "m"\/"s"$. A velocidade de Luciano é dada por
+  Vamos supor que nosso ciclista Luciano foi participar de uma corrida contra sua amiga Ana. Considere $v_L$ a velocidade de Luciano em função do tempo e $v_A$ a velocidade de Ana. Luciano partiu do repouso ($v_L (0) = 0$) e está acelerando com aceleração constante $1"m"\/"s"^2$ e Ana ta pedalando a uma velocidade constante de $v_A (t) = 4 "m"\/"s"$. A velocidade de Luciano é dada por
   $
     v_L (t) = t
   $
-  Dado esse cenário, no momento $t=0$ até $t=4$ (quando Luciano alcança a mesma velocidade que Ana), quantos metros Ana está à frente de Luciano?
+  Dado esse cenário, do momento $t=0$ até $t=4$ (quando Luciano alcança a mesma velocidade que Ana), quantos metros Ana está à frente de Luciano?
 ]
 
-Lembra que nós falamos que a integral da velocidade de Luciano nos dá a distância que ele percorreu no intervalo que a gente integrou? Essa análise também é válida para Ana. Com isso em mente, faz sentido pensar que a área entre os dois gráficos será a distância que Luciano está de Ana (ou Ana está de Luciano, dependendo da ordem que a gente subtrai)
+Lembra que nós falamos que a integral da velocidade de Luciano nos dá a distância que ele percorreu no intervalo que a gente integrou? Essa análise também é válida para Ana. Com isso em mente, faz sentido pensar que a área entre os dois gráficos será a distância a que Luciano está de Ana (ou Ana está de Luciano, dependendo da ordem em que a gente subtrai)
 
 #figure(
   image("images/A2/luciano-vs-ana.png"),
@@ -964,7 +964,7 @@ $
 
   &= 16 - (16)/2 = 8 "m"
 $
-logo, em $t=4$, Ana está a $8"m"$ de distância de Luciano. Com essa mesma lógica, conseguimos calcular quando Luciano alcança Ana, que seria no momento que essa integral fosse igual a $0$
+logo, em $t=4$, Ana está a $8"m"$ de distância de Luciano. Com essa mesma lógica, conseguimos calcular quando Luciano alcança Ana, que seria no momento em que essa integral fosse igual a $0$
 $
   0 &= 4t - t^2 / 2    \
 
@@ -975,28 +975,28 @@ $
 então em $t=8$, Luciano está lado a lado com Ana
 
 == Volume
-Conseguimos usar integrais para calcular volumes de sólidos também! Em Cálculo II, vamos ver como calcular o volume de qualquer sólido, mas para alguns sólidos mais regulares, conseguimos utilizar de integrais simples para calcular seu volume.
+Conseguimos usar integrais para calcular volumes de sólidos também! Em Cálculo II, vamos ver como calcular o volume de qualquer sólido, mas para alguns sólidos mais regulares, conseguimos utilizar integrais simples para calcular seu volume.
 
 #figure(
   image("images/A2/barril.png", width: 70%)
 )
 
-Par calcular o volume desse sólido, vamos analisar o eixo $x$ (em vermelho). Vamos dividir ele em intervalos de tamanho $Delta x$. Seja $x_i^*$ um ponto arbitrário no intervalo $[x_(i-1),x_i]$ onde $x_i - x_(i-1) = Delta x$. Desenhamos então um cilindro em $x_i^*$
+Para calcular o volume desse sólido, vamos analisar o eixo $x$ (em vermelho). Vamos dividir ele em intervalos de tamanho $Delta x$. Seja $x_i^*$ um ponto arbitrário no intervalo $[x_(i-1),x_i]$ onde $x_i - x_(i-1) = Delta x$. Desenhamos então um cilindro em $x_i^*$
 
 #figure(
   image("images/A2/barril-e-cilindro.png", width: 70%)
 )
 
-Definindo $A(x)$ como a área da seção transversal que o ponto $x_i^*$ forma (no exemplo do barril, seria um círculo), podemos aproximar a área do barril somando os volumes dos cilíndros:
+Definindo $A(x)$ como a área da seção transversal que o ponto $x_i^*$ forma (no exemplo do barril, seria um círculo), podemos aproximar o volume do barril somando os volumes dos cilindros:
 $
   sum_(i=1)^n A(x_i^*) Delta x
 $
-tirando o limite de $n$ ao infinito, obtemos o volume exato do barril e uma *soma de riemman*, logo, teríamos que o volume do barril seria dado por
+tirando o limite de $n$ ao infinito, obtemos o volume exato do barril e uma *soma de Riemman*, logo, teríamos que o volume do barril seria dado por
 $
   integral_a^b A(x) dif x
 $
 
-Para fixar a ideia, que tal demonstrar qual o volume de uma esfera de raio $r$? Para isso, podemos analisar ela apenas num eixo $x y$, ela vai ficar igual uma circunferência, então precisamos saber, para cada ponto $x$, qual que é a área que a figura naquele ponto $x$ vai ter.
+Para fixar a ideia, que tal demonstrar qual o volume de uma esfera de raio $r$? Para isso, podemos analisá-la apenas num plano $x y$, ela vai ficar igual a uma circunferência, então precisamos saber, para cada ponto $x$, qual que é a área que a figura naquele ponto $x$ vai ter.
 
 #figure(
   image("images/A2/circle-area.png", width: 45%),
@@ -1023,7 +1023,7 @@ Outra coisa interessante que podemos fazer é pegar, por exemplo, o volume de s�
 $
   A(x) = pi f(x)^2
 $
-porque a gente pega exatamente pega exatamente o ponto $(x,f(x))$ e faz um círculo com ele (rotaciona o gráfico da função), então o raio desse círculo no ponto $x$ é justamente $f(x)$. Vamos pegar o exemplo da função $1\/x$ e calcular o sólido de revolução que ela forma no intervalo $[1,infinity]$. Daria então
+porque a gente pega exatamente o ponto $(x,f(x))$ e faz um círculo com ele (rotaciona o gráfico da função), então o raio desse círculo no ponto $x$ é justamente $f(x)$. Vamos pegar o exemplo da função $1\/x$ e calcular o volume do sólido de revolução que ela forma no intervalo $[1,infinity]$. Daria então
 $
   integral_1^infinity pi/x^2 dif x
 $

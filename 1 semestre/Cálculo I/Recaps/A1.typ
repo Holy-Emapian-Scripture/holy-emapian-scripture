@@ -1811,7 +1811,7 @@ Só que essa função não tem raíz, ou seja, $exists.not x in RR: f(x) = 0$, e
 $
   f'(x) = (e^(-x^2))' = e^(-x^2) (-2x) = -2x e^(-x^2)   \
 
-  => f(x) = 0 <=> -2x e^(-x^2) = 0 <=> x = 0
+  => f'(x) = 0 <=> -2x e^(-x^2) = 0 <=> x = 0
 $
 Logo, o único ponto crítico que vamos ter é $x=0$. Mas ele é máximo ou mínimo? Para descobrir, veja que $e^(-x^2)$ é sempre positiva, então o que dita o sinal é $-2x$. Para valores de $x < 0$, $-2x > 0$, então a primeira derivada é positiva, e para valores de $x > 0$, $-2x < 0$, então a primeira derivada é negativa. Portanto, o ponto $x=0$ é um ponto de *máximo*.
 
