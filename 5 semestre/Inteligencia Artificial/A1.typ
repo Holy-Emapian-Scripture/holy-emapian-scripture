@@ -196,7 +196,7 @@
 
 )[
 
-  *Nota*: Este documento é a transcrição das anotações de aula e resoluções de listas de exercícios da disciplina de *Inteligência Artificial* (Assunto da A1: Capítulos 2, 3, 7, 8 e 9 do livro-texto), abrangendo Lógica Proposicional, Cálculo de Predicados (Lógica de 1ª Ordem), Inferência por Resolução e Algoritmos de Busca.
+  *Nota*: Este resumo reúne as notas de aula e resoluções de listas de exercícios feitas pelo veterano Jaime Willian Carneiro da Silva ao cursar a disciplina de *Inteligência Artificial* (Assunto da A1: Capítulos 2, 3, 7, 8 e 9 do livro-texto), abrangendo Lógica Proposicional, Cálculo de Predicados (Lógica de 1ª Ordem), Inferência por Resolução e Algoritmos de Busca.
 
 ]
 
